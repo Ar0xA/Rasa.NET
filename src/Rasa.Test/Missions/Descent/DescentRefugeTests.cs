@@ -61,7 +61,7 @@ namespace Rasa.Test.Missions.Descent
             Assert.AreEqual(4U, W.Held(h, 111040));
         }
 
-        private static void PlaceMember(Client member, MapChannel outside, Vector3 position)
+        internal static void PlaceMember(Client member, MapChannel outside, Vector3 position)
         {
             CellManager.Instance.RemoveFromWorld(member);
             member.Player.MapChannel.ClientList.Remove(member);

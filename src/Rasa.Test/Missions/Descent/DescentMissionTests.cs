@@ -116,6 +116,11 @@ namespace Rasa.Test.Missions.Descent
             Assert.AreEqual(1L, Count("mission_trigger WHERE mission_id=1563 AND subject_id=820029 AND counter_id=0 AND target_value=15"));
             Assert.AreEqual(3L, Count("spawnpool WHERE id BETWEEN 820029 AND 820031 AND creature_1_Id=820029"));
             Assert.AreEqual(6L, Count("spawnpool_patrol WHERE pool_id BETWEEN 820029 AND 820031"));
+            Assert.AreEqual(2L, Count("map_link WHERE id IN (820103,820104) AND enabled=1 AND radius=4"));
+            Assert.AreEqual(1L, Count("teleporter WHERE id=595 AND type=5 AND map_context_id=1823"));
+            migrator.Migrate("20271227002800_Descent_holding");
+            Assert.AreEqual(0L, Count("map_link WHERE id IN (820103,820104)"));
+            Assert.AreEqual(1L, Count("teleporter WHERE id=595 AND type=1 AND map_context_id=1823"));
             Assert.AreEqual(12L, Count("mission_trigger WHERE mission_id=1556 AND target_value=6"));
             Assert.AreEqual(1L, Count("mission_trigger WHERE mission_id=1556 AND npc_package_id=1938 AND player_flag_id=1"));
             migrator.Migrate("20271227002700_Descent_waves");

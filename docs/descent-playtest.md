@@ -525,3 +525,17 @@ The SQLite 02700 to 02800 upgrade, rollback and reapply matched all 30 tracked t
 **Assisted playtest.** In an isolated loopback copy, a post-1552 character took the public Hatch offer and completed 1556 in 3m09s using invisibility, immunity and 16 GM jumps. The bot used argument 1 on six crates and six charges, spoke to Hatch, walked across the cover boundary and claimed choice three. Packet checks confirmed counter slot 0 from one through six in each stage, objective order 1, 3, 2, 4 and single completion and reward calls. The credit change was 9,600. Saved history and inventory showed one reward, a Leech Gun (115842), and no net mission items.
 
 **Normal playtest.** Pending. The assisted run bypassed combat and most travel.
+
+## Set 11a · Sanctus Grotto access · World 02900
+
+**Automated checks.** Two squad members entered through 820103. The leader died near the medic, received a single recovery option, revived at the entrance in the same copy, and stayed there until deliberately crossing the exit. Leaving and rejoining preserved the member's copy. Both players returned through 820104. The first harness run lacked the graveyard because the harness initialized teleporters before loading 1823. Loading the migrated row for that map resolved the fixture issue.
+
+SQLite upgrade from 02800, rollback and reapply matched 30 tracked tables and retained all 35 missions. A separate check rejected a return link to 407 and a change of graveyard 595 back to a local pad.
+
+**Geometry.** The client floor checker passed the exterior corridor to (-539, 630.63, 719) and the interior corridor to (355, 212.93, -134) in both directions at 0.6 m half-width with ramp checks. The direct navmesh return failed at (428.4, -164.9). Turn through (424, 235.6, -169) to clear the bend. The seeded Bowers position failed pathfinding from the medic in both directions.
+
+**Assisted playtest.** No bot completion attempted for 1770.
+
+**Normal playtest.** Pending. No normal route or mission pass claimed.
+
+The five-map readiness and regression run passed 122 checks. Three focused migration and squad checks passed after the fixture fix. Existing route gaps for 1461 and 1554 and the proximity risk for 1504 remain. A separate grid survey reached (290, 201.56, -183) from the medic using individually checked segments in both directions. Check the interaction spot and sight lines before choosing a new Bowers location. MySQL execution and the full suite remain pending.
