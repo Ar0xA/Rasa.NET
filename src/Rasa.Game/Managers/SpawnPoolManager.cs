@@ -357,6 +357,8 @@ namespace Rasa.Managers
             LandingZoneGarrison.Worker(mapChannel, timePassed);
             if (mapChannel.MapInfo.MapContextId == MapUsables.TheRefuge && mapChannel.IsSquadInstance)
                 UpdateRefugeWaves(mapChannel);
+            if (mapChannel.MapInfo.MapContextId == 1823 && mapChannel.IsSquadInstance)
+                GrottoStalkers.Update(mapChannel);
 
             // The pools of a squad's instance that died since the last pass, for the missions
             // of the players in it (SpawnPoolClearedProgress).
@@ -681,6 +683,8 @@ namespace Rasa.Managers
 
                 if (creature == null)
                     continue;
+                if (GrottoStalkers.Reprogrammed(mapChannel, creature))
+                    creature.TargetCategory = TargetCategory.Friendly;
 
                 try
                 {

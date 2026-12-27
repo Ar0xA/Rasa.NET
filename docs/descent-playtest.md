@@ -551,3 +551,13 @@ The 02900 to 03000 SQLite upgrade, rollback and reapply matched 30 tables. Indep
 **Assisted playtest.** A level 50 character in isolated loopback used GM travel to Ford and one jump to the entrance approach, with invisibility and immunity. The bot took Ford's offer, walked into the instance and followed the full interior route through the medic to Bowers without movement corrections. The first objective completed on arrival, the second about 40 seconds later. Bowers paid once. A separate check of the packets, saved history and inventory confirmed 7,500 credits and the four expected stacks.
 
 **Normal playtest.** Pending. The assisted run skipped most exterior travel and combat.
+
+## Set 11c — Grotto machine groups (03100)
+
+**Automated checks.** 176 targeted checks passed including migration parity, spawning, squad instances, targeting and five-map readiness. SQLite passed 03000 → 03100 → 03000 → 03100 with 36 missions, 30 tables checked and a clean quick_check. A substituted Predator failed the encounter check as intended. The readiness report retains two undeclared legs (1461 and 1554) and the 1504 proximity risk. MySQL execution and the full suite remain pending.
+
+**Simulated journal.** In a two-player squad copy the machines stayed dormant until an active 1771 entry. Six hostile pair respawns passed the 120-second boundary. A squadmate completing objective 5 switched the wounded survivor without healing it or changing the base map. After journal removal the returning Stalker also targeted its hostile partner. This uses synthetic mission state. The actual console, immediate claim and mission flow still need integration tests.
+
+**Assisted playtest.** Pending for 1771.
+
+**Normal playtest.** Pending for 1771.

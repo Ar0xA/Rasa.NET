@@ -36,6 +36,9 @@ namespace Rasa.Structures
         /// <summary>What a squad instance keeps of itself and saves (Managers.SquadInstanceState); null for every other channel.</summary>
         public Managers.SquadInstanceState SquadState { get; set; }
 
+        // The console in Sanctus Grotto changes the targeting of this copy only.
+        internal bool StalkersReprogrammed { get; set; }
+
         /// <summary>Whether this is a copy of a map - somebody's, a squad's, or shared - rather than the map's own channel.</summary>
         public bool IsCopy => IsPrivateInstance || IsSharedInstance || IsSquadInstance;
 

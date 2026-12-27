@@ -126,7 +126,7 @@ namespace Rasa.Managers
                 if (!(actor is Creature turned))
                     return;
 
-                turned.TargetCategory = category;
+                turned.TargetCategory = GrottoStalkers.Reprogrammed(map, turned) ? TargetCategory.Friendly : category;
                 turned.AggroRange = aggroRange;
                 turned.MasterEntityId = master;
                 turned.Stance = stance;
@@ -134,7 +134,7 @@ namespace Rasa.Managers
 
                 if (map != null && turned.State != CharacterState.Dead)
                 {
-                    CellManager.Instance.CellCallMethod(turned, new TargetCategoryPacket(category));
+                    CellManager.Instance.CellCallMethod(turned, new TargetCategoryPacket(turned.TargetCategory));
                     BehaviorManager.Instance.StopFighting(turned);
                 }
             };
