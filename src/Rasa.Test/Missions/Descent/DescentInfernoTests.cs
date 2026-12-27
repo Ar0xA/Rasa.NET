@@ -249,11 +249,27 @@ namespace Rasa.Test.Missions.Descent
             }
 
             var road = new Vector3(26.9251f, 443.13852f, -299.1158f);
-            var hall = new Vector3(188.1737f, 32.692436f, 43.9795f);
             Cross(leader, 107, 129, road);
             var copy = leader.Player.MapChannel;
             Assert.IsTrue(copy.IsSquadInstance);
             Assert.AreNotSame(template, copy);
+            var hall = Npc(copy, 820036).Position;
+            // Link 129 covers the width of the corridor. Reaching Kayle must leave the
+            // player on the side leading into the base, clear of the return trigger.
+            var bend = new Vector3(190, 24.69f, 1.6f);
+            var door = links[129];
+            Assert.IsFalse(MapLinkManager.Contains(door, hall));
+            var path = copy.NavMesh.FindPath(hall, bend, out var complete);
+            Assert.IsTrue(complete);
+            var from = hall;
+            foreach (var corner in path)
+            {
+                int steps = Math.Max(1, (int)Math.Ceiling(Vector3.Distance(from, corner)));
+                for (int step = 1; step <= steps; step++)
+                    Assert.IsFalse(MapLinkManager.Contains(door, Vector3.Lerp(from, corner, (float)step / steps)),
+                        "Walking from Kayle into the base crosses the exit");
+                from = corner;
+            }
             Assert.IsNull(h.Maps.SquadInstanceFor(outsider, 2163, create: false));
             var otherCopy = h.Maps.SquadInstanceFor(outsider, 2163, create: true);
             Assert.IsNotNull(otherCopy);

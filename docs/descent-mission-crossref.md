@@ -538,8 +538,8 @@ Client conversations 13349, 13406, 13354, 13357 and 13360 locate this mission at
 - **TR MMO DB NPC** [Captain Marcus Kayle](https://web.archive.org/web/20081121082559/http://tr.mmodb.com/bestiary/captain-marcus-kayle-765.php): Quest NPC, location Outpost Inferno, zone Descent (related to this quest)
 
 - **Chain** (explicit prerequisite links): Inferno at the Outpost chain (4 missions), step 1
+  - Leads to: Interception (id 1503) — source: [TaRapedia](https://tabularasa.fandom.com/wiki/Interception_%28Descent%29)
   - Leads to: Tenacity (id 1505) — source: [TaRapedia](https://tabularasa.fandom.com/wiki/Inferno_at_the_Outpost), [TaRapedia](https://tabularasa.fandom.com/wiki/Tenacity), this PR's World data (`mission_content_definition` / `mission_reward_*`)
-  - Leads to: Interception (Descent) — source: [TaRapedia](https://tabularasa.fandom.com/wiki/Interception_%28Descent%29)
 - **TR MMO DB quest series:** "Inferno At The Outpost", row 1 of 2 ([list](https://web.archive.org/web/20120731163711/http://tr.mmodb.com/quests/seriesname-inferno_at_the_outpost/)). The row order is an ESTIMATE of the play order. The list does not say which mission unlocks which.
 
 ### 1539 — Mox-a-million
