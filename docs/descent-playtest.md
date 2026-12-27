@@ -479,3 +479,21 @@ Two initial client runs teleported directly to the seeded NPCs. After the locati
 | 1558 | 252 to Welling | 24 s | 1554001 = 2 |
 
 Each log recorded one officer conversation, one radio completion, one reward and a 4,800 credit increase. The pre/post saves confirmed one rewarded history, no net extra DNA, three fragmentation grenades, one EMP bomb, three cryogenic grenades and three standard med packs. Both objective rows close on delivery. Check how this looks on the real client. XP was checked in the harness.
+
+## Set 10b · Pretty Distraction · World 02600
+
+### Normal play pending
+
+- [ ] 1557. From Hatch, skirt the west side of the exit and follow the tunnels to the projector near (-127, 2, 1). Accept from the hologram with and without 1552 active. Backtrack to the Eloh door. Pass through the centre of the corridor without credit, then enter the side room near (-101, 11, 65). Check that the journal shows only the entry objective. Open neither, one or both personal reliquaries across different characters. Check the animations, squad isolation and return conversation. Reconnect and verify one payout.
+
+### Automated verification
+
+The harness checked the four reward choices, entry in 1 m steps, both reliquary orders, no use and one use, wrong argument, duplicate use, abandon, reload, failed save and single payout. Two squad members received distinct objects. Using another member's object failed and abandoning removed only the owner's objects. The initial test expected the player to remain outside at exactly 4 m. The inclusive boundary test passed after correction.
+
+Readiness passed the walk in both directions and both use points. Class 10308 has no transition list for static verification. The harness tested argument 1 and the 200 → 201 state change. SQLite 02500 → 02600 → 02500 → 02600 matched across 30 tables. A deliberate reassignment of the area to map 2047 failed the independent check.
+
+All 126 targeted regression tests passed without skips. The four-map readiness and migration export checks ran separately. MySQL execution and the full suite remain pending.
+
+### Assisted playtest
+
+The first automated approach from Hatch reached the exit cylinder and transferred to Descent before acceptance. The revised path and all six survey paths for 1556 stay at least 6 m from the exit centre. On an isolated level 50 save after 1553, the invisible, immune client walked to the hologram, entered the side room, opened both reliquaries with argument 1 and returned on foot in 2 minutes 26 seconds. No map changes occurred. Packets showed one visible objective and two separate objects changing to state 201 once each and becoming unusable. The character saved one rewarded completion and one Armor Piercing module 123147 (choice 4). Credits increased by 4,800. Zero XP was checked in the harness.

@@ -554,3 +554,26 @@ The [mission walkthrough](https://tabularasa.fandom.com/wiki/Choosing_Sides) req
 | 134419591463865 | -224, 10.95, -24 | 429 m |
 
 The map has a static Eloh door at (-113, 11, 56) and projectors at (-127.12, 2.07, 0.81) and (-34.52, 11.01, 55.99). Check these against the hidden room description before choosing the hologram location. There are no placed class 10308 reliquaries.
+
+## Set 10b · Pretty Distraction (1557)
+
+The client gives title 14111, dialogue 14112–14115, and one visible task 14192–14193 to enter a hidden room. [The walkthrough](https://tabularasa.fandom.com/wiki/Pretty_Distraction) describes backtracking, two reliquaries and returning to the hologram. It lists no prerequisite, XP None, 4,800 credits and four level 45 recipes. The local notes and a further web search gave no exact room coordinates or chest contents.
+
+**ESTIMATE 0.3** Use level 45, zero XP and one grade 5 module in the listed order. World 02500 has no recipes producing the matching weapon Debuff Sonic Resist 123197, armor Health Regen Bonus 123002, weapon Steal Health 123272 or weapon Armor Piercing 123147. This follows the substitution used in 1552. Neither chest grants additional loot.
+
+**ESTIMATE 0.3** Use the small hologram 26713 with name 9078 beside projector 134419591463362 at (-129, 2.18, 3). The other projector is already in Ezekiel's chamber. Backtracking from the first passes through the Eloh door at (-113, 11, 56). The alcove at (-101, 11, 65) is off the centre line of the main corridor. A 4 m cylinder with 2 m half-height keeps ordinary corridor traffic outside. The actual retail room and any door animation remain unconfirmed. The static door has no usable state in the map data.
+
+Class 10308 supports states 200 and 201. Follow Thunderhead Proof of Assurance for argument 1 and closed/open state order. Use private reliquaries and an optional hidden tally as in Pieces of History. Only entering the room is required. The turn-in with the hologram gives the selected reward.
+
+### Set 10c · Holding Point reward evidence
+
+The four consecutive World templates 115840–115843 match the [Holding Point weapon list](https://tabularasa.fandom.com/wiki/Holding_Point) in order, at quality 5 with the exact level bands and damage types. The second uses the client label Sonic Grenade Launcher. The internal class family is GrenadeLauncher, also used for the common Sonic RPG Launcher 8451.
+
+| Template | Class | Client name | Level band |
+|---|---|---|---|
+| 115840 | 28391 | Laser Torqueshell Rifle | 48–49 |
+| 115841 | 27968 | Sonic Grenade Launcher | 45–49 |
+| 115842 | 28023 | Leech Gun | 44–48 |
+| 115843 | 28063 | Laser Chaingun | 48–49 |
+
+**ESTIMATE 0.3** Use that group as the four choices. No explicit mission binding or manufacturer confirmation found. The wiki lists 9,600 credits and unknown XP. Further searches did not establish XP or whether Hatch offers this during the race. The revised approach from Hatch to the six signs stays at least 6 m from the return trigger centre.
