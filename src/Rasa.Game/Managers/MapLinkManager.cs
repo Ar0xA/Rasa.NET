@@ -228,6 +228,15 @@ namespace Rasa.Managers
             return Math.Abs(position.Y - link.Position.Y) <= VerticalTolerance;
         }
 
+        // Virgil, Mal Dys Upper, Mal Dys Lower and Drill. The fifth marker (34) has no waypoint.
+        private static bool RefugeOpen()
+        {
+            for (uint id = 35; id <= 38; id++)
+                if (ControlPoints.Instance.ById(id) is not { MapContextId: 2047, HeldByAfs: true })
+                    return false;
+            return true;
+        }
+
         private void Fire(Client client, MapLink link)
         {
             // A team's teleporter, or the way back out of its base: a battleground's own.
@@ -237,6 +246,14 @@ namespace Rasa.Managers
             // "You must be level 45 or higher to enter this map."
             if (!Battlegrounds.Instance.MayEnter(client, link.DestMapContextId))
                 return;
+
+            // The Refuge trigger is below the rim. A denied jump must not leave the player falling.
+            if (link.MapContextId == 2047 && link.DestMapContextId == 2156 && !RefugeOpen())
+            {
+                SecretPassages.MoveWithinMap(client, new Vector3(254, 146.36f, 220), 1.57f);
+                CommunicatorManager.Instance.DisplaySystemMessage(client, PlayerMessage.PmMissionAccessDenied);
+                return;
+            }
 
             // The Phanin Research Facility is sealed to a player without its keycard (PhaninResearch).
             if (!PhaninResearch.MayEnter(client, link.DestMapContextId))

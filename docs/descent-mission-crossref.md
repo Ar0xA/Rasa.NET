@@ -1,6 +1,6 @@
 # Valverde Descent missions: sources (cross-reference)
 
-The 29 missions of the Valverde Descent quest branch, taken from the full mission cross-reference of the 1.16.5.0
+The 31 missions of the Valverde Descent quest branch, taken from the full mission cross-reference of the 1.16.5.0
 client. For each mission: the client text and objectives, the sources found (TaRapedia, TR MMO DB, Ellatha,
 Ten Ton Hammer, archived fan and official pages, patch notes) and a rebuild summary with the source of each
 value. Values without a source are marked ESTIMATE. "This PR" rows (where present) show the data this PR adds.
@@ -9,7 +9,7 @@ Playtest status and the deviations from the original game: `docs/descent-playtes
 
 | Zone | Missions |
 | --- | ---: |
-| Descent | 29 |
+| Descent | 31 |
 
 ## Descent
 
@@ -242,7 +242,7 @@ Playtest status and the deviations from the original game: `docs/descent-playtes
 - **Chain** (explicit prerequisite links): Just the Artifacts, Man chain (22 missions), step 3
   - Requires: Special Deliveries (id 1464) — source: [TaRapedia](https://tabularasa.fandom.com/wiki/Fortuna_Smiles), this PR's World data (`mission_content_definition` / `mission_reward_*`)
   - Leads to: Into the Refuge (id 1553) — source: [TaRapedia](https://tabularasa.fandom.com/wiki/Into_the_Refuge)
-  - Leads to: Into the Refuge (id 1558) — source: [TaRapedia](https://tabularasa.fandom.com/wiki/Into_the_Refuge)
+  - Leads to: Into the Refuge (id 1558) — source: [TaRapedia](https://tabularasa.fandom.com/wiki/Into_the_Refuge), this PR's World data (`mission_content_definition` / `mission_reward_*`)
   - Leads to: Merrick and his Mercenaries (id 1561) — source: this PR's World data (`mission_content_definition` / `mission_reward_*`)
 
 ### 1466 — Betrayal of Fortuna
@@ -385,6 +385,7 @@ Playtest status and the deviations from the original game: `docs/descent-playtes
 - **Chain** (explicit prerequisite links): Just the Artifacts, Man chain (22 missions), step 3
   - Requires: Special Deliveries (id 1464) — source: this PR's World data (`mission_content_definition` / `mission_reward_*`)
   - Leads to: Betrayal of Fortuna (id 1466) — source: [TaRapedia](https://tabularasa.fandom.com/wiki/Betrayal_of_Fortuna), [TaRapedia](https://tabularasa.fandom.com/wiki/Eloh_Down_and_Dirty), this PR's World data (`mission_content_definition` / `mission_reward_*`)
+  - Leads to: Into the Refuge (id 1553) — source: this PR's World data (`mission_content_definition` / `mission_reward_*`)
 
 ### 1488 — Seismic Situation
 
@@ -686,6 +687,81 @@ Client conversations 13349, 13406, 13354, 13357 and 13360 locate this mission at
   - Requires: Take it or Leave it (id 1470) — source: [TaRapedia](https://tabularasa.fandom.com/wiki/Seismic_Situation), this PR's World data (`mission_content_definition` / `mission_reward_*`)
   - Leads to: Operation Wolves Den (id 1489) — source: [TaRapedia](https://tabularasa.fandom.com/wiki/Operation_Wolves_Den), [TaRapedia](https://tabularasa.fandom.com/wiki/Seismic_Situation), this PR's World data (`mission_content_definition` / `mission_reward_*`)
   - Leads to: Operation Wolves Den (id 1490) — source: [TaRapedia](https://tabularasa.fandom.com/wiki/Operation_Wolves_Den), [TaRapedia](https://tabularasa.fandom.com/wiki/Seismic_Situation)
+
+### 1553 — Into the Refuge [instance]
+
+
+- **Instance:** The Refuge — NPC Lt. Hatch (named as giver/receiver) is in The Refuge — source: [TaRapedia NPC](https://tabularasa.fandom.com/wiki/Lt._Hatch)
+- **Rebuild summary:**
+  - level: 45 — source: this PR's World data (`mission_content_definition` / `mission_reward_*`); 45 — source: [TR MMO DB](https://web.archive.org/web/20081202023159/http://tr.mmodb.com/quests/into-the-refuge-344.php)
+  - level ESTIMATE from zone: the Descent zone level range is 46-48 — source: [Ellatha map: Descent](https://www.ellatha.com/tr/mapsview.asp?key=Valverde+Descent) (a zone range, not this mission's own level)
+  - level ESTIMATE from zone: most Descent missions are level 45–47 (median 46, 10th–90th percentile) — derived from 35 missions in this file with a sourced level
+  - reward: 75000 XP; 4700 credits; Class IX EMP Bomb ×2, Class IX Armor Charger ×2, Class IX Cryogenic Grenade ×4, Class IX Incendiary Grenade ×4 — source: this PR's World data (`mission_content_definition` / `mission_reward_*`)
+  - reward: 4700 credits; Class IX EMP Bomb; Class IX Armor Charger; Class IX Cryogenic Grenade; Class IX Incendiary Grenade — source: [TaRapedia](https://tabularasa.fandom.com/wiki/Into_the_Refuge)
+  - reward: 4700 (the page gives no unit; probably credits — ESTIMATE) — source: [TR MMO DB](https://web.archive.org/web/20081202023159/http://tr.mmodb.com/quests/into-the-refuge-344.php)
+  - drops / mission items: not found (not critical, or not a collect mission)
+  - location: NPC Fortuna Corman: Descent, Block AA-23, /loc 545, 418, 164 — source: [TaRapedia NPC](https://tabularasa.fandom.com/wiki/Fortuna_Corman)
+- **Client:** Jump down into the Refuge.
+  - objectives (client): Gain Control of the Phi Resonators at the 4 Control Point Then Enter the Refuge
+- **This PR:** revision `descent_1_16_5`, level 45, solo, category 10000050 (Battlefield (Descent)), giver Commander Merrick → Lt. Hatch
+  - reward: 75000 XP; 4700 credits; items: Class IX EMP Bomb ×2, Class IX Armor Charger ×2, Class IX Cryogenic Grenade ×4, Class IX Incendiary Grenade ×4
+  - prerequisites: Requires completed mission 1471; Special Deliveries route
+- **TaRapedia** [Into the Refuge](https://tabularasa.fandom.com/wiki/Into_the_Refuge) [stub]: giver: Fortuna Corman; at: Descent; zone: Descent; requires: Fortuna Smiles; follow-up: Race to the Finish; credits: 4700; items: Class IX EMP Bomb; Class IX Armor Charger; Class IX Cryogenic Grenade; Class IX Incendiary Grenade; reward from: Lt. Hatch
+  - overview: ???
+  - objectives: • Gain Control of the Phi Resonators at the 4 Control Points then enter the Refuge.
+- **TaRapedia mission list** [Block AA-23 mission list](https://tabularasa.fandom.com/wiki/Block_AA-23_mission_list): zone Descent, area Block AA-23, given by Fortuna Corman
+- **TaRapedia mission list** [Merrick's Quarters mission list](https://tabularasa.fandom.com/wiki/Merrick%27s_Quarters_mission_list): zone Descent, area Merrick's Quarters, given by Commander Merrick
+- **TaRapedia mission list** [The Refuge mission list](https://tabularasa.fandom.com/wiki/The_Refuge_mission_list): zone Descent, given by Commander Merrick
+- **TR MMO DB** [Into the Refuge](https://web.archive.org/web/20081202023159/http://tr.mmodb.com/quests/into-the-refuge-344.php): level: 45; starts at npc: Commander Merrick; starts in zone: Descent; objectives: Speak with Lt. Hatch in the Refuge; reward: 4700; series: Into the Refuge
+  - related mob Lt. Hatch (not in the archived bestiary pages)
+- **TR MMO DB quest series** [Into The Refuge](https://web.archive.org/web/20120731162020/http://tr.mmodb.com/quests/seriesname-into_the_refuge/): Choosing Sides (level 45, reward 4800) → Holding Point (level 45, reward 9600) → Into the Refuge (level 45, reward 4700) → Race to the Finish (level 45, reward 9600) (series order as listed on the page; reward unit not stated)
+- **NPCs (TaRapedia NPC pages):**
+  - [Fortuna Corman](https://tabularasa.fandom.com/wiki/Fortuna_Corman): Descent, Block AA-23, /loc 545, 418, 164 (named as giver/receiver)
+  - [Lt. Hatch](https://tabularasa.fandom.com/wiki/Lt._Hatch): The Refuge, Contact (named as giver/receiver)
+  - [Commander Merrick](https://tabularasa.fandom.com/wiki/Commander_Merrick): Descent, Merrick's Quarters, /loc 382, 389, 277 (named as giver/receiver)
+
+- **Chain** (explicit prerequisite links): Just the Artifacts, Man chain (22 missions), step 4
+  - Requires: Fortuna Smiles (id 1465) — source: [TaRapedia](https://tabularasa.fandom.com/wiki/Into_the_Refuge)
+  - Requires: Eloh Down and Dirty (id 1471) — source: this PR's World data (`mission_content_definition` / `mission_reward_*`)
+  - Leads to: Race to the Finish (id 1552) — source: [TaRapedia](https://tabularasa.fandom.com/wiki/Into_the_Refuge), [TaRapedia](https://tabularasa.fandom.com/wiki/Race_to_the_Finish)
+- **TR MMO DB quest series:** "Into The Refuge", row 3 of 4 ([list](https://web.archive.org/web/20120731162020/http://tr.mmodb.com/quests/seriesname-into_the_refuge/)). The row order is an ESTIMATE of the play order. The list does not say which mission unlocks which.
+
+### 1558 — Into the Refuge [instance]
+
+
+- **Instance:** The Refuge — NPC Lt. Hatch (named as giver/receiver) is in The Refuge — source: [TaRapedia NPC](https://tabularasa.fandom.com/wiki/Lt._Hatch)
+- **Rebuild summary:**
+  - level: 45 — source: this PR's World data (`mission_content_definition` / `mission_reward_*`); 45 — source: [TR MMO DB](https://web.archive.org/web/20081202023159/http://tr.mmodb.com/quests/into-the-refuge-344.php)
+  - level ESTIMATE from zone: the Descent zone level range is 46-48 — source: [Ellatha map: Descent](https://www.ellatha.com/tr/mapsview.asp?key=Valverde+Descent) (a zone range, not this mission's own level)
+  - level ESTIMATE from zone: most Descent missions are level 45–47 (median 46, 10th–90th percentile) — derived from 35 missions in this file with a sourced level
+  - reward: 75000 XP; 4700 credits; Class IX EMP Bomb ×2, Class IX Armor Charger ×2, Class IX Cryogenic Grenade ×4, Class IX Incendiary Grenade ×4 — source: this PR's World data (`mission_content_definition` / `mission_reward_*`)
+  - reward: 4700 credits; Class IX EMP Bomb; Class IX Armor Charger; Class IX Cryogenic Grenade; Class IX Incendiary Grenade — source: [TaRapedia](https://tabularasa.fandom.com/wiki/Into_the_Refuge)
+  - reward: 4700 (the page gives no unit; probably credits — ESTIMATE) — source: [TR MMO DB](https://web.archive.org/web/20081202023159/http://tr.mmodb.com/quests/into-the-refuge-344.php)
+  - drops / mission items: not found (not critical, or not a collect mission)
+  - location: NPC Fortuna Corman: Descent, Block AA-23, /loc 545, 418, 164 — source: [TaRapedia NPC](https://tabularasa.fandom.com/wiki/Fortuna_Corman)
+- **Client:** Jump down into the Refuge.
+  - objectives (client): Gain Control of the Phi Resonators at the 4 Control Point Then Enter the Refuge
+- **This PR:** revision `descent_1_16_5`, level 45, solo, category 10000050 (Battlefield (Descent)), giver Fortuna Corman → Lt. Hatch
+  - reward: 75000 XP; 4700 credits; items: Class IX EMP Bomb ×2, Class IX Armor Charger ×2, Class IX Cryogenic Grenade ×4, Class IX Incendiary Grenade ×4
+  - prerequisites: Requires completed mission 1465; Special Deliveries route
+- **TaRapedia** [Into the Refuge](https://tabularasa.fandom.com/wiki/Into_the_Refuge) [stub]: giver: Fortuna Corman; at: Descent; zone: Descent; requires: Fortuna Smiles; follow-up: Race to the Finish; credits: 4700; items: Class IX EMP Bomb; Class IX Armor Charger; Class IX Cryogenic Grenade; Class IX Incendiary Grenade; reward from: Lt. Hatch
+  - overview: ???
+  - objectives: • Gain Control of the Phi Resonators at the 4 Control Points then enter the Refuge.
+- **TaRapedia mission list** [Block AA-23 mission list](https://tabularasa.fandom.com/wiki/Block_AA-23_mission_list): zone Descent, area Block AA-23, given by Fortuna Corman
+- **TaRapedia mission list** [Merrick's Quarters mission list](https://tabularasa.fandom.com/wiki/Merrick%27s_Quarters_mission_list): zone Descent, area Merrick's Quarters, given by Commander Merrick
+- **TaRapedia mission list** [The Refuge mission list](https://tabularasa.fandom.com/wiki/The_Refuge_mission_list): zone Descent, given by Commander Merrick
+- **TR MMO DB** [Into the Refuge](https://web.archive.org/web/20081202023159/http://tr.mmodb.com/quests/into-the-refuge-344.php): level: 45; starts at npc: Commander Merrick; starts in zone: Descent; objectives: Speak with Lt. Hatch in the Refuge; reward: 4700; series: Into the Refuge
+  - related mob Lt. Hatch (not in the archived bestiary pages)
+- **TR MMO DB quest series** [Into The Refuge](https://web.archive.org/web/20120731162020/http://tr.mmodb.com/quests/seriesname-into_the_refuge/): Choosing Sides (level 45, reward 4800) → Holding Point (level 45, reward 9600) → Into the Refuge (level 45, reward 4700) → Race to the Finish (level 45, reward 9600) (series order as listed on the page; reward unit not stated)
+- **NPCs (TaRapedia NPC pages):**
+  - [Fortuna Corman](https://tabularasa.fandom.com/wiki/Fortuna_Corman): Descent, Block AA-23, /loc 545, 418, 164 (named as giver/receiver)
+  - [Lt. Hatch](https://tabularasa.fandom.com/wiki/Lt._Hatch): The Refuge, Contact (named as giver/receiver)
+  - [Commander Merrick](https://tabularasa.fandom.com/wiki/Commander_Merrick): Descent, Merrick's Quarters, /loc 382, 389, 277 (listed under this NPC on a TaRapedia mission list)
+
+- **Chain** (explicit prerequisite links): Just the Artifacts, Man chain (22 missions), step 4
+  - Requires: Fortuna Smiles (id 1465) — source: [TaRapedia](https://tabularasa.fandom.com/wiki/Into_the_Refuge), this PR's World data (`mission_content_definition` / `mission_reward_*`)
+  - Leads to: Race to the Finish (id 1552) — source: [TaRapedia](https://tabularasa.fandom.com/wiki/Into_the_Refuge), [TaRapedia](https://tabularasa.fandom.com/wiki/Race_to_the_Finish)
+- **TR MMO DB quest series:** "Into The Refuge", row 3 of 4 ([list](https://web.archive.org/web/20120731162020/http://tr.mmodb.com/quests/seriesname-into_the_refuge/)). The row order is an ESTIMATE of the play order. The list does not say which mission unlocks which.
 
 ### 1561 — Merrick and his Mercenaries
 

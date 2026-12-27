@@ -391,3 +391,25 @@ The harness checked wrong use argument, direct fire, stale device reuse, out-of-
 ### Assisted play
 
 Discarded one setup attempt that opened the prior isolated Albright save and could not take 1528 again. Corrected both private database paths and verified the open files. On fresh 02100 the level 50 bot used invisibility and immunity, walked through 107, finished 1528 and reconnected inside Inferno. It accepted 1502, used three separate 7334 devices with argument 1 and walked back to the scout without GM kills or teleports. The client received objective completions 2, 3, 1, 4. The aggregate and final site completed together. Both missions paid once, with 4800 and 7200 credits and one Mech helmet 33620 from choice three. The saved map was 2163. This leaves normal play and visual checks open.
+
+## Set 9a · Into the Refuge
+
+### Normal client
+
+- [ ] 1553. Complete North's delivery and 1471. Confirm Merrick offers this briefing and Fortuna does not offer 1558. Use local pads 941→940, 939→938 and 937→936 to leave the quarters, then travel 303→305. Check the hostile approach to 303, waypoint discovery and the route without waypoints.
+- [ ] 1558. Complete Kath's delivery and 1465. Confirm Fortuna offers this briefing and Merrick does not offer 1553. Check pads 939→938 and 937→936, then 303→305.
+- [ ] For each route, check the exterior marker. Approach the lip, jump west and check the catch volume with normal movement and fall damage. Verify denial and safe recovery with a missing point, then retry. Check the landing, water, return volume and visibility of Hatch. Reconnect and verify the interior marker. Talk once, verify the stacks and XP below cap. Exit after control changes and rejoin the squad after recapture.
+
+### Assisted play
+
+Two private 02200 runs used separate copies of the same level 50 save. Seeded 1464, the matching prior mission and the delivery flag, started beside the giver and used invisibility, immunity and one GM move to the pit rim. The bot sent movement over the edge, used map link 820101 to enter a squad copy, walked to Hatch and completed package 1938. Each event log and save showed one objective completion for the selected ID, one reward, 4700 credits, two EMP Bombs, two Armor Chargers, four Cryogenic Grenades and four Incendiary Grenades. Both saved on 2156. This leaves the full approach, actual jump physics, normal combat and XP unchecked.
+
+### Automated verification
+
+The first runtime run exposed a missing exterior marker because the two contacts span maps. Explicit Descent scope restored the pit marker. Both variants now check the marker before entry and after an interior reload, delivery flag, abandonment, wrong contact, wrong reply, failed save and single payout. The transfer harness stepped over the lip in 1 m increments, denied each missing point with 34 held, admitted both members without 34, then proved exit after loss and re-entry into the same occupied copy after recapture.
+
+The first readiness route via 187 failed near (326, -109). Both approaches passed the client floor using 303→305. The three-map report covers 115 walks, with the older Shaw leg and Dockery risk still open. **Sight-line exception for these two noncombat missions only.** The cover terrain blocked 127 of 239 nearby samples, above the 25% threshold. All 19 samples along the actual landing walk had clear terrain sight lines to Hatch in both directions at 1.6 m eye height. Recheck combat separately before adding enemies here.
+
+SQLite upgrade, rollback to 02100 and reapply matched 30 tables. A deliberate flag 2 substitution on 1558 failed the independent check. Restoring flag 1 passed.
+
+165 targeted checks passed without skips, including Descent, three-map readiness, shared map instances, secret passages and provider migration parity. MySQL execution and the full suite remain open.

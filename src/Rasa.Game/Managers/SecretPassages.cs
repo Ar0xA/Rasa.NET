@@ -478,7 +478,6 @@ namespace Rasa.Managers
         public static void Take(Client client, Passage passage)
         {
             var player = client.Player;
-            var movement = new Movement(passage.Destination, new Vector2(passage.Rotation, 0f));
 
             Logger.WriteLog(LogType.Debug, $"{player.FamilyName} took the secret passage {passage.Name}: {player.Position} -> {passage.Destination}");
 
@@ -488,8 +487,15 @@ namespace Rasa.Managers
                 return;
             }
 
-            player.PlaceAt(passage.Destination);
-            player.Rotation = passage.Rotation;
+            MoveWithinMap(client, passage.Destination, passage.Rotation);
+        }
+
+        internal static void MoveWithinMap(Client client, Vector3 destination, float rotation)
+        {
+            var player = client.Player;
+            var movement = new Movement(destination, new Vector2(rotation, 0f));
+            player.PlaceAt(destination);
+            player.Rotation = rotation;
             client.Movement = movement;
 
             client.MoveObject(player.EntityId, movement);
