@@ -15,6 +15,15 @@ namespace Rasa.Managers
             creature?.SpawnPool is { SceneRunId: null } pool
                 ? (missions ?? MissionApplication.Instance)?.Scenes.NpcReplacement(pool.DbId) ?? default : default;
 
+        // A private hostile cannot see bystanders as targets or be hit by their area attacks.
+        // The owner's summons participate on the owner's side. Public enemies and escorts are unchanged.
+        internal static bool OutsideEncounter(Actor source, Actor target) =>
+            Excludes(source, target) || Excludes(target, source);
+
+        private static bool Excludes(Actor actor, Actor other) =>
+            actor is Creature { TargetCategory: TargetCategory.Hostile, SpawnPool: { SceneOwnerOnly: true } pool } &&
+            Pvp.Controller(other)?.Id != pool.ScenarioOwnerCharacterId;
+
         internal static bool IsScoped(Creature creature) =>
             creature?.DbId == O.Sandorf || creature?.SpawnPool?.SceneOwnerOnly == true || Replacement(creature).Mission != 0;
 

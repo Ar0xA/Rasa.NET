@@ -1,3 +1,4 @@
+using System.Linq;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Rasa.Data;
@@ -29,7 +30,7 @@ namespace Rasa.Test.Missions.Descent
         }
 
         [TestMethod]
-        public void TwoCharactersCanDeliverToOppositeOfficersInTheSameFort()
+        public void TwoCharactersCanDeliverToOppositeOfficersAndSeeDifferentMerricks()
         {
             using var h = WildernessRuntimeTestHarness.Create();
             var map = DescentFortVirgilTests.Enter(h);
@@ -75,12 +76,72 @@ namespace Rasa.Test.Missions.Descent
                 Assert.IsFalse(h.Manager.AcceptOfferedMission(h.Client, merrick.EntityId, 1471));
                 Assert.IsTrue(h.Manager.AcceptOfferedMission(other, merrick.EntityId, 1471));
                 Assert.IsTrue(h.Manager.AcceptOfferedMission(h.Client, kath.EntityId, 1465));
+                var fortuna = Npc(map, 510156);
+                Talk(h, fortuna, 1465, 1);
+                W.CompleteAndCheckReward(h, fortuna, 1465, 0, 60000, 3450);
+                ChallengeMerrick(h, map, fortuna, merrick, other);
             }
             finally
             {
                 CellManager.Instance.RemoveFromWorld(other);
                 map.ClientList.Remove(other);
             }
+        }
+
+        private static void ChallengeMerrick(WildernessRuntimeTestHarness h, MapChannel map,
+            Creature fortuna, Creature merrick, Client other)
+        {
+            void Level(byte level)
+            {
+                using var unit = h.CreateChar();
+                unit.Characters.UpdateCharacterProgression(h.Client.Player.Id, h.Client.Player.Experience, level);
+                h.Client.Player.Level = level;
+            }
+
+            Creature Rival() => Living(map).SingleOrDefault(c => c.DbId == 820019);
+            Level(46);
+            Assert.IsFalse(PlateauRetreadCampTests.Offers(h, fortuna, 1561));
+            Level(47);
+            Accept(h, fortuna, 1561);
+            Assert.IsNull(Rival());
+            Assert.IsEmpty(Topics(h, fortuna, 1561));
+            Talk(h, merrick, 1561, 2);
+            var rival = Rival();
+            Assert.IsNotNull(rival);
+            Assert.AreEqual(TargetCategory.Hostile, rival.TargetCategory);
+            Assert.IsTrue(MissionNpcVisibility.IsShownTo(h.Client, rival));
+            Assert.IsFalse(MissionNpcVisibility.IsShownTo(h.Client, merrick, h.Manager));
+            Assert.IsTrue(MissionNpcVisibility.IsShownTo(other, merrick, h.Manager));
+            Assert.IsFalse(MissionNpcVisibility.IsShownTo(other, rival));
+            Assert.IsTrue(h.Manager.OpenNpcConversation(other, merrick.EntityId));
+            Assert.IsFalse(h.Manager.OpenNpcConversation(h.Client, merrick.EntityId));
+            Assert.IsTrue(AbilityManager.IsAttackable(h.Client.Player, rival));
+            Assert.IsFalse(AbilityManager.IsAttackable(other.Player, rival));
+            Assert.IsTrue(BehaviorManager.MayFight(rival, h.Client.Player.EntityId));
+            Assert.IsFalse(BehaviorManager.MayFight(rival, other.Player.EntityId));
+            Assert.AreEqual(0, ActorManager.Instance.Damage(map, rival, 100, other.Player));
+            Assert.AreEqual(0, ActorManager.Instance.Damage(map, other.Player, 100, rival));
+            Assert.IsGreaterThan(0, ActorManager.Instance.Damage(map, rival, 100, h.Client.Player));
+            Assert.IsTrue(h.Manager.TryAbandon(h.Client, 1561));
+            Assert.IsNull(Rival());
+            Assert.IsTrue(MissionNpcVisibility.IsShownTo(h.Client, merrick, h.Manager));
+            Accept(h, fortuna, 1561);
+            Talk(h, merrick, 1561, 2);
+            h.Manager.Scenes.Detach(h.Client, map);
+            W.Reload(h);
+            h.Manager.Scenes.Resume(h.Client);
+            rival = Rival();
+            Assert.IsNotNull(rival);
+            Assert.IsFalse(h.Client.Player.Missions[1561].Completeable);
+            h.MoveTo(rival.Position);
+            Assert.IsFalse(MissionNpcVisibility.IsShownTo(h.Client, merrick, h.Manager));
+            ActorManager.Instance.Damage(map, rival, 1000000, h.Client.Player);
+            h.Manager.Scenes.Tick(map);
+            Assert.IsTrue(h.Client.Player.Missions[1561].Completeable);
+            Assert.IsTrue(MissionNpcVisibility.IsShownTo(h.Client, merrick, h.Manager));
+            Assert.IsFalse(other.Player.Missions[1471].Completeable);
+            FailedTurnInPaysNothing(h, fortuna, 1561, 0);
+            W.CompleteAndCheckReward(h, fortuna, 1561, 0, 130000, 9400);
         }
 
         [TestMethod]

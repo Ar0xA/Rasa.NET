@@ -500,6 +500,7 @@ namespace Rasa.Managers
 
         internal static bool IsHostileTarget(MapChannel map, Actor source, Creature target) =>
             IsLivingOnMap(map, source) && IsLivingOnMap(map, target) &&
+            !MissionNpcVisibility.OutsideEncounter(source, target) &&
             Game.Missions.World.CreatureGameplayRules.CanParticipateInCombat(target) &&
             (source is Creature attacker
                 ? BehaviorManager.MayFight(attacker, target.EntityId)

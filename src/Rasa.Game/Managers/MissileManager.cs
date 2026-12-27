@@ -135,7 +135,8 @@ namespace Rasa.Managers
             // a creature anything its own category may fight (TargetCategories), as Mind Control
             // bends it (BehaviorManager.MayFight). The client does not offer the rest as targets;
             // this is the server holding to it.
-            if (missile.Source != null && (missile.Source is Manifestation shooter
+            if (MissionNpcVisibility.OutsideEncounter(missile.Source, creature) ||
+                missile.Source != null && (missile.Source is Manifestation shooter
                                                ? !TargetCategories.PlayerMayAttack(creature.TargetCategory) && !Pvp.IsEnemySummon(shooter, creature)
                                            : missile.Source is Creature attacker ? !BehaviorManager.MayFight(attacker, creature.EntityId)
                                            : true))
@@ -418,7 +419,8 @@ namespace Rasa.Managers
 
             // The same rule where the damage lands, for any path that did not go through the
             // launch check: a player's hit on a player does nothing unless PvP allows it.
-            if (missile.Source is Manifestation attackerPlayer && actor is Manifestation defenderPlayer
+            if (MissionNpcVisibility.OutsideEncounter(missile.Source, actor) ||
+                missile.Source is Manifestation attackerPlayer && actor is Manifestation defenderPlayer
                 && !PlayersMayFight(attackerPlayer, defenderPlayer))
             {
                 missile.DamageA = 0;
@@ -842,7 +844,8 @@ namespace Rasa.Managers
             if (action.TargetId != 0 && action.Actor is Manifestation aiming &&
                 EntityManager.Instance.GetEntityType(action.TargetId) == EntityType.Creature &&
                 EntityManager.Instance.GetCreature(action.TargetId) is { } notAnEnemy &&
-                !TargetCategories.PlayerMayAttack(notAnEnemy.TargetCategory) && !Pvp.IsEnemySummon(aiming, notAnEnemy))
+                (MissionNpcVisibility.OutsideEncounter(aiming, notAnEnemy) ||
+                 !TargetCategories.PlayerMayAttack(notAnEnemy.TargetCategory) && !Pvp.IsEnemySummon(aiming, notAnEnemy)))
                 action.TargetId = 0;
 
             // get distance between actors

@@ -112,3 +112,17 @@ No assisted bot or client results yet. Keep any repositioning, waypoint grants a
 ### Set 4b · Automated verification on 27 December 2026
 
 The 56 focused tests included provider operation parity, the mission branches, the zone scan and a server transfer test. The test walked in steps of at most 1 m, advanced the passage clock, acknowledged six transfers and checked for unintended returns. The first zone scan flagged three direct overland walks. Explicit waypoint routing cleared those floor checks. The exterior approach still crosses hostile territory near (528, 352, 87). Check 531154 and 531148 in both directions. The in-memory SQLite upgrade, rollback and reapply matched 27 tables. Redirecting exit 941 to junction 938 deliberately failed the link check. Restoring it to 940 passed.
+
+### Set 4b · Normal play, Merrick and his Mercenaries
+
+- [ ] 1561. Deliver to Kath and finish Fortuna Smiles. Check the first offer from Fortuna at level 47. Compare with a level 46 character and North's path. Decline, reopen and accept. Ride 940 to the quarters. Confirm only the talk objective appears first.
+- [ ] Speak to Merrick with a second player on 1471 beside him. Check the hostile copy attacks only the speaker, the second player keeps the public contact and neither can damage the other's mission actors. Abandon mid-fight and retry. Relog during the fight. Confirm one opponent, one elimination and no extra mercenary objective.
+- [ ] Take the return pad 941. Test full inventory, the four armor previews, one reward from Fortuna and no repeated payout. Record fight duration, damage and any target or visibility problems.
+
+### Set 4b · Assisted play, 1561
+
+No assisted bot or client pass recorded. The automated test sets character levels directly and uses injected damage. It does not measure fight balance.
+
+### Set 4b · Automated verification, 1561
+
+All 184 targeted tests passed, including combat regressions and provider operation parity. The two-character test follows opposite deliveries. It checks the 46/47 gate, the public conversation for the second character, the personal hostile for the first, damage in both directions, abandon, detach and resume, one kill, failed save and single payout. All 59 zone walks passed with the documented waypoint routes. The farm scanner expects automatic pools. Its single accepted exception is 1561 objective 1, whose opponent appears once from the conversation. SQLite upgrade, rollback and reapply matched 27 tables. Substituting package 1460 for 1457 failed the independent check. The scan found all 14 implemented missions. MySQL execution and the full suite remain open.

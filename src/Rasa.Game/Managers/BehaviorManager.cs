@@ -203,7 +203,8 @@ namespace Rasa.Managers
                 // them look like.
                 // An Aggressive summon also goes for its master's enemies across a wargame, unless
                 // PvP Safety is on them (Pvp.SummonMayFight).
-                if (client.Player == null || (!TargetCategories.Seeks(creature.TargetCategory, client.Player.CombatCategory)
+                if (client.Player == null || MissionNpcVisibility.OutsideEncounter(creature, client.Player) ||
+                    (!TargetCategories.Seeks(creature.TargetCategory, client.Player.CombatCategory)
                     && !(Pvp.SummonMayFight(creature, client.Player.EntityId) && !Pvp.IsSafe(client.Player))))
                     continue;
 
@@ -252,7 +253,7 @@ namespace Rasa.Managers
                 if (tCreature.KeptFromCreatures && creature.MasterEntityId == 0)
                     continue;
 
-                if (tCreature == creature)
+                if (tCreature == creature || MissionNpcVisibility.OutsideEncounter(creature, tCreature))
                     continue;
 
                 // A control point's assault troop or sortie trooper seeks the point's garrison only (Creature.SeeksOnly).
@@ -2998,7 +2999,7 @@ namespace Rasa.Managers
 
             if (EntityManager.Instance.Creatures.TryGetValue(entityId, out var other))
             {
-                if (other == creature || LandingZoneAssaultTargeting.IsServiceTarget(creature, other) || !Game.Missions.World.CreatureGameplayRules.CanParticipateInCombat(other))
+                if (other == creature || MissionNpcVisibility.OutsideEncounter(creature, other) || LandingZoneAssaultTargeting.IsServiceTarget(creature, other) || !Game.Missions.World.CreatureGameplayRules.CanParticipateInCombat(other))
                     return false;
 
                 // A negotiator left free is the players' to fight, not the creatures' round him.
@@ -3018,7 +3019,8 @@ namespace Rasa.Managers
             }
 
             if (EntityManager.Instance.Players.TryGetValue(entityId, out var player))
-                return pump != AbilityManager.MindControlSubversion && TargetCategories.MayFightPlayer(creature.TargetCategory, player.CombatCategory);
+                return !MissionNpcVisibility.OutsideEncounter(creature, player) &&
+                       pump != AbilityManager.MindControlSubversion && TargetCategories.MayFightPlayer(creature.TargetCategory, player.CombatCategory);
 
             // A Personal Waypoint (PersonalWaypoints) is fought by what fights its owner, and so is
             // a Hortimonculus (AbilityManager). A Confused or Subverted creature has turned on

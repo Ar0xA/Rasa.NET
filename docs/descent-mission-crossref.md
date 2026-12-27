@@ -1,6 +1,6 @@
 # Valverde Descent missions: sources (cross-reference)
 
-The 13 missions of the Valverde Descent quest branch, taken from the full mission cross-reference of the 1.16.5.0
+The 14 missions of the Valverde Descent quest branch, taken from the full mission cross-reference of the 1.16.5.0
 client. For each mission: the client text and objectives, the sources found (TaRapedia, TR MMO DB, Ellatha,
 Ten Ton Hammer, archived fan and official pages, patch notes) and a rebuild summary with the source of each
 value. Values without a source are marked ESTIMATE. "This PR" rows (where present) show the data this PR adds.
@@ -9,7 +9,7 @@ Playtest status and the deviations from the original game: `docs/descent-playtes
 
 | Zone | Missions |
 | --- | ---: |
-| Descent | 13 |
+| Descent | 14 |
 
 ## Descent
 
@@ -19,7 +19,7 @@ Playtest status and the deviations from the original game: `docs/descent-playtes
 - **Rebuild summary:**
   - level: 46 — source: this PR's World data (`mission_content_definition` / `mission_reward_*`)
   - level ESTIMATE from zone: the Descent zone level range is 46-48 — source: [Ellatha map: Descent](https://www.ellatha.com/tr/mapsview.asp?key=Valverde+Descent) (a zone range, not this mission's own level)
-  - level ESTIMATE from zone: most Descent missions are level 45–50 (median 46, 10th–90th percentile) — derived from 27 missions in this file with a sourced level
+  - level ESTIMATE from zone: most Descent missions are level 45–50 (median 46, 10th–90th percentile) — derived from 28 missions in this file with a sourced level
   - reward: 60000 XP; 3450 credits; choose 1 of: Mech Armor Legs, Graviton Armor Gloves, Stealth Armor Legs, Bio Armor Helmet — source: this PR's World data (`mission_content_definition` / `mission_reward_*`)
   - reward: Telechute (mission item, removed on completion) — source: [web](https://tabularasa.fandom.com/wiki/Fort_Virgil_mission_list)
   - drops / mission items: not found (not critical, or not a collect mission)
@@ -47,7 +47,7 @@ Playtest status and the deviations from the original game: `docs/descent-playtes
 - **Rebuild summary:**
   - level: 46 — source: this PR's World data (`mission_content_definition` / `mission_reward_*`)
   - level ESTIMATE from zone: the Descent zone level range is 46-48 — source: [Ellatha map: Descent](https://www.ellatha.com/tr/mapsview.asp?key=Valverde+Descent) (a zone range, not this mission's own level)
-  - level ESTIMATE from zone: most Descent missions are level 45–50 (median 46, 10th–90th percentile) — derived from 27 missions in this file with a sourced level
+  - level ESTIMATE from zone: most Descent missions are level 45–50 (median 46, 10th–90th percentile) — derived from 28 missions in this file with a sourced level
   - reward: 90000 XP; 5100 credits; choose 1 of: Mech Armor Legs, Graviton Armor Gloves, Stealth Armor Legs, Bio Armor Helmet — source: this PR's World data (`mission_content_definition` / `mission_reward_*`)
   - drops / mission items: not found (not critical, or not a collect mission)
   - location: zone Descent only
@@ -68,7 +68,7 @@ Playtest status and the deviations from the original game: `docs/descent-playtes
 - **Rebuild summary:**
   - level: 46 — source: this PR's World data (`mission_content_definition` / `mission_reward_*`)
   - level ESTIMATE from zone: the Descent zone level range is 46-48 — source: [Ellatha map: Descent](https://www.ellatha.com/tr/mapsview.asp?key=Valverde+Descent) (a zone range, not this mission's own level)
-  - level ESTIMATE from zone: most Descent missions are level 45–50 (median 46, 10th–90th percentile) — derived from 27 missions in this file with a sourced level
+  - level ESTIMATE from zone: most Descent missions are level 45–50 (median 46, 10th–90th percentile) — derived from 28 missions in this file with a sourced level
   - reward: 60000 XP; 3450 credits; choose 1 of: Mech Armor Legs, Graviton Armor Gloves, Stealth Armor Legs, Bio Armor Helmet — source: this PR's World data (`mission_content_definition` / `mission_reward_*`)
   - reward: 60,000 XP; 4,500 credits; Class IX EMP Bomb (2); Class IX Armor Charger (2); Class IX Cryogenic Grenade (4); Class IX Incendiary Grenade (4) — source: [TaRapedia](https://tabularasa.fandom.com/wiki/The_skeletons_in_your_closet)
   - drops / mission items: not found (not critical, or not a collect mission)
@@ -93,7 +93,7 @@ Playtest status and the deviations from the original game: `docs/descent-playtes
 - **Rebuild summary:**
   - level: 46 — source: this PR's World data (`mission_content_definition` / `mission_reward_*`)
   - level ESTIMATE from zone: the Descent zone level range is 46-48 — source: [Ellatha map: Descent](https://www.ellatha.com/tr/mapsview.asp?key=Valverde+Descent) (a zone range, not this mission's own level)
-  - level ESTIMATE from zone: most Descent missions are level 45–50 (median 46, 10th–90th percentile) — derived from 27 missions in this file with a sourced level
+  - level ESTIMATE from zone: most Descent missions are level 45–50 (median 46, 10th–90th percentile) — derived from 28 missions in this file with a sourced level
   - reward: 130000 XP; 6900 credits; choose 1 of: Mech Armor Legs, Graviton Armor Gloves, Stealth Armor Legs, Bio Armor Helmet — source: this PR's World data (`mission_content_definition` / `mission_reward_*`)
   - drops / mission items: not found (not critical, or not a collect mission)
   - location: zone Descent only
@@ -108,7 +108,7 @@ Playtest status and the deviations from the original game: `docs/descent-playtes
 - **Rebuild summary:**
   - level: 46 — source: this PR's World data (`mission_content_definition` / `mission_reward_*`)
   - level ESTIMATE from zone: the Descent zone level range is 46-48 — source: [Ellatha map: Descent](https://www.ellatha.com/tr/mapsview.asp?key=Valverde+Descent) (a zone range, not this mission's own level)
-  - level ESTIMATE from zone: most Descent missions are level 45–50 (median 46, 10th–90th percentile) — derived from 27 missions in this file with a sourced level
+  - level ESTIMATE from zone: most Descent missions are level 45–50 (median 46, 10th–90th percentile) — derived from 28 missions in this file with a sourced level
   - reward: 60000 XP; 3450 credits; choose 1 of: Mech Armor Legs, Graviton Armor Gloves, Stealth Armor Legs, Bio Armor Helmet — source: this PR's World data (`mission_content_definition` / `mission_reward_*`)
   - drops / mission items: not found (not critical, or not a collect mission)
   - location: zone Descent only
@@ -118,7 +118,7 @@ Playtest status and the deviations from the original game: `docs/descent-playtes
   - reward: 60000 XP; 3450 credits; choose 1 of: Mech Armor Legs, Graviton Armor Gloves, Stealth Armor Legs, Bio Armor Helmet
 - **RGTR official site** [rgtr.com:80/news/patch_notes/patch_notes_and_known_issues_109.html](https://web.archive.org/web/20071011062613/http://rgtr.com:80/news/patch_notes/patch_notes_and_known_issues_109.html): “Mission: Take a Flying Leap / Issue: The mission does not complete if you choose to jump 3 times / Mission: Just the Artifacts, Man / Issue: The mission is not offered correctly to the player / Mission: The General’s Daughter”
 
-- **Chain** (explicit prerequisite links): Just the Artifacts, Man chain (21 missions), step 1
+- **Chain** (explicit prerequisite links): Just the Artifacts, Man chain (22 missions), step 1
   - Leads to: Special Deliveries (id 1464) — source: this PR's World data (`mission_content_definition` / `mission_reward_*`)
 
 ### 1462 — Defender of the Weak
@@ -127,7 +127,7 @@ Playtest status and the deviations from the original game: `docs/descent-playtes
 - **Rebuild summary:**
   - level: 46 — source: this PR's World data (`mission_content_definition` / `mission_reward_*`); 45 — source: [TR MMO DB](https://web.archive.org/web/20081202022327/http://tr.mmodb.com/quests/defender-of-the-weak-343.php)
   - level ESTIMATE from zone: the Descent zone level range is 46-48 — source: [Ellatha map: Descent](https://www.ellatha.com/tr/mapsview.asp?key=Valverde+Descent) (a zone range, not this mission's own level)
-  - level ESTIMATE from zone: most Descent missions are level 45–50 (median 46, 10th–90th percentile) — derived from 27 missions in this file with a sourced level
+  - level ESTIMATE from zone: most Descent missions are level 45–50 (median 46, 10th–90th percentile) — derived from 28 missions in this file with a sourced level
   - reward: 90000 XP; 5100 credits; choose 1 of: Mech Armor Legs, Graviton Armor Gloves, Stealth Armor Legs, Bio Armor Helmet — source: this PR's World data (`mission_content_definition` / `mission_reward_*`)
   - drops / mission items: not found (not critical, or not a collect mission)
   - location: Fortuna, zone Descent — Storyline Bosses. To get to them easily, enter a teleporter at 650, 120, then take a quick left and enter another teleporter. Fortuna is here, to get to Merrick, go forward … — source: [Ellatha boss NPC](https://www.ellatha.com/tr/bossnpcview.asp?key=Fortuna)
@@ -155,7 +155,7 @@ Playtest status and the deviations from the original game: `docs/descent-playtes
 - **Rebuild summary:**
   - level: 46 — source: this PR's World data (`mission_content_definition` / `mission_reward_*`)
   - level ESTIMATE from zone: the Descent zone level range is 46-48 — source: [Ellatha map: Descent](https://www.ellatha.com/tr/mapsview.asp?key=Valverde+Descent) (a zone range, not this mission's own level)
-  - level ESTIMATE from zone: most Descent missions are level 45–50 (median 46, 10th–90th percentile) — derived from 27 missions in this file with a sourced level
+  - level ESTIMATE from zone: most Descent missions are level 45–50 (median 46, 10th–90th percentile) — derived from 28 missions in this file with a sourced level
   - reward: 130000 XP; 6900 credits; choose 1 of: Mech Armor Legs, Graviton Armor Gloves, Stealth Armor Legs, Bio Armor Helmet — source: this PR's World data (`mission_content_definition` / `mission_reward_*`)
   - drops / mission items: not found (not critical, or not a collect mission)
   - location: zone Descent only
@@ -170,7 +170,7 @@ Playtest status and the deviations from the original game: `docs/descent-playtes
 - **Rebuild summary:**
   - level: 46 — source: this PR's World data (`mission_content_definition` / `mission_reward_*`)
   - level ESTIMATE from zone: the Descent zone level range is 46-48 — source: [Ellatha map: Descent](https://www.ellatha.com/tr/mapsview.asp?key=Valverde+Descent) (a zone range, not this mission's own level)
-  - level ESTIMATE from zone: most Descent missions are level 45–50 (median 46, 10th–90th percentile) — derived from 27 missions in this file with a sourced level
+  - level ESTIMATE from zone: most Descent missions are level 45–50 (median 46, 10th–90th percentile) — derived from 28 missions in this file with a sourced level
   - reward: 60000 XP; 3450 credits; choose 1 of: Mech Armor Legs, Graviton Armor Gloves, Stealth Armor Legs, Bio Armor Helmet — source: this PR's World data (`mission_content_definition` / `mission_reward_*`)
   - drops / mission items: not found (not critical, or not a collect mission)
   - location: zone Descent only
@@ -183,7 +183,7 @@ Playtest status and the deviations from the original game: `docs/descent-playtes
 - **NPCs (TaRapedia NPC pages):**
   - [Commander Merrick](https://tabularasa.fandom.com/wiki/Commander_Merrick): Descent, Merrick's Quarters, /loc 382, 389, 277 (named in client text)
 
-- **Chain** (explicit prerequisite links): Just the Artifacts, Man chain (21 missions), step 2
+- **Chain** (explicit prerequisite links): Just the Artifacts, Man chain (22 missions), step 2
   - Requires: Just the Artifacts, Man (id 1406) — source: this PR's World data (`mission_content_definition` / `mission_reward_*`)
   - Leads to: Fortuna Smiles (id 1465) — source: [TaRapedia](https://tabularasa.fandom.com/wiki/Fortuna_Smiles), this PR's World data (`mission_content_definition` / `mission_reward_*`)
   - Leads to: Eloh Down and Dirty (id 1471) — source: this PR's World data (`mission_content_definition` / `mission_reward_*`)
@@ -194,7 +194,7 @@ Playtest status and the deviations from the original game: `docs/descent-playtes
 - **Rebuild summary:**
   - level: 46 — source: this PR's World data (`mission_content_definition` / `mission_reward_*`)
   - level ESTIMATE from zone: the Descent zone level range is 46-48 — source: [Ellatha map: Descent](https://www.ellatha.com/tr/mapsview.asp?key=Valverde+Descent) (a zone range, not this mission's own level)
-  - level ESTIMATE from zone: most Descent missions are level 45–50 (median 46, 10th–90th percentile) — derived from 27 missions in this file with a sourced level
+  - level ESTIMATE from zone: most Descent missions are level 45–50 (median 46, 10th–90th percentile) — derived from 28 missions in this file with a sourced level
   - reward: 60000 XP; 3450 credits; choose 1 of: Mech Armor Legs, Graviton Armor Gloves, Stealth Armor Legs, Bio Armor Helmet — source: this PR's World data (`mission_content_definition` / `mission_reward_*`)
   - drops / mission items: not found (not critical, or not a collect mission)
   - location: NPC Fortuna Corman: Descent, Block AA-23, /loc 545, 418, 164 — source: [TaRapedia NPC](https://tabularasa.fandom.com/wiki/Fortuna_Corman)
@@ -214,10 +214,11 @@ Playtest status and the deviations from the original game: `docs/descent-playtes
 - **Ellatha boss NPC** [Fortuna](https://www.ellatha.com/tr/bossnpcview.asp?key=Fortuna): zone Descent; Storyline Bosses. To get to them easily, enter a teleporter at 650, 120, then take a quick left and enter another teleporter. Fortuna is here, to get to Merrick, go forward into another teleporter. You must be level 47 to complete the appropriate quest, and have finished the delivery mission for the commander in Fort Virgil.; needed for: Descent Targets of Opportunity (boss named in client text)
 - **Ellatha boss NPC** [Fortuna](https://www.ellatha.com/tr/bossnpcview.asp?key=Fortuna&id=78): zone Descent; Storyline Bosses. To get to them easily, enter a teleporter at 650, 120, then take a quick left and enter another teleporter. Fortuna is here, to get to Merrick, go forward into another teleporter. You must be level 47 to complete the appropriate quest, and have finished the delivery mission for the commander in Fort Virgil.; needed for: Descent Targets of Opportunity (boss named in client text)
 
-- **Chain** (explicit prerequisite links): Just the Artifacts, Man chain (21 missions), step 3
+- **Chain** (explicit prerequisite links): Just the Artifacts, Man chain (22 missions), step 3
   - Requires: Special Deliveries (id 1464) — source: [TaRapedia](https://tabularasa.fandom.com/wiki/Fortuna_Smiles), this PR's World data (`mission_content_definition` / `mission_reward_*`)
   - Leads to: Into the Refuge (id 1553) — source: [TaRapedia](https://tabularasa.fandom.com/wiki/Into_the_Refuge)
   - Leads to: Into the Refuge (id 1558) — source: [TaRapedia](https://tabularasa.fandom.com/wiki/Into_the_Refuge)
+  - Leads to: Merrick and his Mercenaries (id 1561) — source: this PR's World data (`mission_content_definition` / `mission_reward_*`)
 
 ### 1471 — Eloh Down and Dirty
 
@@ -226,7 +227,7 @@ Playtest status and the deviations from the original game: `docs/descent-playtes
 - **Rebuild summary:**
   - level: 46 — source: this PR's World data (`mission_content_definition` / `mission_reward_*`); 45 — source: [TR MMO DB quest list](https://web.archive.org/web/20120731172426/http://tr.mmodb.com/quests/startingzone-descent/)
   - level ESTIMATE from zone: the Descent zone level range is 46-48 — source: [Ellatha map: Descent](https://www.ellatha.com/tr/mapsview.asp?key=Valverde+Descent) (a zone range, not this mission's own level)
-  - level ESTIMATE from zone: most Descent missions are level 45–50 (median 46, 10th–90th percentile) — derived from 27 missions in this file with a sourced level
+  - level ESTIMATE from zone: most Descent missions are level 45–50 (median 46, 10th–90th percentile) — derived from 28 missions in this file with a sourced level
   - reward: 280000 XP; 9400 credits; choose 1 of: Reflective Armor Boots, Hazmat Armor Boots, Stealth Armor Legs, Motor Assist Armor Boots — source: this PR's World data (`mission_content_definition` / `mission_reward_*`)
   - reward: 280000 XP; 9400 credits; Wellcare Reflective Armor Boots; Astra Hazmat Armor Boots; Astra Stealth Armor Legs; Vitalius Motor Assist Armor Boots — source: [TaRapedia](https://tabularasa.fandom.com/wiki/Eloh_Down_and_Dirty)
   - drops / mission items: And me and my boys are going to find out the secret, you better believe it! It's all down to the science - that same 'science' that your little Logos powers come from — source: [TaRapedia](https://tabularasa.fandom.com/wiki/Eloh_Down_and_Dirty)
@@ -249,7 +250,7 @@ Playtest status and the deviations from the original game: `docs/descent-playtes
 - **Drops / item sources:**
   - And me and my boys are going to find out the secret, you better believe it! It's all down to the science - that same 'science' that your little Logos powers come from — source: [TaRapedia](https://tabularasa.fandom.com/wiki/Eloh_Down_and_Dirty)
 
-- **Chain** (explicit prerequisite links): Just the Artifacts, Man chain (21 missions), step 3
+- **Chain** (explicit prerequisite links): Just the Artifacts, Man chain (22 missions), step 3
   - Requires: Special Deliveries (id 1464) — source: this PR's World data (`mission_content_definition` / `mission_reward_*`)
   - Leads to: Betrayal of Fortuna (id 1466) — source: [TaRapedia](https://tabularasa.fandom.com/wiki/Betrayal_of_Fortuna), [TaRapedia](https://tabularasa.fandom.com/wiki/Eloh_Down_and_Dirty)
 
@@ -261,7 +262,7 @@ Client conversations 13349, 13406, 13354, 13357 and 13360 locate this mission at
 - **Rebuild summary:**
   - level: 46 — source: this PR's World data (`mission_content_definition` / `mission_reward_*`)
   - level ESTIMATE from zone: the Descent zone level range is 46-48 — source: [Ellatha map: Descent](https://www.ellatha.com/tr/mapsview.asp?key=Valverde+Descent) (a zone range, not this mission's own level)
-  - level ESTIMATE from zone: most Descent missions are level 45–50 (median 46, 10th–90th percentile) — derived from 27 missions in this file with a sourced level
+  - level ESTIMATE from zone: most Descent missions are level 45–50 (median 46, 10th–90th percentile) — derived from 28 missions in this file with a sourced level
   - reward: 60000 XP; 3450 credits; choose 1 of: Mech Armor Legs, Graviton Armor Gloves, Stealth Armor Legs, Bio Armor Helmet — source: this PR's World data (`mission_content_definition` / `mission_reward_*`)
   - drops / mission items: not found (not critical, or not a collect mission)
   - location: zone Descent only
@@ -276,7 +277,7 @@ Client conversations 13349, 13406, 13354, 13357 and 13360 locate this mission at
 - **Rebuild summary:**
   - level: 46 — source: this PR's World data (`mission_content_definition` / `mission_reward_*`)
   - level ESTIMATE from zone: the Descent zone level range is 46-48 — source: [Ellatha map: Descent](https://www.ellatha.com/tr/mapsview.asp?key=Valverde+Descent) (a zone range, not this mission's own level)
-  - level ESTIMATE from zone: most Descent missions are level 45–50 (median 46, 10th–90th percentile) — derived from 27 missions in this file with a sourced level
+  - level ESTIMATE from zone: most Descent missions are level 45–50 (median 46, 10th–90th percentile) — derived from 28 missions in this file with a sourced level
   - reward: 130000 XP; 6900 credits; choose 1 of: Cryogenic Net Gun, Incendiary Leech Gun, Pulse Grenade Launcher, Pulse Rifle — source: this PR's World data (`mission_content_definition` / `mission_reward_*`)
   - drops / mission items: not found (not critical, or not a collect mission)
   - location: zone Descent only
@@ -293,7 +294,7 @@ Client conversations 13349, 13406, 13354, 13357 and 13360 locate this mission at
 - **Rebuild summary:**
   - level: 46 — source: this PR's World data (`mission_content_definition` / `mission_reward_*`)
   - level ESTIMATE from zone: the Descent zone level range is 46-48 — source: [Ellatha map: Descent](https://www.ellatha.com/tr/mapsview.asp?key=Valverde+Descent) (a zone range, not this mission's own level)
-  - level ESTIMATE from zone: most Descent missions are level 45–50 (median 46, 10th–90th percentile) — derived from 27 missions in this file with a sourced level
+  - level ESTIMATE from zone: most Descent missions are level 45–50 (median 46, 10th–90th percentile) — derived from 28 missions in this file with a sourced level
   - reward: 130000 XP; 6900 credits; choose 1 of: Mech Armor Legs, Graviton Armor Gloves, Stealth Armor Legs, Bio Armor Helmet — source: this PR's World data (`mission_content_definition` / `mission_reward_*`)
   - drops / mission items: not found (not critical, or not a collect mission)
   - location: zone Descent only
@@ -303,3 +304,29 @@ Client conversations 13349, 13406, 13354, 13357 and 13360 locate this mission at
   - reward: 130000 XP; 6900 credits; choose 1 of: Mech Armor Legs, Graviton Armor Gloves, Stealth Armor Legs, Bio Armor Helmet
 - **Web:** zone: Foreas / Valverde / Descent (Antaeus Hollow); giver: Science Officer Burr — Listed under Science Officer Burr at Antaeus Hollow. Sources: [Antaeus Hollow mission list - TaRapedia](https://tabularasa.fandom.com/wiki/Antaeus_Hollow_mission_list)
 - **TaRapedia mission list** [Antaeus Hollow mission list](https://tabularasa.fandom.com/wiki/Antaeus_Hollow_mission_list): zone Descent, area Antaeus Hollow, given by Science Officer Burr
+
+### 1561 — Merrick and his Mercenaries
+
+
+- **Rebuild summary:**
+  - level: 47 — source: this PR's World data (`mission_content_definition` / `mission_reward_*`)
+  - level ESTIMATE from zone: the Descent zone level range is 46-48 — source: [Ellatha map: Descent](https://www.ellatha.com/tr/mapsview.asp?key=Valverde+Descent) (a zone range, not this mission's own level)
+  - level ESTIMATE from zone: most Descent missions are level 45–50 (median 46, 10th–90th percentile) — derived from 28 missions in this file with a sourced level
+  - reward: 130000 XP; 9400 credits; choose 1 of: Reflective Armor Boots, Hazmat Armor Boots, Stealth Armor Legs, Motor Assist Armor Boots — source: this PR's World data (`mission_content_definition` / `mission_reward_*`)
+  - drops / mission items: not found (not critical, or not a collect mission)
+  - location: NPC Fortuna Corman: Descent, Block AA-23, /loc 545, 418, 164 — source: [TaRapedia NPC](https://tabularasa.fandom.com/wiki/Fortuna_Corman)
+  - location: Commander Merrick, zone Descent — Storyline Bosses. To get to them easily, enter a teleporter at 650, 120, then take a quick left and enter another teleporter. Fortuna is here, to get to Merrick, go … — source: [Ellatha boss NPC](https://www.ellatha.com/tr/bossnpcview.asp?key=Commander+Merrick&id=79)
+- **Client:** Locate Commander Merrick in Mal Dys. Try to convince him to stop colluding with the Bane.
+  - objectives (client): Eliminate Commander Merrick; Speak to Commander Merrick on Fortuna's behalf
+- **This PR:** revision `descent_1_16_5`, level 47, solo, category 10000050 (Battlefield (Descent)), giver Fortuna Corman
+  - reward: 130000 XP; 9400 credits; choose 1 of: Reflective Armor Boots, Hazmat Armor Boots, Stealth Armor Legs, Motor Assist Armor Boots
+  - prerequisites: Requires completed mission 1465; Delivered the package to Kath; Requires level 47
+- **Where (locations / coordinates):**
+  - Commander Merrick, zone Descent — Storyline Bosses. To get to them easily, enter a teleporter at 650, 120, then take a quick left and enter another teleporter. Fortuna is here, to get to Merrick, go forward into another teleporter. You must be level 47 to … — source: [Ellatha boss NPC](https://www.ellatha.com/tr/bossnpcview.asp?key=Commander+Merrick&id=79)
+- **NPCs (TaRapedia NPC pages):**
+  - [Fortuna Corman](https://tabularasa.fandom.com/wiki/Fortuna_Corman): Descent, Block AA-23, /loc 545, 418, 164 (named as giver/receiver)
+  - [Commander Merrick](https://tabularasa.fandom.com/wiki/Commander_Merrick): Descent, Merrick's Quarters, /loc 382, 389, 277 (named in client text)
+- **Ellatha boss NPC** [Commander Merrick](https://www.ellatha.com/tr/bossnpcview.asp?key=Commander+Merrick&id=79): zone Descent; Storyline Bosses. To get to them easily, enter a teleporter at 650, 120, then take a quick left and enter another teleporter. Fortuna is here, to get to Merrick, go forward into another teleporter. You must be level 47 to complete the appropriate quest, and have finished the delivery mission for the commander in Fort Virgil.; needed for: Descent Targets of Opportunity (boss named in client text)
+
+- **Chain** (explicit prerequisite links): Just the Artifacts, Man chain (22 missions), step 4
+  - Requires: Fortuna Smiles (id 1465) — source: this PR's World data (`mission_content_definition` / `mission_reward_*`)

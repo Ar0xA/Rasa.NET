@@ -364,7 +364,7 @@ namespace Rasa.Managers
 
             // No creature's hit lands on an ambient creature, a blast or a splash included, and an
             // ambient creature's lands on nothing (AmbientCreatures). A player's is all it takes.
-            if (AmbientCreatures.Spares(source, target))
+            if (AmbientCreatures.Spares(source, target) || MissionNpcVisibility.OutsideEncounter(source, target))
                 return 0;
 
             // A Tahrendra Base Warden Bot shot by a member with the Bot Virus is theirs, and takes nothing (TahrendraBase).

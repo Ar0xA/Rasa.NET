@@ -930,7 +930,8 @@ namespace Rasa.Managers
         /// </summary>
         internal static bool IsHostile(Manifestation player, Actor target)
         {
-            return target is Creature creature && (TargetCategories.PlayerMayAttack(creature.TargetCategory) || Pvp.IsEnemySummon(player, creature))
+            return target is Creature creature && !MissionNpcVisibility.OutsideEncounter(player, creature)
+                   && (TargetCategories.PlayerMayAttack(creature.TargetCategory) || Pvp.IsEnemySummon(player, creature))
                    && creature.State != CharacterState.Dead && creature.State != CharacterState.Dying
                    && creature.Attributes.TryGetValue(Attributes.Health, out var health) && health.Current > 0;
         }
