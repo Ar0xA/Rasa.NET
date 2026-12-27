@@ -177,11 +177,36 @@ namespace Rasa.Managers
         /// </summary>
         internal bool NamesPublicSpawn(uint poolId) => _scenePublicSpawns.Contains(poolId);
 
+        // Index only authored entry offers. Movement should never scan the full mission catalogue.
+        private ILookup<uint, MissionAreaDefinition> _entryOffers;
+
+        internal void OfferOnAreaEntry(Client client, System.Numerics.Vector3 before, System.Numerics.Vector3 after)
+        {
+            if (_entryOffers == null || client?.Player?.MapChannel?.MapInfo is not { } map ||
+                !_entryOffers.Contains(map.MapContextId))
+                return;
+            foreach (var area in _entryOffers[map.MapContextId])
+            {
+                if (MissionAreaService.Contains(area, before) || !MissionAreaService.Contains(area, after) ||
+                    client.Player.Missions.ContainsKey(area.MissionId) ||
+                    client.Player.MissionSuccessHistory.Contains(area.MissionId) ||
+                    !ArePrerequisitesSatisfied(client.Player, area.MissionId, out _))
+                    continue;
+                Offers.TryOffer(client, area.MissionId,
+                    MissionOfferSourceIdentity.ServerEvent($"area.enter:{area.AreaId}"), forceDialog: false);
+            }
+        }
+
         internal MissionValidationReport LoadMissions()
         {
             var report = _catalog.Load();
             Game.Missions.Integration.MissionRuntimeComposition.Bind(_catalog, Scenes, PublicActors, ActorPolicies);
             _scenePublicSpawns = PublicSpawnPools(_catalog.SceneBindings.Values);
+            _entryOffers = _catalog.Areas.Values.SelectMany(areas => areas.Values)
+                .Where(area => _catalog.View.TryGetValue(area.MissionId, out var mission) && mission.IsOperational &&
+                    mission.RadioSources.Any(source => source.Kind == MissionOfferSourceKind.ServerEvent &&
+                        source.MapContextId == area.MapContextId && source.Key == $"area.enter:{area.AreaId}"))
+                .ToLookup(area => area.MapContextId);
             LatestValidationReport = report;
             return report;
         }

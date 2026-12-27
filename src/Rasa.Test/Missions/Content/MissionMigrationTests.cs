@@ -108,7 +108,8 @@ namespace Rasa.Test.Missions.Content
                 .Concat(Rasa.Test.Missions.Ashen.AshenMissionTests.ActiveMissionIds)
                 .Concat(Rasa.Test.Missions.Ashen.AshenMissionTests.OnCrucibleRevision)
                 .Concat(Rasa.Test.Missions.Thunderhead.ThunderheadMissionTests.MissionIds)
-                .Concat(Rasa.Test.Missions.Abyss.AbyssMissionTests.MissionIds).ToArray();
+                .Concat(Rasa.Test.Missions.Abyss.AbyssMissionTests.MissionIds)
+                .Concat(Rasa.Test.Missions.Descent.DescentMissionTests.MissionIds).ToArray();
             var expected = WildernessMissionCases.ProtectedBootcampMissionIds.Concat(
                 WildernessMissionCases.All.Where(entry => entry.Disposition == WildernessDisposition.OutdoorRelease)
                     .Select(entry => entry.MissionId)).ToArray();
@@ -189,6 +190,7 @@ namespace Rasa.Test.Missions.Content
         [DataRow(typeof(Rasa.Migrations.SqliteWorld.Abyss_creature_attacks), typeof(Rasa.Migrations.MySqlWorld.Abyss_creature_attacks))]
         [DataRow(typeof(Rasa.Migrations.SqliteWorld.Abyss_launch_confirmation), typeof(Rasa.Migrations.MySqlWorld.Abyss_launch_confirmation))]
         [DataRow(typeof(Rasa.Migrations.SqliteWorld.Abyss_spent_chambers), typeof(Rasa.Migrations.MySqlWorld.Abyss_spent_chambers))]
+        [DataRow(typeof(Rasa.Migrations.SqliteWorld.Descent_fort_virgil), typeof(Rasa.Migrations.MySqlWorld.Descent_fort_virgil))]
         public void PairedWorldDataUsesTheSameOperationsForSqliteAndMySql(Type sqliteType, Type mySqlType)
         {
             var sqlite = (Migration)Activator.CreateInstance(sqliteType);

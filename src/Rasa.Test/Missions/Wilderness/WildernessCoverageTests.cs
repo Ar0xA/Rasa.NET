@@ -40,7 +40,8 @@ namespace Rasa.Test.Missions.Wilderness
                 .Concat(Marshes.MarshesMissionTests.MissionIds).Concat(Crucible.CrucibleMissionTests.MissionIds)
                 .Concat(Ashen.AshenMissionTests.ActiveMissionIds).Concat(Ashen.AshenMissionTests.OnCrucibleRevision)
                 .Concat(Thunderhead.ThunderheadMissionTests.MissionIds)
-                .Concat(Abyss.AbyssMissionTests.MissionIds).ToArray();
+                .Concat(Abyss.AbyssMissionTests.MissionIds)
+                .Concat(Rasa.Test.Missions.Descent.DescentMissionTests.MissionIds).ToArray();
             var ojasa = Rasa.Services.Preloader.OjasaHiveContent.Missions;
             var donn = Rasa.Services.Preloader.CavesOfDonnContent.Missions;
             var den = Rasa.Services.Preloader.DevilsDenContent.Missions;

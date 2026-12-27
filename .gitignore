@@ -274,6 +274,8 @@ docs/*
 !docs/abyss-mission-crossref.md
 !docs/descent-plan.md
 !docs/descent-research.md
+!docs/descent-playtest.md
+!docs/descent-mission-crossref.md
 !docs/gm-commands.md
 
 # Local runtime files

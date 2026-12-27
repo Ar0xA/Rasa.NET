@@ -39,8 +39,11 @@ namespace Rasa.Managers
         internal bool RecordAcceptedMovement(
             Client client,
             Vector3 previousPosition,
-            Vector3 currentPosition) =>
-            Record(client, area => !Contains(area, previousPosition) && Contains(area, currentPosition));
+            Vector3 currentPosition)
+        {
+            _missionManager()?.OfferOnAreaEntry(client, previousPosition, currentPosition);
+            return Record(client, area => !Contains(area, previousPosition) && Contains(area, currentPosition));
+        }
 
         /// <summary>
         /// The character has come onto a map (ManifestationManager.AssignPlayer): an area that
@@ -111,7 +114,7 @@ namespace Rasa.Managers
             return changed;
         }
 
-        private static bool Contains(
+        internal static bool Contains(
             MissionAreaDefinition area,
             Vector3 position)
         {

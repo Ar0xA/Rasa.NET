@@ -46,7 +46,8 @@ namespace Rasa.Test.Missions.Wilderness
                 .Concat(Rasa.Test.Missions.Ashen.AshenMissionTests.ActiveMissionIds)
                 .Concat(Rasa.Test.Missions.Ashen.AshenMissionTests.OnCrucibleRevision)
                 .Concat(Rasa.Test.Missions.Thunderhead.ThunderheadMissionTests.MissionIds)
-                .Concat(Rasa.Test.Missions.Abyss.AbyssMissionTests.MissionIds).ToArray();
+                .Concat(Rasa.Test.Missions.Abyss.AbyssMissionTests.MissionIds)
+                .Concat(Rasa.Test.Missions.Descent.DescentMissionTests.MissionIds).ToArray();
 
         /// <summary>
         /// Every mission enabled by a migration dated after the Wilderness ones: the
@@ -657,7 +658,8 @@ namespace Rasa.Test.Missions.Wilderness
                     entry.ContentRevision != Rasa.Services.Preloader.Missions.Crucible.CrucibleMissionDataV1.Revision &&
                     entry.ContentRevision != Rasa.Services.Preloader.Missions.Ashen.AshenMissionDataV1.Revision &&
                     entry.ContentRevision != Rasa.Services.Preloader.Missions.Thunderhead.ThunderheadMissionDataV1.Revision &&
-                    entry.ContentRevision != Rasa.Services.Preloader.Missions.Abyss.AbyssMissionDataV1.Revision)
+                    entry.ContentRevision != Rasa.Services.Preloader.Missions.Abyss.AbyssMissionDataV1.Revision &&
+                    entry.ContentRevision != Rasa.Services.Preloader.Missions.Descent.DescentMissionDataV1.Revision)
                 // Wilderness_reward_consumables and Wilderness_reward_modules, dated after the
                 // Wilderness migrations, add their own.
                 .Where(entry => entry.SourceUri != "repository:WildernessRewardConsumables" &&
@@ -711,6 +713,7 @@ namespace Rasa.Test.Missions.Wilderness
             var crucible = rows.Where(row => row.ContentRevision == Rasa.Services.Preloader.Missions.Crucible.CrucibleMissionDataV1.Revision && !Echoes(row)).ToArray();
             var ashen = rows.Where(row => row.ContentRevision == Rasa.Services.Preloader.Missions.Ashen.AshenMissionDataV1.Revision || Echoes(row)).ToArray();
             var thunderhead = rows.Where(row => row.ContentRevision == Rasa.Services.Preloader.Missions.Thunderhead.ThunderheadMissionDataV1.Revision).ToArray();
+            var descent = rows.Where(row => row.ContentRevision == Rasa.Services.Preloader.Missions.Descent.DescentMissionDataV1.Revision).ToArray();
             var abyss = rows.Where(row => row.ContentRevision == Rasa.Services.Preloader.Missions.Abyss.AbyssMissionDataV1.Revision).ToArray();
 
             Assert.AreEqual(12, bootcamp.Length);
@@ -726,8 +729,9 @@ namespace Rasa.Test.Missions.Wilderness
                 Rasa.Test.Missions.Ashen.AshenMissionTests.HiveIndicators, ashen.Length);
             Assert.AreEqual(Rasa.Test.Missions.Thunderhead.ThunderheadMissionTests.Indicators, thunderhead.Length);
             Assert.AreEqual(Rasa.Test.Missions.Abyss.AbyssMissionTests.Indicators, abyss.Length);
+            Assert.AreEqual(Rasa.Test.Missions.Descent.DescentMissionTests.Indicators, descent.Length);
             Assert.AreEqual(rows.Length, bootcamp.Length + wilderness.Length + plateau.Length + pools.Length + marshes.Length + crucible.Length + ashen.Length +
-                thunderhead.Length + abyss.Length);
+                thunderhead.Length + abyss.Length + descent.Length);
             // Bootcamp's keys are missionobjectiveindicatorlanguage ids: 430 "Eloh Approach" to 439
             // "Cave-in Location".
             foreach (var row in bootcamp)
@@ -761,6 +765,7 @@ namespace Rasa.Test.Missions.Wilderness
                     (row.MissionId, row.ObjectiveId) is not (1391, 4) and not (1391, 5) and not (1578, 4) and not (1578, 5) and not (1415, 1) and not (1454, 1)
                     && !(row.MissionId is 1411 or 1412 or 1413 or 1414 or 1424 or 1425 or 1427 or 1764 && row.IndicatorId < Rasa.Structures.MissionIndicator.UnnamedFrom)))
                 // Native names for the gauges, Nyogthu's lair and Dybukkar generators.
+                .Concat(descent.Where(row => (row.MissionId, row.ObjectiveId, row.IndicatorId) != (1539, 1, 255)))
                 .Concat(abyss.Where(row => (row.MissionId, row.IndicatorId) is not (1506, 239) and not (1343, 233) &&
                     (row.MissionId != 1511 || row.IndicatorId != 255 + row.ObjectiveId))))
                 Assert.IsTrue(row.IndicatorId > Rasa.Structures.MissionIndicator.UnnamedFrom,
