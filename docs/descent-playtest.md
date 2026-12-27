@@ -413,3 +413,19 @@ The first readiness route via 187 failed near (326, -109). Both approaches passe
 SQLite upgrade, rollback to 02100 and reapply matched 30 tables. A deliberate flag 2 substitution on 1558 failed the independent check. Restoring flag 1 passed.
 
 165 targeted checks passed without skips, including Descent, three-map readiness, shared map instances, secret passages and provider migration parity. MySQL execution and the full suite remain open.
+
+## Set 9b · Sanctuary crossing (02300)
+
+### Normal client
+
+- [ ] Walk from Hatch to the western endcap. Step on pad 942, check the teleport effect and landing clearance from the projector, then walk to the Eloh Sanctuary vendor. Return via 943. Check that the landing does not immediately send you back and that two squad members remain in the same copy. Check return after disconnect.
+
+### Assisted route test
+
+A private bot reloaded the assisted 1558 save on 2156. The route took 77 seconds from Hatch through 942 to the sanctuary vendor and back through 943 to Hatch. The log showed one map load and exactly two local teleport packets. No GM jump, movement rejection or quest payout occurred. The saved position matched Hatch. The probe label 942 identifies the pad. This run does not count as a 1552 completion or a normal client pass.
+
+### Automated verification
+
+The harness walked both legs in steps of at most 1 m and checked the pad hold, acknowledgement, arrival, absence of an immediate return and squad copy identity. Both navmesh directions passed the static client floor with 0.6 m lateral clearance. SQLite upgrade from 02200, rollback and reapply matched 30 tables. Removing the reverse link failed an independent check, which passed again after restoration. The wider Refuge terrain exception for the lead-ins still needs a separate combat check.
+
+103 targeted checks passed without skips, including local teleporter regressions, three-map readiness, the Refuge approach probes and paired migration checks. Full-suite and MySQL execution remain open.

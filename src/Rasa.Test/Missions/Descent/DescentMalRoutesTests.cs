@@ -1,3 +1,4 @@
+using System;
 using System.Linq;
 using System.Numerics;
 using Microsoft.EntityFrameworkCore;
@@ -7,6 +8,7 @@ using Rasa.Game;
 using Rasa.Managers;
 using Rasa.Structures;
 using Rasa.Structures.World;
+using Rasa.Test.Missions.Plateau;
 using Rasa.Test.Missions.Wilderness;
 using static Rasa.Test.Missions.Marshes.MarshesPaludosTests;
 
@@ -20,9 +22,49 @@ namespace Rasa.Test.Missions.Descent
         {
             using var h = WildernessRuntimeTestHarness.Create();
             var map = DescentFortVirgilTests.Enter(h);
+            var (Walk, Ride) = LoadPassages(h, map, 936, 941);
+            var fortuna = Npc(map, 510156).Position;
+            var merrick = Npc(map, 510155).Position;
+            Assert.IsLessThan(1f, Vector3.Distance(new(545, 417.6f, 164), fortuna));
+            Assert.IsLessThan(1f, Vector3.Distance(new(382, 387.6f, 277), merrick));
+            h.MoveTo(new(224.54f, 332.08f, 119.73f));
+            Ride(936, 937);
+            Ride(938, 939);
+            Walk(fortuna);
+            Ride(940, 941);
+            Walk(merrick);
+            Ride(941, 940);
+            Ride(939, 938);
+            Ride(937, 936);
+        }
+
+        [TestMethod]
+        public void HatchToSanctuaryAndBackStaysInTheSameRefugeCopy()
+        {
+            using var h = WildernessRuntimeTestHarness.Create();
+            DescentFortVirgilTests.Enter(h);
+            PlateauInstanceMaps.LoadMap(h, 2156);
+            var copy = PlateauInstanceMaps.ThroughTheDoor(h, 2156);
+            Assert.IsTrue(copy.IsSquadInstance);
+            var (Walk, Ride) = LoadPassages(h, copy, 942, 943);
+            var hatch = Npc(copy, 820043).Position;
+            var sanctuary = Npc(copy, 500242).Position;
+            h.MoveTo(hatch);
+            Ride(942, 943);
+            Walk(sanctuary);
+            Ride(943, 942);
+            Walk(hatch);
+            Assert.IsNull(h.Client.PendingTransfer);
+            Assert.AreSame(copy, h.Client.Player.MapChannel);
+        }
+
+        private static (Action<Vector3> Walk, Action<uint, uint> Ride) LoadPassages(
+            WildernessRuntimeTestHarness h, MapChannel map, uint first, uint last)
+        {
+            var context = map.MapInfo.MapContextId;
             long now = 1000;
             var objects = new DynamicObjectManager(h, h.Maps, () => now, missionManager: h.Manager);
-            foreach (var row in h.World.TeleporterEntries.AsNoTracking().Where(r => r.MapContextId == 2047 && r.Type == 1 && r.Id >= 936 && r.Id <= 941))
+            foreach (var row in h.World.TeleporterEntries.AsNoTracking().Where(r => r.MapContextId == context && r.Type == 1 && r.Id >= first && r.Id <= last))
             {
                 Assert.AreEqual(29648U, row.ClassId);
                 var pad = new DynamicObject
@@ -38,19 +80,7 @@ namespace Rasa.Test.Missions.Descent
             }
             objects.InitLocalTeleporters();
             objects.DynamicObjectWorker(map, 0);
-            var fortuna = Npc(map, 510156).Position;
-            var merrick = Npc(map, 510155).Position;
-            Assert.IsLessThan(1f, Vector3.Distance(new(545, 417.6f, 164), fortuna));
-            Assert.IsLessThan(1f, Vector3.Distance(new(382, 387.6f, 277), merrick));
-            h.MoveTo(new(224.54f, 332.08f, 119.73f));
-            Ride(936, 937);
-            Ride(938, 939);
-            Walk(fortuna);
-            Ride(940, 941);
-            Walk(merrick);
-            Ride(941, 940);
-            Ride(939, 938);
-            Ride(937, 936);
+            return (at => Walk(at), Ride);
 
             void Walk(Vector3 to, bool boarding = false)
             {
@@ -84,6 +114,7 @@ namespace Rasa.Test.Missions.Descent
                 now += DynamicObjectManager.PassageHoldMs;
                 objects.PassagesWorker(map);
                 objects.TeleportAcknowledge(h.Client);
+                Assert.IsNull(h.Client.PendingTransfer);
                 Assert.AreSame(map, h.Client.Player.MapChannel);
                 Assert.IsLessThan(1.1f, Vector3.Distance(destination.Position, h.Client.Player.Position), $"arrival on {to}");
                 objects.DynamicObjectProximityWorker(map, destination, 0);
