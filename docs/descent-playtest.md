@@ -151,3 +151,19 @@ The bot accepted at North after 1471. No deadline was present before the convers
 160 targeted tests passed. The existing concurrent deadline test was skipped under [upstream issue 132](https://github.com/InfiniteRasa/Rasa.NET/issues/132). All 62 waypoint-assisted floor walks passed. The cross-reference found 15 missions. SQLite upgrade, rollback and reapplication matched 27 tables. Changing the timer to 31 seconds failed the independent check as intended. Provider operation parity passed. MySQL execution and the full suite remain open.
 
 The first timeout and abandonment tests left the runner alive. The corrected scene removes her when the deadline fires and the mission service cancels the scene on abandonment. The test verifies a chase of over 50 m without retaliation after taking damage, an active mission at 29.999 seconds, failure at 30 seconds, cleanup and retry at Merrick after reload. Detaching and resuming 12 seconds into the next chase leaves 18 seconds. A kill then survives expiry of the old deadline. Failed turn-in and single payout passed.
+
+## Set 5a · Normal play, Take it or Leave it
+
+- [ ] 1470. Find Corporal Max Dobeck near (109, 253.8, 445). Check that he lies still, is named correctly and can be selected. Decline the PDA offer, reopen it and accept. Check the nearest tunnel entrance and record the compass direction to the drill.
+- [ ] Walk to the Drill waypoint 305, travel to Antaeus Hollow 211 and find Specialist Crowley at (128.1, 382.6, 588.1). Check the marker and terrain. Repeat with the control point contested and without discovered waypoints.
+- [ ] Use separate characters to return the armor or report only the note. Check that the decision survives relog, Crowley offers one payout with four choices and the body stops offering. Check full inventory and retry. Record the later charm and follow-up checks separately once enabled.
+
+### Set 5a · Assisted play
+
+No bot or real-client result yet. Test both responses independently. Keep GM travel and simulated choices here.
+
+### Set 5a · Automated verification
+
+The first contact used object class 21081. It has NPC augmentation 52 and lacks creature augmentation 1. The public pool test found no NPC. The replacement uses a human contact in the lying-down pose. The two runtime cases verify the pose, offer, abandonment and reacceptance, wrong contact, invalid response, both valid responses, replay, reload, failed turn-in and single payout. Adding 1470 exposed two positional Mox counter checks. Those now look up 1539 by mission and objective.
+
+193 targeted tests passed including provider operation parity and NPC poses. The concurrent deadline test remained skipped under issue 132. The 64 walk rows passed with waypoints. The two-way candidate probe could reach Drill 305 but did not find a direct floor walk to Crowley. The scan used 305→211. The nearest recorded hostile pool on the approach was 531142 at 36.6 m. SQLite 00900→01000→00900→01000 matched 28 tables with 16, 15 and 16 Descent missions. Substituting package 1778 on the second choice failed the independent check as intended.
