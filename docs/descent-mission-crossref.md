@@ -1,6 +1,6 @@
 # Valverde Descent missions: sources (cross-reference)
 
-The 20 missions of the Valverde Descent quest branch, taken from the full mission cross-reference of the 1.16.5.0
+The 21 missions of the Valverde Descent quest branch, taken from the full mission cross-reference of the 1.16.5.0
 client. For each mission: the client text and objectives, the sources found (TaRapedia, TR MMO DB, Ellatha,
 Ten Ton Hammer, archived fan and official pages, patch notes) and a rebuild summary with the source of each
 value. Values without a source are marked ESTIMATE. "This PR" rows (where present) show the data this PR adds.
@@ -9,7 +9,7 @@ Playtest status and the deviations from the original game: `docs/descent-playtes
 
 | Zone | Missions |
 | --- | ---: |
-| Descent | 20 |
+| Descent | 21 |
 
 ## Descent
 
@@ -255,6 +255,30 @@ Playtest status and the deviations from the original game: `docs/descent-playtes
 
 - **Chain** (explicit prerequisite links): Just the Artifacts, Man chain (22 missions), step 4
   - Requires: Eloh Down and Dirty (id 1471) — source: [TaRapedia](https://tabularasa.fandom.com/wiki/Betrayal_of_Fortuna), [TaRapedia](https://tabularasa.fandom.com/wiki/Eloh_Down_and_Dirty), this PR's World data (`mission_content_definition` / `mission_reward_*`)
+
+### 1467 — Beacon in the Night
+
+
+- **Rebuild summary:**
+  - level: 45 — source: this PR's World data (`mission_content_definition` / `mission_reward_*`); 45 — source: [TR MMO DB](https://web.archive.org/web/20080829155557/http://tr.mmodb.com/quests/beacon-in-the-night-340.php)
+  - level ESTIMATE from zone: the Descent zone level range is 46-48 — source: [Ellatha map: Descent](https://www.ellatha.com/tr/mapsview.asp?key=Valverde+Descent) (a zone range, not this mission's own level)
+  - level ESTIMATE from zone: most Descent missions are level 45–47 (median 46, 10th–90th percentile) — derived from 34 missions in this file with a sourced level
+  - reward: 140000 XP; 7050 credits; choose 1 of: Shotgun, Virulent Leech Gun, Cryogenic Grenade Launcher, Incendiary Net Gun — source: this PR's World data (`mission_content_definition` / `mission_reward_*`)
+  - reward: 140,000 XP; 7,050 credits; Voltrox Shotgun; ChiTech Virulent Leech Gun; Vextronics Cryogenic RPG Launcher; Eclipse Incendiary Net Gun — source: [TaRapedia](https://tabularasa.fandom.com/wiki/Beacon_in_the_Night)
+  - reward: 7050 (the page gives no unit; probably credits — ESTIMATE) — source: [TR MMO DB](https://web.archive.org/web/20080829155557/http://tr.mmodb.com/quests/beacon-in-the-night-340.php)
+  - drops / mission items: not found (not critical, or not a collect mission)
+  - location: zone Descent only
+- **Client:** Locate one of the Predator radio-control consoles found near any of the Phi Resonators. Trip the switch to scramble the programming signal.
+  - objectives (client): Activate any of the Predator Radio-Control Beacons
+- **This PR:** revision `descent_1_16_5`, level 45, solo, category 10000050 (Battlefield (Descent)), giver Field Sergeant Tick
+  - reward: 140000 XP; 7050 credits; choose 1 of: Shotgun, Virulent Leech Gun, Cryogenic Grenade Launcher, Incendiary Net Gun
+- **TaRapedia** [Beacon in the Night](https://tabularasa.fandom.com/wiki/Beacon_in_the_Night) [stub]: giver: Field Sergeant Tick; at: Descent; zone: Descent; requires: Level 46; XP: 140,000; credits: 7,050; items: Voltrox Shotgun; ChiTech Virulent Leech Gun; Vextronics Cryogenic RPG Launcher; Eclipse Incendiary Net Gun; reward from: Field Sergeant Tick
+  - overview: •; Locate one of the Predator radio-control consoles found near any of the Phi Resonators. Trip the switch to scramble the programming signal.
+  - objectives: • Activate any of the Predator Radio-Control Beacons
+- **TaRapedia mission list** [Antaeus Hollow mission list](https://tabularasa.fandom.com/wiki/Antaeus_Hollow_mission_list): zone Descent, area Antaeus Hollow, given by Field Sergeant Tick
+- **TR MMO DB** [Beacon in the Night](https://web.archive.org/web/20080829155557/http://tr.mmodb.com/quests/beacon-in-the-night-340.php): level: 45; starts at npc: Field Sergeant Tick; starts in zone: Descent; objectives: Activate any of the Predator Radio-Controlled Beacons, Return to Field Sergeant Tick; reward: 7050
+
+- **Requires (name not matched to a mission):** Level 46 — source: [TaRapedia](https://tabularasa.fandom.com/wiki/Beacon_in_the_Night)
 
 ### 1470 — Take it or Leave it
 

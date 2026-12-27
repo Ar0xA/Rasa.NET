@@ -211,3 +211,24 @@ SQLite upgrade, rollback and reapplication matched 28 tables with 20, 18 and 20 
 297 targeted tests passed. The existing concurrent deadline case was skipped under issue 132. MySQL execution and the full suite remain open.
 
 Follow-up after assisted runs. Both paths now assert that an omitted selection leaves totals and charm unchanged and issues no follow-up. Both check four selectable items and the fixed reward before and after reconnect. The initial test reused the same mission session, so the pending offer correctly suppressed a second packet. Invalidating that session before reload reproduced the bot's reconnect. 35 targeted tests passed with the existing issue 132 skip.
+
+## Set 6a · Normal play, Beacon in the Night
+
+- [ ] Find Field Sergeant Tick near Crowley at (124, 382.6, 588.1). Check visibility, offer, decline and reoffer at levels 45 and 46. Verify the four weapon previews.
+- [ ] Choose a different first switch on each run. Try Virgil's west approach (-573.07, 715.13, 83.07), Mal Dys Upper (544, 470.15, 302.7), Lower (259.2, 333.1, 54.4) and Drill (105.6, 240.75, 208). Check the marker, label, activation prompt, collision, proximity to the capture point and line of sight. Compare AFS and Bane control.
+- [ ] Activate one switch, relog and check the remaining markers and switches. Check that another player can still use their own switch and control ownership stays unchanged. Abandon and retry.
+- [ ] Return to Tick. Test a full inventory, retry and confirm one selected weapon, 140000 XP and 7050 credits. Check whether the cryogenic grenade launcher matches the intended RPG.
+
+### Set 6a · Assisted play
+
+No bot run yet. Record positioning and combat assistance here.
+
+### Set 6a · Automated verification
+
+The initial counter text in slot 1 failed content validation. The first client counter uses text slot 0 even though the scene result uses scenario 1. The four new markers bring the zone total to 55. The initial Virgil's placement failed the hostile-distance check, so the switch moved farther west.
+
+47 final targeted tests passed, including paired provider operations and global mission and marker checks. Each of four switches completed the mission under Bane and AFS ownership without changing the owner. Cases covered wrong argument, abandon and fresh state, relog after activation, a second switch, failed save, retry, all four reward selections, duplicate turn-in and two players' separate switches. The isolated SQLite migration matched 28 tables across upgrade, rollback and reapplication (21 → 20 → 21 missions). Changing the target from one beacon to four failed the independent check as expected.
+
+The revised 21-mission scan passed 77 route checks using waypoints. The scanner visits all markers in sequence, so the probe specified the local waypoint for each alternative. Independent two-way client-floor walks from 299, 301, 303 and 305 measured 156, 50, 74 and 99 m respectively. Each use point had a stand within 0.6 m. Direct walks from Tick to each beacon failed to find a connected route without waypoints. Check waypoint discovery and travel while contested.
+
+The final Virgil's position passed after the intermediate position failed the return walk to 299 at (-550, 70). The approach from 299 still passes within 5.6 m of a possible 531162 spawn and 15.2 m of 531157. Expect combat near (-482, 717, 131). No hostile draw came within 40 m of the other three local approaches in the 30-pool survey with 1500 draws per pool requested.
