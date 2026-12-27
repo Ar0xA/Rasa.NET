@@ -86,3 +86,15 @@ These runs used the private SQLite upgrade from 20271227000400 before replacing 
 - Bot 1462 finished in 3m14s. The private worker followed from the dig toward Fortuna. Bot 1406 finished in 19 seconds with three assisted moves.
 - Real client 1463 showed “Artifact Storage Kit” and used action 80 with argument 3. GM travel to Yardley and the old northern kit, invisibility, immunity and scripted movement were used. The return from the bridge needed a detour via (-478, 590, 419) and the open kit near (-474.5, 458) in X/Z needed a sidestep west. Ten shards enabled the handoff and payout removed all ten.
 - Real client 1406 used GM travel between the contacts. Daro offered both the 1406 continuation and 1405. Choosing 1406 gave one artifact and enabled the handoff. Montefell removed it. Database history showed one completion per tested character and mission, with no remaining dig items. Real client 1405 and 1462, a repeat on the final 1463 layout and all normal passes remain open.
+
+## Set 4a · The package and Mal Dys
+
+- [ ] 1464 Special Deliveries. Verify no offer before 1406 and one package afterward. Visit Kath by Camp Cato tower pad 853 and North inside Fort Virgil. Check travel in both directions via waypoints 186 and 361, including discovery on a fresh character. Decline both requests, relog and reopen. Check abandon cleanup and retry. Hand over to different officers on two characters. Confirm one package consumed, both conversations closed, one radio reward and only the chosen follow-up.
+- [ ] 1465 Fortuna Smiles. Return to Kath after her delivery. Reach Fortuna from Camp Cato and compare the upper resonator approach. Verify her dialogue and reward work with Merrick nearby and that North's route stays locked.
+- [ ] 1471 Eloh Down and Dirty. After North's delivery, talk to Merrick in Mal Dys. Hunt the soldiers near (492, 333) in X/Z. Verify personal pickups, sight lines, natural refill, no twenty-first item, full inventory, reload at ten, hand-in at twenty and the four armor options. Confirm other characters can talk to Fortuna safely.
+
+### Automated verification on 27 December 2026
+
+The two branch tests start with the actual 1406 handoff. They exercise reconsideration, abandon, reload, radio payout, prerequisite rejection, both follow-ups, failed turn-ins and item cleanup. Two clients on one map also delivered to opposite officers. The secondary test client initially lacked the attributes needed for leveling. Initializing it like the primary player allowed both characters to receive their rewards. The deliberate 36360 reward pin failed against 36359. The final layout passed 56 walk rows and five hostile pools. The direct walk from Fort Virgil to the tower is disconnected. The scan used the 186–361 waypoint link in both directions. No assisted or normal Set 4a client passes yet.
+
+All 53 focused tests passed, including a failed save during the 1464 radio reward. The generated SQLite scripts took a copy of the previous World from 10 to 13 missions, back to 10 and again to 13. Comparisons covered 25 tables and the integrity check passed. MySQL execution and the full test suite remain open.
