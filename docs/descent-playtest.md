@@ -300,7 +300,7 @@ See the [floor survey](descent-research.md#inferno-route-and-abandonment-checks)
 
 ### Set 7a · Assisted play
 
-No assisted client run yet.
+An isolated level 50 bot took the actual Maddox offer and used one GM teleport to Shaw, invisibility and immunity. From Shaw it walked to Richardson with both soldiers. The saved deadline was ten minutes from dispatch. The client saw objective 3 then 2 complete 54.47 seconds apart. Both actors moved more than 240 m and disappeared on the player's arrival. Last reported distances to Richardson were 14.26 m and 11.62 m. This confirms player-based delivery even when the soldiers trail behind. Richardson paid 6,900 credits and one Electric module 123167. The saved history showed one reward. XP gains and the initial approach remain unverified in normal play.
 
 ### Set 7a · Automated verification
 
@@ -313,3 +313,18 @@ Rechecking with the sourced ten-minute timer exposed two regressions. Expiry and
 An additional route probe reached Shaw from Virgil's Resonator waypoint 299 via X/Z (-254, -161), (-278, -125) and (-304, 20). The outbound floor check passed 2,716 samples over 1,433 m at 0.6 m half-width. It passed within 3 m of possible draws from pools 531156, 820028, 531155 and 531157. Expect combat if using this approach. The reverse probe failed near (-268, -166) or farther west near (-659, -130) and (-678, -91) depending on the bend. The direct walk from Antaeus Hollow waypoint 211 ended early. Access to 299 and the full giver-to-Shaw route remain open.
 
 The final targeted run passed 81 checks without skips. The additional route probe above is separate.
+
+## Set 7b · Normal play, Inferno at the Outpost
+
+- [ ] Accept 1528 from Richardson outside the gate. Check that the entrance marker appears on Descent. Enter with a squad and confirm the objective changes on arrival.
+- [ ] Check that Kayle's marker appears only inside. Walk ten metres into the hall and talk to Kayle. Verify the four supplies, credits and XP, then check exit and reentry.
+
+### Set 7b · Assisted play
+
+A private level 50 bot resumed at Richardson from the 1461 save on a new isolated World. It used GM invisibility and immunity. It accepted Richardson's offer and walked through link 107 without a GM teleport. The server ignored two movement updates during transfer. The client received map 2163 before completion of objective 1 and activation of objective 2. Kayle's package 1791 completed step 2. The 17-second run paid 4,800 credits, two advanced med packs, two power chargers and four of each grenade once. Inventory and rewarded history matched. XP gain remains unverified on this capped character.
+
+### Set 7b · Automated verification
+
+The first two-map readiness run put the entrance marker inside the instance. Explicit map metadata corrected it. The status snapshot now shows the door on 2047 and Kayle on 2163. The harness called the arrival service after the map load, as the real transfer does. It checked independent acceptance, abandonment, retry, wrong dialogue, approach in sub-metre steps, reload, failed save and single payout.
+
+82 targeted checks passed without skips. The 25-mission survey covered 94 walk rows on two maps with no failures. The 1461 approach still lacks a verified route. SQLite upgrade, rollback and reapplication matched 29 tables (25 → 24 → 25 missions). The independent check detected a wrong Kayle package and passed on restoration. MySQL execution and the full suite remain open.

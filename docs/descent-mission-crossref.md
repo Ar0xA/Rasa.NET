@@ -1,6 +1,6 @@
 # Valverde Descent missions: sources (cross-reference)
 
-The 24 missions of the Valverde Descent quest branch, taken from the full mission cross-reference of the 1.16.5.0
+The 25 missions of the Valverde Descent quest branch, taken from the full mission cross-reference of the 1.16.5.0
 client. For each mission: the client text and objectives, the sources found (TaRapedia, TR MMO DB, Ellatha,
 Ten Ton Hammer, archived fan and official pages, patch notes) and a rebuild summary with the source of each
 value. Values without a source are marked ESTIMATE. "This PR" rows (where present) show the data this PR adds.
@@ -9,7 +9,7 @@ Playtest status and the deviations from the original game: `docs/descent-playtes
 
 | Zone | Missions |
 | --- | ---: |
-| Descent | 24 |
+| Descent | 25 |
 
 ## Descent
 
@@ -480,6 +480,37 @@ Client conversations 13349, 13406, 13354, 13357 and 13360 locate this mission at
   - objectives (client): Report in to Supply Sergeant Chen — He can be found in the Armor shop at Fort Virgil.; Report in to Chief Medical Officer Reynolds — He can be found in the Hospital at Fort Virgil.; Report to Captain North — She can be found in the HQ building at Fort Virgil.; Report to Reception Officer Arvis — She can be found underground, greeting new arrivals to Fort Virgil from the wormhole.
 - **This PR:** revision `descent_1_16_5`, level 46, solo, category 10000050 (Battlefield (Descent))
   - reward: 60000 XP; 3450 credits; choose 1 of: Mech Armor Legs, Graviton Armor Gloves, Stealth Armor Legs, Bio Armor Helmet
+
+### 1528 — Inferno at the Outpost [instance]
+
+
+- **Instance:** Outpost Inferno — client objective/log text: "Report to Captain Kayle inside Outpost Inferno."
+- **Rebuild summary:**
+  - level: 45 — source: this PR's World data (`mission_content_definition` / `mission_reward_*`); 45 — source: [TR MMO DB](https://web.archive.org/web/20081202022828/http://tr.mmodb.com/quests/inferno-at-the-outpost-348.php)
+  - level ESTIMATE from zone: the Descent zone level range is 46-48 — source: [Ellatha map: Descent](https://www.ellatha.com/tr/mapsview.asp?key=Valverde+Descent) (a zone range, not this mission's own level)
+  - level ESTIMATE from zone: most Descent missions are level 45–47 (median 46, 10th–90th percentile) — derived from 35 missions in this file with a sourced level
+  - reward: 75000 XP; 4800 credits; Class IX Advanced Med Pack ×2, Class IX Power Charger ×2, Class IX Cryogenic Grenade ×4, Class IX Incendiary Grenade ×4 — source: this PR's World data (`mission_content_definition` / `mission_reward_*`)
+  - reward: 75000 XP; 4800 credits; Class IX Advanced Med Pack; Class IX Power Charger; Class IX Cryogenic Grenade; Class IX Incendiary Grenade — source: [TaRapedia](https://tabularasa.fandom.com/wiki/Inferno_at_the_Outpost)
+  - reward: 4800 (the page gives no unit; probably credits — ESTIMATE) — source: [TR MMO DB](https://web.archive.org/web/20081202022828/http://tr.mmodb.com/quests/inferno-at-the-outpost-348.php)
+  - drops / mission items: not found (not critical, or not a collect mission)
+  - location: zone Descent only
+- **Client:** Find the entrance to Outpost Inferno, and report to Captain Kayle inside. His team was sent to investigate a possible attack after Corporal Richardson lost radio contact with the Outpost. Kayle reported to the Corporal that he requires your assistance.
+  - objectives (client): Locate Outpost Inferno — Find the entrance to Outpost Inferno.; Report to Captain Kayle — Report to Captain Kayle inside Outpost Inferno.
+- **This PR:** revision `descent_1_16_5`, level 45, solo, category 10000050 (Battlefield (Descent)), giver Corporal Richardson → Captain Marcus Kayle
+  - reward: 75000 XP; 4800 credits; items: Class IX Advanced Med Pack ×2, Class IX Power Charger ×2, Class IX Cryogenic Grenade ×4, Class IX Incendiary Grenade ×4
+- **TaRapedia** [Inferno at the Outpost](https://tabularasa.fandom.com/wiki/Inferno_at_the_Outpost) [stub]: giver: Corporal Richardson; at: Descent; zone: Descent; follow-up: Tenacity; XP: 75000; credits: 4800; items: Class IX Advanced Med Pack; Class IX Power Charger; Class IX Cryogenic Grenade; Class IX Incendiary Grenade; reward from: Captain Kayle
+  - overview: Find the entrance to Outpost Inferno, and report to Captain Kayle inside. His team was sent to investigate a possible attack after Corporal Richardson lost radio contact with the Oupost. Kayle reported to the Corporal that he requires your assistance.
+  - objectives: • Locate Outpost Inferno • Report to Captain Kayle
+- **TaRapedia mission list** [Outpost Inferno mission list](https://tabularasa.fandom.com/wiki/Outpost_Inferno_mission_list): zone Descent, given by Corporal Richardson
+- **TR MMO DB** [Inferno At The Outpost](https://web.archive.org/web/20081202022828/http://tr.mmodb.com/quests/inferno-at-the-outpost-348.php): level: 45; starts at npc: Corporal Richardson; starts in zone: Descent; objectives: Locate Outpost Inferno, Speak to Captain Marcus Kayle; reward: 4800; series: Inferno At The Outpost
+  - related mob Captain Marcus Kayle (not in the archived bestiary pages)
+- **TR MMO DB quest series** [Inferno At The Outpost](https://web.archive.org/web/20120731163711/http://tr.mmodb.com/quests/seriesname-inferno_at_the_outpost/): Inferno At The Outpost (level 45, reward 4800) → Tenacity (level 45, reward 7200) (series order as listed on the page; reward unit not stated)
+- **TR MMO DB NPC** [Captain Marcus Kayle](https://web.archive.org/web/20081121082559/http://tr.mmodb.com/bestiary/captain-marcus-kayle-765.php): Quest NPC, location Outpost Inferno, zone Descent (related to this quest)
+
+- **Chain** (explicit prerequisite links): Inferno at the Outpost chain (4 missions), step 1
+  - Leads to: Tenacity (id 1505) — source: [TaRapedia](https://tabularasa.fandom.com/wiki/Inferno_at_the_Outpost), [TaRapedia](https://tabularasa.fandom.com/wiki/Tenacity)
+  - Leads to: Interception (Descent) — source: [TaRapedia](https://tabularasa.fandom.com/wiki/Interception_%28Descent%29)
+- **TR MMO DB quest series:** "Inferno At The Outpost", row 1 of 2 ([list](https://web.archive.org/web/20120731163711/http://tr.mmodb.com/quests/seriesname-inferno_at_the_outpost/)). The row order is an ESTIMATE of the play order. The list does not say which mission unlocks which.
 
 ### 1539 — Mox-a-million
 

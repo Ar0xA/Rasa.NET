@@ -4,7 +4,11 @@ using System.Linq;
 using System.Numerics;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Rasa.Data;
 using Rasa.Game;
+using static Rasa.Test.Missions.Marshes.MarshesPaludosTests;
+using static Rasa.Test.Missions.Marshes.MarshesFalconHoldTests;
+using W = Rasa.Test.Missions.Wilderness.WildernessRanjaGorgeTests;
 using Rasa.Managers;
 using Rasa.Structures;
 using Rasa.Test.Missions.Plateau;
@@ -15,6 +19,57 @@ namespace Rasa.Test.Missions.Descent
     [TestClass]
     public class DescentInfernoTests
     {
+        [TestMethod]
+        public void RichardsonDispatchesToTheSquadCopyAndKaylePaysOnce()
+        {
+            using var h = WildernessRuntimeTestHarness.Create();
+            var outside = DescentFortVirgilTests.Enter(h);
+            PlateauInstanceMaps.LoadMap(h, 2163);
+            void CheckMarker(uint mapId, uint indicator)
+            {
+                var info = h.Manager.BuildStatusSnapshot(h.Client.Player)[1528];
+                var marker = info.ObjectivesList.SelectMany(o => o.IndicatorList).Single();
+                Assert.AreEqual(mapId, marker.MapContextId);
+                Assert.AreEqual(indicator, marker.IndicatorId);
+            }
+
+            var richardson = Npc(outside, 820033);
+            Accept(h, richardson, 1528);
+            CheckMarker(2047, 1000000001);
+            Assert.IsTrue(h.Manager.TryAbandon(h.Client, 1528));
+            Accept(h, richardson, 1528);
+            Assert.IsFalse(h.Manager.CompleteOfferedObjective(h.Client, richardson.EntityId, 1528, 2, 1));
+            var door = new Vector3(26.9251f, 444.5034f, -317.1158f);
+            var previous = richardson.Position;
+            for (int step = 1; step <= 20; step++)
+            {
+                var point = Vector3.Lerp(richardson.Position, door, step / 20f);
+                h.MoveTo(point);
+                h.Client.MissionAreaService.RecordAcceptedMovement(h.Client, previous, point);
+                previous = point;
+            }
+            Assert.AreEqual(MissionObjectiveState.Incomplete, Objective(h, 1528, 1));
+
+            var copy = PlateauInstanceMaps.ThroughTheDoor(h, 2163);
+            Assert.IsTrue(copy.IsSquadInstance);
+            // The harness omits ManifestationManager.MissionArrival after MapLoaded.
+            Assert.IsTrue(h.Client.MissionAreaService.RecordArrival(h.Client));
+            Assert.AreEqual(MissionObjectiveState.Completed, Objective(h, 1528, 1));
+            Assert.AreEqual(MissionObjectiveState.Incomplete, Objective(h, 1528, 2));
+            W.Reload(h);
+            CheckMarker(2163, 1000000002);
+            var kayle = Npc(copy, 820036);
+            Assert.IsFalse(h.Client.Player.Missions[1528].Completeable);
+            Talk(h, kayle, 1528, 2);
+            Assert.IsTrue(h.Client.Player.Missions[1528].Completeable);
+            FailedTurnInPaysNothing(h, kayle, 1528, null);
+            W.CompleteAndCheckReward(h, kayle, 1528, null, 75000, 4800);
+            Assert.AreEqual(2U, W.Held(h, 45068));
+            Assert.AreEqual(2U, W.Held(h, 118909));
+            Assert.AreEqual(4U, W.Held(h, 111050));
+            Assert.AreEqual(4U, W.Held(h, 111040));
+        }
+
         [TestMethod]
         public void BothMembersCrossInfernoDoorsWithoutBouncingOnArrival()
         {
