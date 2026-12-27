@@ -638,3 +638,15 @@ Client 17658–17662 and 17706–17717 support 1 → 3 → 2 → 6 → 4 → 5. 
 The archived account describes a choice of supplies for 1770 with different quantities from TaRapedia. The existing 03000 migration follows TaRapedia. The walkthrough lacks a build number and describes its own run. Preserve this conflict for review before changing the payout.
 
 For the other three missions the walkthrough's twelve choices match a single consecutive block of level 50 rare templates in the local catalog. **ESTIMATE 0.3** use 120571–120574 for 1771 (Graviton and Bio legs, Stealth and Mech helmets), 120575–120578 for 1773 (area healing disc, filament blade, pulse staff, sonic pistol) and 120579–120582 for 1772 (Stealth legs, Motor Assist, Reflective and Hazmat vests). The level, ordering and complete match across all three favor this block over isolated matches. Verify previews and payouts when enabling each mission.
+
+### Set 11d — excavation shaft survey
+
+A 1 m stacked floor survey showed that the nearest navigable surface can be below an intervening roof. At each TerraTunnelTeeUp14 (2806) the apparent shaft is offset from the object origin. A 0.25 m grid over a 1 m square at each candidate gave the following results. Rays start 0.2 m above each sampled floor.
+
+| Lower centre (x, y, z) | First overhead hit, metres | Furthest navmesh sample, metres |
+| --- | --- | --- |
+| 60, 144.97, -136 | 13.56–13.82 | 0.59 |
+| -13, 152.76, -85 | 7.16–7.99 | 0.89 |
+| 60, 145.00, -87 | 13.27–13.74 | 0.80 |
+
+All 75 vertical rays hit with terrain included. All 75 cleared 50 m with only the object geometry. The last two bytes of each of 15,851 terrain samples in x -30 through 100 and z -160 through -40 were zero, so those bytes do not distinguish a hole here. These are candidate landings only. Check client terrain masking, walkable upper approaches, lower connectivity to the hive and recovery before selecting a transfer. No terrain cuts were applied.

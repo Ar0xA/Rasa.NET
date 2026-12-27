@@ -16,13 +16,40 @@ namespace Rasa.Test.Missions.Descent
     [TestClass]
     public class DescentStalkerTests
     {
-        private static MissionLog Excavation(MissionObjectiveState console) =>
+        private static MissionLog Excavation(MissionObjectiveState console, uint generation = 1) =>
             new(1771, MissionState.Active, console == MissionObjectiveState.Completed,
                 new Dictionary<uint, MissionObjectiveLog>
                 {
                     [4] = new(4, MissionObjectiveState.Completed, null, null),
                     [5] = new(5, console, null, null)
-                });
+                }, "excavation", generation, "test");
+
+        [TestMethod]
+        public void CommittedConsoleSurvivesClaimBeforeFirstSpawnTick()
+        {
+            using var h = WildernessRuntimeTestHarness.Create();
+            DescentFortVirgilTests.Enter(h);
+            PlateauInstanceMaps.LoadMap(h, 1823);
+            var copy = PlateauInstanceMaps.ThroughTheDoor(h, 1823);
+            var missions = h.Client.Player.Missions;
+            missions[1771] = Excavation(MissionObjectiveState.Incomplete, 2);
+            var stale = Excavation(MissionObjectiveState.Completed);
+            var committed = Excavation(MissionObjectiveState.Completed, 2);
+            Assert.IsFalse(MissionStatePublication.Converge(h.Client, new[] { committed, stale }));
+            Assert.IsTrue(MissionStatePublication.Converge(h.Client, new[] { committed }, apply: false));
+            Assert.IsFalse(copy.StalkersReprogrammed);
+            Assert.IsFalse(copy.SpawnPools.Any(p => p.DbId is 820048 or 820049 && p.Woken));
+
+            Assert.IsTrue(MissionStatePublication.Converge(h.Client, new[] { committed }));
+            Assert.IsTrue(copy.StalkersReprogrammed);
+            missions[1771].State = MissionState.Completed;
+            h.UtcNow = h.UtcNow.AddSeconds(1);
+            SpawnPoolManager.Instance.SpawnPoolWorker(copy, 1000);
+            var walkers = Alive(copy).Where(c => c.SpawnPool?.DbId is 820048 or 820049).ToArray();
+            Assert.HasCount(4, walkers);
+            Assert.AreEqual(2, walkers.Count(c => c.DbId == 820048 && c.TargetCategory == TargetCategory.Friendly));
+            Assert.AreEqual(2, walkers.Count(c => c.DbId != 820048 && c.TargetCategory == TargetCategory.Hostile));
+        }
 
         [TestMethod]
         public void ConsoleRetargetsOnlyThisSquadsStalkersIncludingLaterSpawns()

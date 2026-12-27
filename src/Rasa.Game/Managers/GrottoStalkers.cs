@@ -13,6 +13,15 @@ namespace Rasa.Managers
             map?.StalkersReprogrammed == true && creature.DbId == 820048 &&
             creature.SpawnPool?.DbId is 820048 or 820049;
 
+        // A radio claim can retire the active journal before the next spawn tick.
+        internal static void OnJournalApplied(MapChannel map, MissionLog current)
+        {
+            if (current.MissionId == Mission && current.State == MissionState.Active &&
+                map?.MapInfo?.MapContextId == 1823 && map.IsSquadInstance &&
+                current.Objectives.TryGetValue(5, out var console) && console.State == MissionObjectiveState.Completed)
+                Update(map);
+        }
+
         // Once the squad starts the encounter, leaving or abandoning does not reset
         // the valley. Only the targeting console (objective 5) changes allegiance.
         internal static void Update(MapChannel map)

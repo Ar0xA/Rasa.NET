@@ -561,3 +561,11 @@ The 02900 to 03000 SQLite upgrade, rollback and reapply matched 30 tables. Indep
 **Assisted playtest.** Pending for 1771.
 
 **Normal playtest.** Pending for 1771.
+
+## Set 11d — 1771 claim timing
+
+**Automated checks.** 149 targeted tests passed including mission architecture, progress, squad spawns and both Stalker regressions. The new test feeds the journal publication code synthetic snapshots. A batch containing a retired assignment and a validation-only call both leave the pools asleep. A matching console completion takes effect immediately. Setting the journal to Completed before the first spawn tick still produces two friendly Stalkers and two hostile partners.
+
+**Assisted playtest.** Pending. The test simulates claim state and does not issue a reward.
+
+**Normal playtest.** Pending. The three candidate shafts have terrain overhead in the extracted geometry.
