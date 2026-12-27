@@ -1,6 +1,6 @@
 # Valverde Descent missions: sources (cross-reference)
 
-The 36 missions of the Valverde Descent quest branch, taken from the full mission cross-reference of the 1.16.5.0
+The 37 missions of the Valverde Descent quest branch, taken from the full mission cross-reference of the 1.16.5.0
 client. For each mission: the client text and objectives, the sources found (TaRapedia, TR MMO DB, Ellatha,
 Ten Ton Hammer, archived fan and official pages, patch notes) and a rebuild summary with the source of each
 value. Values without a source are marked ESTIMATE. "This PR" rows (where present) show the data this PR adds.
@@ -9,7 +9,7 @@ Playtest status and the deviations from the original game: `docs/descent-playtes
 
 | Zone | Missions |
 | --- | ---: |
-| Descent | 36 |
+| Descent | 37 |
 
 ## Descent
 
@@ -964,3 +964,23 @@ Client conversations 13349, 13406, 13354, 13357 and 13360 locate this mission at
 - **TR MMO DB NPC** [Archeologist Ford](https://web.archive.org/web/20080905082152/http://tr.mmodb.com/bestiary/archeologist-ford-770.php): Quest NPC, zone Descent (starts this quest)
 - **TR MMO DB NPC** [Captain Danny Bowers](https://web.archive.org/web/20081121082541/http://tr.mmodb.com/bestiary/captain-danny-bowers-771.php): Quest NPC, zone Sanctus Grotto (related to this quest)
 - **IGN TR Vault** [tabularasavault.ign.com/wiki/index.php/Sanctus_Grotto](https://web.archive.org/web/20080723153725/http://tabularasavault.ign.com/wiki/index.php/Sanctus_Grotto): “d it lead into three missions inside the instance. / The mission that sends you to Sanctus Grotto can be found from a researcher in Village Fortuna. / Il Spiritu Sanctus Grotto / Head Into Sanctus Grotto / Find Captain Bowers”
+
+### 1771 — Baneful Excavations
+
+- **Sanctus Grotto, 1823.** The [archived walkthrough](https://web.archive.org/web/20080723153725/http://tabularasavault.ign.com/wiki/index.php/Sanctus_Grotto) places the radio call in the caves, the drop in the machine valley and the field before the Stalker switch. See [Set 11h](descent-research.md) for reconstructed values.
+- **Rebuild summary:**
+  - level: 50 — source: [TaRapedia](https://tabularasa.fandom.com/wiki/Baneful_Excavations)
+  - level ESTIMATE from zone: the Descent zone level range is 46-48 — source: [Ellatha map: Descent](https://www.ellatha.com/tr/mapsview.asp?key=Valverde+Descent) (a zone range, not this mission's own level)
+  - level ESTIMATE from zone: most Descent missions are level 45–47 (median 46, 10th–90th percentile) — derived from 39 missions in this file with a sourced level
+  - reward: 10,000 credits — source: [TaRapedia](https://tabularasa.fandom.com/wiki/Baneful_Excavations)
+  - drops / mission items: not found (not critical, or not a collect mission)
+  - The two radio offers and both switches are inside the squad instance.
+- **Client:** The Bane are obviously here looking for the Temple, and new intel suggests that they've Baneified the local Foreans to get them to excavate the area. Investigate the excavation site and I'll update you as you find out more.
+  - objectives (client): Investigate Bane Excavation Site — Investigate the area and try to find out what the Bane have already dug up.; Search Excavated Cave System — It looks like the Bane dug up some sort of underground cave system. Search the cave system and see what you can find.; Jump Into Excavated Hole — It looks like those stalkers are distracted with something. If you run, you might be able to make it into one of the excavated holes ahead before they start …; Shut Down the Force Field; Reprogram Stalker Targetting — Use the console to reprogram the Stalkers' targetting A.I. and put them to good use.; Excavation Operations Center Located
+- **TaRapedia** [Baneful Excavations](https://tabularasa.fandom.com/wiki/Baneful_Excavations) [stub]: giver: Headquarters; at: Sanctus Grotto; zone: Descent; level: 50; requires: Level Requirement 50; credits: 10,000; reward from: Headquarters
+  - overview: 32px Objective(s): • Investigate Bane Excavation Site
+  - objectives: • Investigate Bane Excavation Site
+- **TaRapedia mission list** [Sanctus Grotto mission list](https://tabularasa.fandom.com/wiki/Sanctus_Grotto_mission_list): zone Descent, given by Headquarters
+- **PlayTR EU** [eu.rgtr.com:80/en/news_article/patch_notes_and_known_issues_29th_novem …](https://web.archive.org/web/20071201203306/http://eu.rgtr.com:80/en/news_article/patch_notes_and_known_issues_29th_november_2007): “Valverede Divide: Sanctus Grotto: Mission rewards have been added to the new missions “Baneful Excavations”, “Nothing But Nests”, “The Hidden Grotto”, and “A Holy Cave”.”
+
+- **Requires (name not matched to a mission):** Level Requirement 50 — source: [TaRapedia](https://tabularasa.fandom.com/wiki/Baneful_Excavations)

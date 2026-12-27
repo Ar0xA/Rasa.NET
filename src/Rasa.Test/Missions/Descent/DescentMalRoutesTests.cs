@@ -81,7 +81,7 @@ namespace Rasa.Test.Missions.Descent
             Assert.IsFalse(copy.StalkersReprogrammed);
         }
 
-        private static (Action<Vector3> Walk, Action<uint, uint> Ride) LoadPassages(
+        internal static (Action<Vector3> Walk, Action<uint, uint> Ride) LoadPassages(
             WildernessRuntimeTestHarness h, MapChannel map, uint first, uint last)
         {
             var context = map.MapInfo.MapContextId;

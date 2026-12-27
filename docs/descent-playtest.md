@@ -595,3 +595,15 @@ The 02900 to 03000 SQLite upgrade, rollback and reapply matched 30 tables. Indep
 **Assisted playtest.** Pending for 1771. No movement packets, console interaction or reward claim exercised this batch.
 
 **Normal playtest.** Pending, including combat, the ledge return and recovery after death.
+
+## Set 11h — Baneful Excavations (03300)
+
+- [ ] 1771 Baneful Excavations. Enter the first cave after Bowers, decline and retry at the next cave. Investigate the valley. Enter a shaft and walk forward into the tunnel. Search the cave, clear the monitors and reach the operations centre. Disable the field, reprogram the Stalkers and claim one reward by radio. Repeat on the other route with a squadmate.
+
+**Automated checks.** All four reward selections passed with 150,000 XP, 10,000 credits, the selected piece only and no second payout after reload. Tested early entry, wrong deck, reversed switches, wrong argument, premature claim, abandon and reacceptance. A second player shared both switches and claimed separately. A real pair of local transfers in the harness before acceptance allowed another radio offer on cave re-entry. SQLite upgraded 36 → 37 missions, rolled back to 36 and reapplied to 37 with 30 tables checked. Provider comparison, global coverage, indicator checks and mission load passed. MySQL execution and the full suite remain pending.
+
+**Readiness exceptions.** The initial scan lacked the Set 11g cave legs. Adding them verified the walk. The generic radio check only recognizes an NPC or map arrival as recovery. The shaft test verified re-entry instead. Four seeded hostile pools overlap the climb. Pools 531640, 531641 and 531639 guard the three 10424 monitors in order. Pool 531638 guards the bunker. Treat these as expected fights and test them in normal play. Their existing level 27–28 Plateau templates are much lower than mission level 50. No spawn balance changes made. The unrelated 1461 and 1554 gaps and 1504 proximity risk remain.
+
+**Assisted playtest.** Pending. The harness advances between selected positions. The field control changes mission state. The barrier for 1772 is still pending.
+
+**Normal playtest.** Pending, including combat, alternate shaft, decline and recovery, and a return through the cave loop.
