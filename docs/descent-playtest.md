@@ -172,7 +172,7 @@ The first contact used object class 21081. It has NPC augmentation 52 and lacks 
 
 - [ ] 1488. Tell Crowley only about the note, collect the 1470 reward and check her next offer. Confirm no lucky charm. Visit all three consoles, starting at master. Check each label, interaction prompt and download response. Retry a completed console. Relog between downloads. Collect the radio reward after all three.
 - [ ] 1550. Return the armor and note on another character. Check the extra briefing line and one lucky charm. Abandon and reaccept to verify cleanup. Check lower, upper and master in that order. Compare armor previews and test a full bag, retry and single payout. Verify charm cleanup.
-- [ ] Travel from Antaeus Hollow 211 to Drill 305. Check the tunnel entrance (177.5, 240.5, 37), the ascending ramp near (265.5, 240.5, 37), both high banks and the lower bank. Check targeting at each keyboard with another player present. Repeat the trip with the control point contested. The Wolves Den radio follow-up is pending.
+- [ ] Travel from Antaeus Hollow 211 to Drill 305. Check the tunnel entrance (177.5, 240.5, 37), the ascending ramp near (265.5, 240.5, 37), both high banks and the lower bank. Check targeting at each keyboard with another player present. Repeat the trip with the control point contested. Check the matching Wolves Den offer after payout on 01200.
 
 ### Set 5b · Assisted play
 
@@ -185,3 +185,22 @@ The runtime cases start from 1470. They require a recorded choice and payout, re
 SQLite upgrade, rollback and reapplication matched 28 tables with 18, 16 and 18 Descent missions. A deliberately incorrect upper package on 1550 failed the independent check. All 70 walk rows passed with waypoints. The six keyboard use points were within 0.5 m of a stand on the client floor.
 
 301 targeted tests passed. The existing concurrent deadline case was skipped under issue 132. The route scan sampled 30 hostile pools with 1500 draws. The 1470 and seismic approaches via Drill 305 came within 0.2 m of a possible Thrax spawn from 531142. Four detours through X 68.8–140.07 still crossed the same pool. Expect combat near (-20, 241, 145). Verify on foot with the control point owned and contested. The paths between all three keyboards passed both ways. MySQL execution and the full suite remain open.
+
+## Set 5c · Normal play, Operation Wolves Den
+
+- [ ] Return the armor on one character and report the note on another. After the Seismic payout check for exactly one immediate radio offer, 1550 → 1489 or 1488 → 1490 respectively. Check the marker and ten-minute timer on acceptance.
+- [ ] Relog during the timer. Let it expire, return to the tunnel entrance and retry. Also check abandonment and re-entry to Descent. Confirm no duplicate while active or after completion.
+- [ ] Time the run from each final keyboard to Karloff at (121, 258, 463) under friendly and contested control. Record combat near (-20, 241, 145). Talk before expiry and wait beyond the deadline before claiming.
+- [ ] Check the four armor previews, full bag handling and a single payout. Check the extra fixed rifle on 1489 only. The branch mapping and rifle template are estimates.
+
+### Set 5c · Assisted play
+
+Pending for both routes. Record any positioning, combat help or other intervention here.
+
+### Set 5c · Automated verification
+
+Both routes initially blocked a repeat radio offer after abandonment. The entry check now allows failed journal entries through admission checks. Both cases passed abandonment, retry, relog after four minutes, expiry exactly at 600 seconds, re-entry and late payout after timely conversation. They also cover the opposite branch, wrong contact, failed save and duplicate claims.
+
+SQLite upgrade, rollback and reapplication matched 28 tables with 20, 18 and 20 missions. The wrong predecessor was detected. All 72 waypoint walk rows passed. Separate client-floor checks from upper, lower and master keyboards to Karloff passed both ways at 971, 940 and 975 m respectively. Each approach came within 0.2 m of a possible spawn from pool 531142.
+
+297 targeted tests passed. The existing concurrent deadline case was skipped under issue 132. MySQL execution and the full suite remain open.

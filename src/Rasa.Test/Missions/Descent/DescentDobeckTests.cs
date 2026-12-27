@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using System.Numerics;
 using Rasa.Game;
 using Rasa.Packets.MapChannel.Server;
 using Rasa.Packets.Mission.Server;
@@ -23,9 +24,11 @@ namespace Rasa.Test.Missions.Descent
     public class DescentDobeckTests
     {
         [TestMethod]
-        [DataRow(1)]
-        [DataRow(2)]
-        public void OnlyCrowleyCanRecordTheArmorDecision(int reply)
+        [DataRow(1, false)]
+        [DataRow(1, true)]
+        [DataRow(2, false)]
+        [DataRow(2, true)]
+        public void OnlyCrowleyCanRecordTheArmorDecision(int reply, bool continueToKarloff)
         {
             using var h = WildernessRuntimeTestHarness.Create();
             var map = DescentFortVirgilTests.Enter(h);
@@ -68,10 +71,10 @@ namespace Rasa.Test.Missions.Descent
             W.Reload(h);
             Assert.AreEqual((uint)reply, Decision());
             Assert.IsFalse(PlateauRetreadCampTests.Offers(h, body, 1470));
-            VerifySeismic(h, map, crowley, reply == 1 ? 1550U : 1488U);
+            VerifySeismic(h, map, crowley, reply == 1 ? 1550U : 1488U, continueToKarloff);
         }
 
-        private static void VerifySeismic(WildernessRuntimeTestHarness h, MapChannel map, Creature crowley, uint id)
+        private static void VerifySeismic(WildernessRuntimeTestHarness h, MapChannel map, Creature crowley, uint id, bool continueToKarloff)
         {
             var other = id == 1550 ? 1488U : 1550U;
             var charm = id == 1550 ? 1U : 0U;
@@ -123,9 +126,79 @@ namespace Rasa.Test.Missions.Descent
                 Assert.AreEqual(charm, W.Held(h, 111199));
             }
             Assert.IsTrue(h.Client.Player.Missions[id].Completeable);
-            AbyssInstance.RadioReward(h, id, 280000, 9400);
+            if (continueToKarloff)
+                VerifyWolves(h, map, id);
+            else
+                AbyssInstance.RadioReward(h, id, 280000, 9400);
             Assert.AreEqual(0U, W.Held(h, 111199));
             Assert.IsFalse(PlateauRetreadCampTests.Offers(h, crowley, other));
+        }
+
+        private static void VerifyWolves(WildernessRuntimeTestHarness h, MapChannel map, uint seismic)
+        {
+            uint id = seismic == 1550 ? 1489U : 1490U;
+            uint other = seismic == 1550 ? 1490U : 1489U;
+            var karloff = Npc(map, 820022);
+            var entrance = new Vector3(177.5f, 242.2f, 37);
+            void EnterTunnel() => h.Client.MissionAreaService.RecordAcceptedMovement(h.Client, entrance - new Vector3(13, 0, 0), entrance);
+            int Calls() => h.Drain().OfType<DispenseRadioMissionPacket>().Count(p => p.MissionId == id || p.MissionId == other);
+            h.Drain();
+            EnterTunnel();
+            Assert.AreEqual(0, Calls());
+            Assert.IsFalse(h.Manager.TryAcceptRadioMission(h.Client, id));
+            Assert.IsTrue(h.Manager.TryCompleteRadioMission(h.Client, seismic, 0, null));
+            var packets = h.Drain().ToList();
+            var reward = packets.OfType<MissionRewardedPacket>().Single(p => p.MissionId == seismic);
+            var offer = packets.OfType<DispenseRadioMissionPacket>().Single(p => p.MissionId == id || p.MissionId == other);
+            Assert.AreEqual(id, offer.MissionId);
+            Assert.IsTrue(packets.IndexOf(reward) < packets.IndexOf(offer));
+            Assert.IsFalse(h.Manager.TryAcceptRadioMission(h.Client, other));
+            Assert.IsTrue(h.Manager.TryAcceptRadioMission(h.Client, id));
+            h.Drain();
+            h.Manager.OfferArrivalMissions(h.Client);
+            EnterTunnel();
+            Assert.AreEqual(0, Calls());
+            Assert.IsTrue(h.Manager.TryAbandon(h.Client, id));
+            Assert.AreEqual(MissionState.Failed, h.Client.Player.Missions[id].State);
+            h.Drain();
+            EnterTunnel();
+            Assert.AreEqual(1, Calls());
+            Assert.IsTrue(h.Manager.TryAcceptRadioMission(h.Client, id));
+            var before = h.Context.ReadRewardTotals();
+            var due = h.UtcNow.AddMinutes(10);
+            h.UtcNow = h.UtcNow.AddMinutes(4);
+            W.Reload(h);
+            using (var unit = h.CreateChar())
+                Assert.AreEqual(due, unit.CharacterMissionDeadlines.Get(h.Client.Player.Id, id).DueAtUtc);
+            h.UtcNow = due.AddMilliseconds(-1);
+            h.Manager.EvaluateDeadlines(h.Client);
+            Assert.AreEqual(MissionState.Active, h.Client.Player.Missions[id].State);
+            h.UtcNow = due;
+            h.Manager.EvaluateDeadlines(h.Client);
+            Assert.AreEqual(MissionState.Failed, h.Client.Player.Missions[id].State);
+            Assert.AreEqual(before, h.Context.ReadRewardTotals());
+            W.Reload(h);
+            h.Drain();
+            h.Manager.OfferArrivalMissions(h.Client);
+            Assert.AreEqual(1, Calls());
+            Assert.IsTrue(h.Manager.TryAcceptRadioMission(h.Client, id));
+            Assert.IsEmpty(Topics(h, Npc(map, 510158), id));
+            Talk(h, karloff, id, 1);
+            h.UtcNow = h.UtcNow.AddMinutes(11);
+            h.Manager.EvaluateDeadlines(h.Client);
+            Assert.IsFalse(h.Manager.TryCompleteRadioMission(h.Client, id, 0, null));
+            uint rifles = W.Held(h, 115851);
+            FailedTurnInPaysNothing(h, karloff, id, 0);
+            Assert.AreEqual(rifles, W.Held(h, 115851));
+            W.CompleteAndCheckReward(h, karloff, id, 0, 130000, 9400);
+            Assert.AreEqual(rifles + (id == 1489 ? 1U : 0U), W.Held(h, 115851));
+            W.Reload(h);
+            h.Drain();
+            h.Manager.OfferArrivalMissions(h.Client);
+            EnterTunnel();
+            Assert.AreEqual(0, Calls());
+            Assert.IsFalse(h.Manager.TryAcceptRadioMission(h.Client, other));
+            Assert.IsFalse(h.Manager.TryAcceptRadioMission(h.Client, id));
         }
     }
 }

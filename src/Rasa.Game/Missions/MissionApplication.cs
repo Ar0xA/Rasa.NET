@@ -180,6 +180,12 @@ namespace Rasa.Managers
         // Index only authored entry offers. Movement should never scan the full mission catalogue.
         private ILookup<uint, MissionAreaDefinition> _entryOffers;
 
+        // A timed failure stays in the server journal after the client removes it.
+        // CanAdmit still protects missions whose failure unlocks a separate retry.
+        private static bool BlocksRadioEntryOffer(Manifestation player, uint missionId) =>
+            player.MissionSuccessHistory.Contains(missionId) ||
+            player.Missions.TryGetValue(missionId, out var current) && current.State != MissionState.Failed;
+
         internal void OfferOnAreaEntry(Client client, System.Numerics.Vector3 before, System.Numerics.Vector3 after)
         {
             if (_entryOffers == null || client?.Player?.MapChannel?.MapInfo is not { } map ||
@@ -188,8 +194,7 @@ namespace Rasa.Managers
             foreach (var area in _entryOffers[map.MapContextId])
             {
                 if (MissionAreaService.Contains(area, before) || !MissionAreaService.Contains(area, after) ||
-                    client.Player.Missions.ContainsKey(area.MissionId) ||
-                    client.Player.MissionSuccessHistory.Contains(area.MissionId) ||
+                    BlocksRadioEntryOffer(client.Player, area.MissionId) ||
                     !ArePrerequisitesSatisfied(client.Player, area.MissionId, out _))
                     continue;
                 Offers.TryOffer(client, area.MissionId,
@@ -572,8 +577,7 @@ namespace Rasa.Managers
                 .OrderBy(definition => definition.MissionId)
                 .ToArray())
             {
-                if (player.Missions.ContainsKey(definition.MissionId) ||
-                    player.MissionSuccessHistory.Contains(definition.MissionId) ||
+                if (BlocksRadioEntryOffer(player, definition.MissionId) ||
                     player.Missions.Values.Count(mission => mission.State is not (MissionState.Completed or MissionState.Failed)) >= MissionRuntime.JournalCapacity ||
                     !ArePrerequisitesSatisfied(player, definition.MissionId, out _))
                     continue;

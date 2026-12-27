@@ -302,3 +302,21 @@ The cached Seismic page gives Crowley, 1470, radio completion, 280000 XP, 9400 c
 - Use class 10519 Bane CommLink Terminal as in Ashen 1497. Its NPC conversation uses Converse 142 argument 1. No Descent console name override was found. All three are available together, as in Abyss 1333. Require three distinct completions in any order.
 - Use level 46 as on 1470. Require the rewarded 1470 and decision 1 for 1550, decision 2 for 1488. Only 1550 issues template 111199. Treat the charm as an assignment item removed on abandonment or reward. Retention beyond payout and the choice mapping remain unconfirmed.
 - Use the same rewards on both paths. World class bands and quality IDs 4 and 5 match the wiki's Experimental Graviton vest 45 (26687), Experimental Hazmat vest 44 (22465), Prototype Reflective helmet 44 (122508) and Experimental Motor Assist helmet 43 (45976). Manufacturer and icon matches remain unverified. Neither numeric Wolves Den follow-up is wired in this migration.
+
+## 1489 and 1490 · Operation Wolves Den
+
+Migration 20271227001200_Descent_wolves follows 20271227001100_Descent_seismic. In the 01100 World, creature and pool 820022, name 9693 and package 1778 had no conflicting contacts. The client names Agent Karloff 9693. Both objective conversations use 1778 and flag 1. The delivery ends at Karloff.
+
+| ID | Mission texts | Objective | Karloff reply | Estimated predecessor |
+| --- | --- | --- | --- | --- |
+| 1489 | 13301–13305 | 14116, 14117 | 14118 adds Max's favorite weapon | 1550, returned armor |
+| 1490 | 13306–13310 | 14127, 14128 | 14129 ends after the data | 1488, note only |
+
+The earlier comparison of the briefing and finish missed a difference in the objective replies. Both English variants of 14118 mention the weapon and both variants of 14129 omit it. The charm in 14036 and the extra gift in 14118 supply a reason to pair the two generous outcomes. The client offers no explicit numeric link. The extra letter in 13307 carries no weight. Searches for Karloff, Max's favorite weapon, Dobeck, the charm and the two mission titles found no independent mapping. Only the English language tables were available locally.
+
+[Operation Wolves Den](https://tabularasa.fandom.com/wiki/Operation_Wolves_Den) supplies radio acceptance after Seismic Situation, ten minutes, X 121 and Z 463, 9400 credits, four level 45 Prototype armor options and no follow-up. [Seismic Situation](https://tabularasa.fandom.com/wiki/Seismic_Situation) describes the immediate call. Confidence 0.5. The wiki leaves XP blank or unknown and lists no weapon. The following decisions are **ESTIMATE** 0.3.
+
+- Use the mapping above and require both the rewarded predecessor and matching 1470001 flag. The radio offer follows payout on map 2047. Start the 600-second deadline on acceptance and stop it at the data conversation. Reoffer on map arrival or entry within 12 m of the Bane tunnel entrance at (177.5, 242.2, 37). An active or rewarded assignment blocks both sources. A failed journal row now goes through the normal repeat and eligibility checks. Separate retry missions remain protected by CanAdmit.
+- Place Karloff at Y 258.2 in region 1569 and copy the stationary human appearance of Agent Earhardt 810010. Nearby regions 1858 and 1859 are different surfaces. Client-floor walks from all three keyboards pass in both directions. No separate data item was identified.
+- Level 46 as on Seismic Situation. Use 130000 XP as on Descent 1539. Match the four listed Prototype types using World quality 5, class band 45–49 and English names. Bio vest 46393, Mech gloves 46449, Stealth helmet 46497 and Graviton legs 46425. Manufacturers and icons are unverified.
+- Treat the weapon in 14118 as a fixed extra reward only on 1489. Client physical names and template labels have no named Dobeck weapon. Template 115851 is a generic physical rifle in the 46–49 band with Prototype quality, basic rifle skill and an existing weapon definition. Its identity, quality and the grant at payout are estimates. Check inventory space for both items. Revisit if a historical item record surfaces.
