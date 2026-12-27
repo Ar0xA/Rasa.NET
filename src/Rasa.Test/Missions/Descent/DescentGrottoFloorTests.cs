@@ -193,7 +193,9 @@ namespace Rasa.Test.Missions.Descent
             };
             Assert.IsLessThan(.1f, Vector3.Distance(south, caves[0]));
             CheckRoute(geometry, copy, pads, 1001, new[] { north, caves[1] }, new[] { 1 });
-            CheckRoute(geometry, copy, pads, 1003, caves, new[] { 25, 33, 34, 37, 46, 47, 48, 50, 60, 61 });
+            var walk = CheckRoute(geometry, copy, pads, 1003, caves, new[] { 25, 33, 34, 37, 46, 47, 48, 50, 60, 61 });
+
+            CheckHives(geometry, meshes, copy.Cover, walk);
 
             // The three 10424 monitors lead up to the 10422 console.
             var climb = new Vector3[]
@@ -264,7 +266,53 @@ namespace Rasa.Test.Missions.Descent
             CheckRoute(geometry, copy, pads, null, climb, new[] { 1, 2, 7, 11, 16, 18, 20, 22, 23, 40, 41, 45, 46, 47, 51, 52, 59 });
         }
 
-        private static void CheckRoute(MapGeometry geometry, MapChannel copy, TeleporterEntry[] pads,
+        private static void CheckHives(MapGeometry geometry, MeshLibrary meshes, CoverMesh cover, List<Vector3> walk)
+        {
+            // 1773 requires ten. ESTIMATE 0.3 for two spare hives and these ceiling mounts.
+            var mounts = new Vector3[]
+            {
+                new(61.3470f, 150.5777f, -73.9207f),
+                new(43.7243f, 146.0741f, -35.5677f),
+                new(11.1370f, 146.4321f, -3.6359f),
+                new(-7.2970f, 145.2902f, 1.1677f),
+                new(-27.8768f, 145.8906f, -11.1802f),
+                new(-37.7888f, 147.1004f, -35.9293f),
+                new(-17.9445f, 153.1909f, -41.4123f),
+                new(5.2264f, 150.5160f, -116.2716f),
+                new(8.5178f, 152.5586f, -137.5286f),
+                new(12.0152f, 145.0751f, -170.8556f),
+                new(-9.6727f, 138.0859f, -179.3948f),
+                new(-32.5719f, 136.3491f, -189.7860f),
+            };
+            var hive = meshes.GetForClass(21805);
+            Assert.IsTrue(hive.HasBounds);
+            var triangles = F.Near(geometry, mounts.ToList(), 13);
+            for (var i = 0; i < mounts.Length; i++)
+            {
+                var mount = mounts[i];
+                var near = triangles[i];
+                var bottom = mount.Y + hive.BoundsMin.Y;
+                var top = mount.Y + hive.BoundsMax.Y;
+                Assert.IsTrue(F.FloorAt(near, mount, bottom - 1.1f, bottom - .25f).HasValue, $"Floor under {mount}");
+                Assert.IsTrue(F.Clear(near, mount with { Y = bottom }, mount with { Y = top }), $"Obstruction at {mount}");
+                Assert.IsFalse(F.Clear(near, mount with { Y = top }, mount + Vector3.UnitY * 1.1f), $"Missing ceiling at {mount}");
+                // Compare the two collision meshes. TerrainBlocks sees the surface above the cave.
+                // Direct hits on placed objects use PracticeTargetManager.CanHit, not actor cover.
+                Assert.IsTrue(walk.Any(p => Vector3.Distance(p, mount) < 11 &&
+                    F.Clear(near, p + Vector3.UnitY * 1.2f, mount) &&
+                    !cover.GeometryBlocks(p + Vector3.UnitY * 1.2f, mount)), $"No shot from tunnel at {mount}");
+                Assert.IsTrue(mounts.Take(i).All(p => Vector3.Distance(p, mount) >= 19), $"Crowded at {mount}");
+                for (var j = 0; j < 8; j++)
+                {
+                    var angle = j * MathF.PI / 4;
+                    var edge = mount + new Vector3(MathF.Cos(angle), 0, MathF.Sin(angle)) * 1.5f;
+                    Assert.IsTrue(F.Clear(near, edge with { Y = bottom + .9f }, edge - Vector3.UnitY * .7f),
+                        $"Hive edge obstructed at {edge}");
+                }
+            }
+        }
+
+        private static List<Vector3> CheckRoute(MapGeometry geometry, MapChannel copy, TeleporterEntry[] pads,
             uint? allowedPad, Vector3[] route, int[] stops)
         {
             copy.Cover ??= CoverMesh.Read(CoverMesh.PathFor(Path.Combine(F.RepositoryRoot(), "navmesh"), Map));
@@ -286,6 +334,8 @@ namespace Rasa.Test.Missions.Descent
                 Assert.IsTrue(F.Clear(near[i], at + Vector3.UnitY * .12f, at + Vector3.UnitY * 2.2f), $"Headroom at {at}");
                 Assert.IsFalse(pads.Any(p => p.Id != allowedPad && Vector3.Distance(at, p.Position) < 2), $"Unexpected passage at {at}");
             }
+
+            return samples;
 
             void Check(Vector3[] leg)
             {

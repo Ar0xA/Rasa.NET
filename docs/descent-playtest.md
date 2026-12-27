@@ -604,6 +604,16 @@ The 02900 to 03000 SQLite upgrade, rollback and reapply matched 30 tables. Indep
 
 **Readiness exceptions.** The initial scan lacked the Set 11g cave legs. Adding them verified the walk. The generic radio check only recognizes an NPC or map arrival as recovery. The shaft test verified re-entry instead. Four seeded hostile pools overlap the climb. Pools 531640, 531641 and 531639 guard the three 10424 monitors in order. Pool 531638 guards the bunker. Treat these as expected fights and test them in normal play. Their existing level 27–28 Plateau templates are much lower than mission level 50. No spawn balance changes made. The unrelated 1461 and 1554 gaps and 1504 proximity risk remain.
 
-**Assisted playtest.** Pending. The harness advances between selected positions. The field control changes mission state. The barrier for 1772 is still pending.
+**Assisted playtest.** Passed on isolated SQLite in 4m56s with invisibility, immunity and one GM jump to Bowers. The bot walked from there, accepted the first cave radio, investigated the valley, took the south shaft and followed the lower loop to both switches. Both accepted use argument 1. Packet order was 1 → 3 → 2 → 6 → 4 → 5. The radio claim paid once for choice 0. Verified one completion, one reward, 10,000 credits, one saved rewarded row and one extra 120571 with no increase in 120572–120574. Combat and the physical barrier remain unverified.
 
 **Normal playtest.** Pending, including combat, alternate shaft, decline and recovery, and a return through the cave loop.
+
+### Set 11i — Nothing But Nests preparation
+
+- [ ] 1773. Test both landing offers, ten distinct sites, surviving spawners, queen discovery and kill, re-entry and a single payout.
+
+**Automated geometry checks.** Twelve proposed 21805 mounts. Check the floor, roof, eight radial clearances and an unobstructed line from the shared walk on both collision meshes. The terrain height grid blocked every sampled ray underground. Verify creature sight and hostile pulls before relying on this route in combat.
+
+**Assisted playtest.** Pending world rows and mission wiring.
+
+**Normal playtest.** Pending separately.
