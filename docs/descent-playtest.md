@@ -579,3 +579,11 @@ The 02900 to 03000 SQLite upgrade, rollback and reapply matched 30 tables. Indep
 **Assisted playtest.** Pending for 1771. The automated test starts in the valley.
 
 **Normal playtest.** Pending for 1771, including combat, recovery and the actual client transfer.
+
+## Set 11f — Bowers to south shaft
+
+**Automated checks.** Eight targeted Grotto, Stalker and passage tests passed. DescentGrottoFloorTests checks 20 legs in both directions against client collision, including 0.6 m half-width, ramp steps, overhead clearance to 2.2 m and unwanted pad proximity. The endpoints match Bowers and pad 1002. The separate track export produced 1,165 sampled points each way, about 603 m. The closest approaches to machine pool centres 820048 and 820049 are 8.64 and 12.52 m. Combat could interrupt the walk.
+
+**Assisted playtest.** Pending for this route. Verify actual server movement across the navmesh break and passage acknowledgement. The floor test does not send movement packets.
+
+**Normal playtest.** Pending, including hostile pulls, return travel and death recovery.
