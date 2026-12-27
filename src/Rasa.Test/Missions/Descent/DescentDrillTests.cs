@@ -22,6 +22,39 @@ namespace Rasa.Test.Missions.Descent
         private static readonly uint[] Pools = { 820025, 820026, 820027, 820028 };
 
         [TestMethod]
+        public void AbandoningDrillPreservesConcurrentGuardAndBeaconProgress()
+        {
+            using var h = WildernessRuntimeTestHarness.Create();
+            var map = DescentFortVirgilTests.Enter(h);
+            var maddox = Npc(map, 820024);
+            Accept(h, Npc(map, 820023), 1467);
+            Accept(h, maddox, 1468);
+            Accept(h, Npc(map, 510158), 1563);
+            Plateau.PlateauCampResistanceTests.Spawn(map, new uint[] { 820025, 820029 });
+
+            void Kill(uint pool)
+            {
+                var target = Alive(map).Single(c => c.SpawnPool?.DbId == pool);
+                h.MoveTo(target.Position);
+                AshenScavengerTests.KillForGood(h, map, target);
+            }
+
+            Kill(820025);
+            Assert.AreEqual(MissionObjectiveState.Completed, Objective(h, 1468, 1));
+            Assert.AreEqual(0U, h.Client.Player.Missions[1563].Objectives[1].Counters[0]);
+            Kill(820029);
+            Assert.IsFalse(h.Client.Player.Missions[1468].Completeable);
+            Assert.IsTrue(h.Manager.TryAbandon(h.Client, 1468));
+            W.Reload(h);
+            Accept(h, maddox, 1468);
+            foreach (var pool in Pools)
+                Assert.AreEqual(MissionObjectiveState.Incomplete, Objective(h, 1468, pool - 820024));
+            Assert.AreEqual(1U, h.Client.Player.Missions[1563].Objectives[1].Counters[0]);
+            Assert.AreEqual(MissionObjectiveState.Incomplete, Objective(h, 1467, 1));
+            Assert.IsFalse(Alive(map).Any(c => c.SpawnPool?.DbId is 820025 or 820029));
+        }
+
+        [TestMethod]
         [DataRow(true)]
         [DataRow(false)]
         public void FourDifferentPreceptorsSurviveControlChanges(bool friendly)

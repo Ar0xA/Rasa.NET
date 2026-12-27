@@ -392,3 +392,13 @@ Client 14262 explicitly names Specialist Crowley as receiver, Antaeus Hollow, Ma
 - **ESTIMATE 0.3** Three single public guards share a creature template and each has a two-stop patrol, two-second pauses, 12 m marker and 30-second respawn like the local soldier pool. Keep them independent of control ownership. Anchor the patrols around the client city marker (540,472,402), with a route from Upper waypoint 301.
 
 The first patrol design passed spacing against other spawns but came within 14.2 m and 15.5 m of the 1467 and 1468 routes. Repositioned all three to keep their paths apart and give those missions room. The revised segments start at (585,482.82,413.8), (647.8,487.39,460.3) and (578.27,495.37,514.13). Recheck with the other control owner and in combat.
+
+## Set 7 · Inferno evidence before placement
+
+- **1461** Client text 13010–13014 sends the player to meet Captain Shaw (9666) along the road from Fort Virgil. Objective 3, package 1753 and response 13020 precede escort objective 2. Shaw stays to fight the ambush while part of his unit follows the player to Corporal Richardson (9668) outside Inferno. Objectives 5 and 6 have placeholder text. The initial giver, party size and failure conditions remain unresolved.
+- **1528** Text 13635–13643 identifies Richardson as the sender. Locate the entrance, then talk to Captain Marcus Kayle (9712) inside, package 1791 and response 13899. Distinguish the full rank in 1461 from the other Richardson names 9024 and 10236.
+- **1505** Text 13435–13441 places the holdout around the Eloh artifact at the back of the outpost. Objective 3 explicitly requires Hunter Lord Sarbuk (9723), even though the briefing omits him. Preserve the recapture goal and report to Major Dockery (9711). The text does not establish a separate order between killing Sarbuk and recapturing the outpost.
+
+Searches for the mission titles with Shaw, Richardson, Kayle and Sarbuk yielded no corroborating walkthrough. In the 01500 SQLite copy none of the five named creatures exists and 2163 has no spawn pools. Enabled links 107 and 129 use each other's landing points and a 6 m radius. Check arrival protection and squad return before relying on them.
+
+The client floor probe found two-way approaches from the exterior link to (26.93,443.14,-299.12) and (26.93,440.32,-287.12), and from the interior link to (188.17,32.69,43.98). Several nearby exterior points including (46,444.2,-316.4) failed in both directions. These are geometry samples only. Test the full escort, proximity triggers and both transfers separately before selecting positions.

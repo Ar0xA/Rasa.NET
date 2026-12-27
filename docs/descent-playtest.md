@@ -221,7 +221,9 @@ Follow-up after assisted runs. Both paths now assert that an omitted selection l
 
 ### Set 6a · Assisted play
 
-No bot run yet. Record positioning and combat assistance here.
+An isolated level 50 bot took 1467 from Tick, teleported to the Drill site, used one class 7468 beacon with argument 1 and returned to Tick by teleport. The client received one ten-second use start, one objective completion and one 7,050-credit reward. Shotgun 11964 appeared once in saved inventory.
+
+All Set 6 assisted runs used private SQLite copies in a loopback-only network namespace, explicit contact coordinates, GM invisibility and immunity. The bot's mission information command was unavailable. It took actual NPC offers and selected the first reward. XP gains were not verified on the capped character. Normal travel, combat balance and real-client presentation remain open.
 
 ### Set 6a · Automated verification
 
@@ -242,7 +244,7 @@ The final Virgil's position passed after the intermediate position failed the re
 
 ### Set 6b · Assisted play
 
-No bot or real-client run yet. Record positioning, immunity and combat intervention here.
+The same character accepted 1468 from Maddox and used five teleports including the return. GM kills of Vaasti, Maalev, Kai Zul and Gissa advanced counters 1–4 once each. Maddox awarded 9,400 credits separately from the 23 looted credits. Saved inventory contained one module 122967.
 
 ### Set 6b · Automated verification
 
@@ -259,7 +261,9 @@ The client order and reverse order both passed. The cases start with opposite ow
 
 ### Set 6c · Assisted play
 
-No assisted run yet. Record any combat help, repositioning or other intervention here.
+Crowley offered 1563 and paid once after 15 GM kills. The bot teleported among all three public patrols and back to Crowley. No spawn reset or credit grant was used. Saved inventory contained one pair of boots (36359), and the client received one 9,400-credit mission payment.
+
+The first run stopped at three because the bot excluded reused entity IDs. The second stopped at eight to correct targeting of old corpses beside live guards. After allowing a second nearby target the bot finished. Both reconnects preserved the counter. Across the three logs, objective updates ran from 1 through 15 without gaps or duplicates. The three sites contributed 4, 7 and 4 deaths, with at least 35.1 seconds between credited kills at the same site (rounded). The bot deliberately waited between circuits, so this measures observed returns only.
 
 ### Set 6c · Automated verification
 
@@ -268,3 +272,7 @@ The original 820029 spawn interfered with both other Set 6 routes. Moved all thr
 78 final targeted checks passed without skips. The harness rejected Maddox as giver and receiver, ignored the local soldier, reset credit on abandonment without replacing the killed guard, and verified the three public respawns at 30 seconds in each of four refills. Both ownership orders passed through 15 kills, reload at seven, full bag and inbox, failed save and single payout.
 
 The final 23-mission survey passed 86 waypoint walk rows. All six endpoints passed in both directions from 301. Patrol segments passed both ways at 0.6 m half-width and stayed at least 71.17 m from previously sampled hostiles and 75.29 m apart. The return from the last guard to 301 passes 29.6 m from the first guard's spawn. Watch for a second encounter. The estimated two minutes of refill time excludes travel and combat. SQLite upgrade, rollback and reapplication matched 29 tables (23 → 22 → 23 missions). The independent check detected a wrong Thrax Soldier subject and passed after restoration. MySQL execution and the full suite remain open.
+
+### Set 6 · Concurrent missions
+
+On e4796b33 with the new regression, the harness accepted all three offers together. Killing Vaasti left Crowley's count at zero. After one Guard kill, abandoning and retaking 1468 across a reload reset all four preceptors, retained one Guard credit and left the beacon objective incomplete. Neither dead enemy respawned on reacceptance. All 76 targeted checks and three additional Guard and migration probes passed.
