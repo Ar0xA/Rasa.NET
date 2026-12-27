@@ -659,3 +659,11 @@ The corrected route accepted both radio offers via the south shaft. Twelve weapo
 The squad tests checked placement only on the copy, repeated initialization, movement and shots in both gate states, sealed targets, shutdown before targeting, returning-member history and opening the door only on the sixth correct word. Puzzle input came directly from the test. Actual pedestal interactions remain pending.
 
 **Assisted and normal playtests.** Neither run for the new barriers. Check collision and visual alignment from both sides, a squad member already in view at shutdown, late arrivals, and the complete hidden path. A half-metre floor survey found a possible climb over the broken colossus toward the western cave. The candidate crosses surfaces outside the navigation mesh and needs body clearance and slope checks before use.
+
+### Set 11o · Pedestal interactions and partial ascent
+
+**Automated only.** All 100 targeted regressions passed. Both squad members used class 10202 through object requests. Check six distinct instances, no duplication on repeated placement, pre-shutdown refusal, argument 3, 7 m range, moving away during windup, an already lit word, an incorrect third word and replay after solving. The wrong word must clear both prior states. Only the sixth correct word opens the door.
+
+The 548-point western cave candidate failed 56 individual legs at 0.6 m half-width. A quarter-metre floor search instead found a partial line from (−8,176.50,−55) across the colossus to (−53.25,204.75,−52). The continuous forward floor check passed 114 samples with slope, step, knee, chest and head checks including both sides. Extending directly toward the torch failed at 56°. The remaining cave approach, return route and connection to the bridge are unverified.
+
+**Assisted and normal playtests.** Neither performed for this batch. Verify the climb in motion, pedestal selection and visible state resets for both clients, including a member arriving after partial progress. Wrong words still need holograms.

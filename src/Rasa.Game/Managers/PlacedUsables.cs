@@ -523,7 +523,7 @@ namespace Rasa.Managers
             return putDown.Count;
         }
 
-        private static Live Build(MapChannel map, Placement placement)
+        internal static Live Build(MapChannel map, Placement placement)
         {
             var live = new Live(placement, map);
 
@@ -639,6 +639,13 @@ namespace Rasa.Managers
             if (Vector3.Distance(player.Position, obj.Position) > DynamicObjectManager.MaxUseDistance)
             {
                 Refuse(PlayerMessage.PmTargetOutOfRange);
+                return false;
+            }
+
+            var pedestal = GrottoTemple.IndexOf(live);
+            if (pedestal >= 0 && !GrottoTemple.CanPress(live, player, packet.ActionArgId, pedestal))
+            {
+                Refuse(PlayerMessage.PmUseObjectNotUsable);
                 return false;
             }
 
@@ -767,6 +774,15 @@ namespace Rasa.Managers
 
             if (client == null || RefusalOf(client, live) != null)
                 return null;
+
+            var pedestal = GrottoTemple.IndexOf(live);
+            if (pedestal >= 0)
+            {
+                if (!GrottoTemple.CanPress(live, user, action.ActionArgId, pedestal))
+                    return null;
+                map.Temple.Press(GrottoTemple.Solution[pedestal].SignClass, user.EntityId);
+                return live.State;
+            }
 
             var placement = live.Placement;
             var now = Now();

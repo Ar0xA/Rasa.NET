@@ -58,7 +58,7 @@ namespace Rasa.Test.Missions.Descent
             Assert.IsNull(copy.Temple);
             Assert.IsNull(template.StatueField);
             Assert.IsNull(template.CavernDoor);
-            GrottoTemple.PlaceGates(copy);
+            GrottoTemple.Place(copy);
             Assert.AreEqual(2, ForceFields.OnMap(copy).Count);
             void Check(ForceFields.Field gate, Vector3 from, Vector3 to, bool closed)
             {

@@ -31,14 +31,33 @@ namespace Rasa.Managers
         internal static readonly Vector3 DoorAt = new(184.3f, 177.1f, -286.1f);
         internal const float GateYaw = -MathF.PI / 2;
 
-        internal static void PlaceGates(MapChannel map)
+        internal static void Place(MapChannel map)
         {
             if (!map.IsSquadInstance || map.MapInfo.MapContextId != 1823)
                 return;
-            map.StatueField ??= Place("banemajor", FieldAt);
-            map.CavernDoor ??= Place("grotto", DoorAt);
+            map.StatueField ??= Gate("banemajor", FieldAt);
+            map.CavernDoor ??= Gate("grotto", DoorAt);
 
-            ForceFields.Field Place(string key, Vector3 position)
+            if (map.TemplePedestals == null)
+            {
+                var pedestals = new PlacedUsables.Live[Solution.Count];
+                for (var i = 0; i < pedestals.Length; i++)
+                {
+                    pedestals[i] = PlacedUsables.Build(map, new PlacedUsables.Placement
+                    {
+                        MapContextId = 1823,
+                        ClassId = (EntityClasses)PedestalClass,
+                        Kind = PlacedUsables.Kind.TwoState,
+                        Augmentation = AugmentationType.TwoStateSwitch,
+                        State = UseObjectState.TsState0,
+                        Position = Solution[i].Position,
+                        Usable = true
+                    });
+                }
+                map.TemplePedestals = pedestals;
+            }
+
+            ForceFields.Field Gate(string key, Vector3 position)
             {
                 var field = ForceFields.Place(map, ForceFields.ClassOf(key), ForceFields.Side.B, position, GateYaw, 1);
                 field.Sealed = true;
@@ -92,12 +111,37 @@ namespace Rasa.Managers
                 map.Temple ??= new GrottoTemple(map);
         }
 
+        // The six objects have the same client class. Resolve the sign from
+        // this copy's actual placement, never from a client-supplied number.
+        internal static int IndexOf(PlacedUsables.Live live) =>
+            live.Map.TemplePedestals is { } pieces ? Array.IndexOf(pieces, live) : -1;
+
+        internal static bool CanPress(PlacedUsables.Live live, Manifestation player, uint argument, int index) =>
+            argument == 1 && player.State != CharacterState.Dying &&
+            live.Map.Temple is { Solved: false } puzzle && index >= puzzle.Progress &&
+            Vector3.DistanceSquared(player.Position, live.Object.Position) <= 6 * 6;
+
+        private void ShowProgress(ulong actorId)
+        {
+            if (_map.TemplePedestals == null)
+                return;
+            // 10202 has two states but no recorded Use transitions. Synchronize
+            // the lights directly, including those cleared by an incorrect word.
+            for (var i = 0; i < Solution.Count; i++)
+            {
+                var piece = _map.TemplePedestals[i];
+                var state = i < Progress ? UseObjectState.TsState1 : UseObjectState.TsState0;
+                if (piece.State != state)
+                    PlacedUsables.SetState(piece, state, actorId);
+            }
+        }
+
         internal int Progress { get; private set; }
         internal bool Solved => Progress == Solution.Count;
 
         // Only accept a server-resolved pedestal. Repeated use of an already
         // lit pedestal is harmless, including a squad mate's simultaneous click.
-        internal Input Press(uint signClass)
+        internal Input Press(uint signClass, ulong actorId = 0)
         {
             if (Solved)
                 return Input.Ignored;
@@ -108,9 +152,11 @@ namespace Rasa.Managers
                 if (index != Progress)
                 {
                     Progress = 0;
+                    ShowProgress(actorId);
                     return Input.Wrong;
                 }
                 Progress++;
+                ShowProgress(actorId);
                 if (!Solved)
                     return Input.Correct;
                 Open(_map.CavernDoor);

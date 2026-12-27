@@ -730,3 +730,11 @@ Client 17661 directs the player to the fallen statue after shutdown. The map has
 **ESTIMATE 0.3** Use a sealed Bane major field 9572 at (−6,173,−48), yaw −π/2. Its 32.96 m span covers the upper path. The lower caves remain accessible. Apply the existing per-copy shutdown rule and leave the field down once opened. This covers the excavation approach. A disconnected ledge or jump still needs a playtest.
 
 Client 17705 links solving the puzzle to the temple door. Class 10640 (Cavern Door) matches the sole 10641 jamb and has transitions between closed 31 and open 91. **ESTIMATE 0.3** Align the door with the jamb origin (184.3,177.1,−286.1) and yaw −π/2. Its local collision bounds (−4,−5.1,−5) to (4,2.9,−3) put the slab at x=187.3–189.3 over the measured y≈172 floor. Keep the door sealed until the six words are complete. Verify appearance and animation in the client.
+
+### Set 11o · Bridge pedestal use and the hidden climb
+
+The client names class 10202 specifically for the Sanctus Grotto puzzle. It has augmentation 9, two states (55/56) and no listed transition. Its collision mesh reaches 4.74 m above the base and about 2.12 m sideways. Each sign origin is about 6.2 m above the surveyed floor. The usabledata lookup contains a row with five nulls. The client use-argument audit (usable.py, disassembly lines 757–764) confirms the fallback to argument 1 for a present row with an empty first column. Check this at request and recovery. Each squad copy creates six distinct objects and resolves the word by object identity.
+
+**ESTIMATE 0.3** Use a 6 m interaction radius and the existing placed switch windup. Set the state directly on a correct word and clear the lit prefix on an incorrect word. Verify state visibility in a real client. Keep mistake-triggered holograms pending.
+
+The walkthrough does not describe the climb. A new search for a statue jump or teleport did not establish the route. The initial candidate from the broken colossus to the western cave fails knee and head clearance and includes 58° slopes above the client's 55° limit. The isolated crystal torch 6210 near (−55,204.8,−54) provides a useful intermediate landmark for a finer survey.
