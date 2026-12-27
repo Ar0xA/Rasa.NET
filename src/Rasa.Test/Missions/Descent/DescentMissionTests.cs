@@ -117,6 +117,15 @@ namespace Rasa.Test.Missions.Descent
             Assert.AreEqual(3L, Count("spawnpool WHERE id BETWEEN 820029 AND 820031 AND creature_1_Id=820029"));
             Assert.AreEqual(6L, Count("spawnpool_patrol WHERE pool_id BETWEEN 820029 AND 820031"));
             Assert.AreEqual(2L, Count("mission_trigger WHERE mission_id=1771 AND objective_id=3"));
+            Assert.AreEqual(12L, Count("world_destructible WHERE map_context_id=1823 AND class_id=21805 AND creature_id=820051 AND creature_count=2"));
+            Assert.AreEqual(1L, Count("spawnpool WHERE map_context_id=1823 AND id=820052 AND creature_1_Id=820052"));
+            migrator.Migrate("20271227003300_Descent_excavations");
+            Assert.AreEqual(0L, Count("world_destructible WHERE map_context_id=1823 AND class_id=21805"));
+            Assert.AreEqual(1L, Count("world_destructible WHERE map_context_id=1823 AND id=572006"));
+            Assert.AreEqual(0L, Count("spawnpool WHERE id=820052"));
+            Assert.AreEqual(0L, Count("creature WHERE id IN (820051,820052)"));
+            Assert.AreEqual(0L, Count("creature_stat WHERE id IN (820051,820052)"));
+            Assert.AreEqual(0L, Count("creature_action WHERE id=820052"));
             migrator.Migrate("20271227003200_Descent_shafts");
             Assert.AreEqual(0L, Count("mission_content_definition WHERE mission_id=1771"));
             Assert.AreEqual(4L, Count("teleporter WHERE id BETWEEN 1000 AND 1003 AND map_context_id=1823 AND type=1 AND class_id=29648"));

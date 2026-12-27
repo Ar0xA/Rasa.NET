@@ -218,7 +218,20 @@ namespace Rasa.Test.Missions.Descent
             CheckRoute(geometry, copy, pads, 1001, new[] { north, caves[1] }, new[] { 1 });
             var walk = CheckRoute(geometry, copy, pads, 1003, caves, new[] { 25, 33, 34, 37, 46, 47, 48, 50, 60, 61 });
 
-            CheckHives(geometry, meshes, copy, walk);
+            var mounts = h.World.Set<WorldDestructibleEntry>().AsNoTracking()
+                .Where(row => row.MapContextId == 1823 && row.ClassId == 21805)
+                .OrderBy(row => row.Id).ToArray().Select(row => row.Position).ToArray();
+            CheckHives(geometry, meshes, copy, walk, mounts);
+
+            var queen = copy.SpawnPools.Single(pool => pool.DbId == 820052).Position;
+            var approach = walk.MinBy(p => Vector3.DistanceSquared(p, queen));
+            copy.NavMesh.FindPath(approach, queen, out var complete);
+            Assert.IsTrue(complete, $"No path to the queen from {approach}");
+            var lair = F.Near(geometry, new() { queen }, 5)[0];
+            Assert.IsTrue(F.FloorAt(lair, queen, queen.Y - .5f, queen.Y + .5f).HasValue);
+            Assert.IsTrue(F.Clear(lair, queen + Vector3.UnitY * .25f, queen + Vector3.UnitY * 4));
+            Assert.IsTrue(BehaviorManager.Sees(copy.Cover, new Creature { Position = queen },
+                new Manifestation { Position = approach }));
 
             // The three 10424 monitors lead up to the 10422 console.
             var climb = new Vector3[]
@@ -289,24 +302,9 @@ namespace Rasa.Test.Missions.Descent
             CheckRoute(geometry, copy, pads, null, climb, new[] { 1, 2, 7, 11, 16, 18, 20, 22, 23, 40, 41, 45, 46, 47, 51, 52, 59 });
         }
 
-        private static void CheckHives(MapGeometry geometry, MeshLibrary meshes, MapChannel copy, List<Vector3> walk)
+        private static void CheckHives(MapGeometry geometry, MeshLibrary meshes, MapChannel copy, List<Vector3> walk, Vector3[] mounts)
         {
-            // 1773 requires ten. ESTIMATE 0.3 for two spare hives and these ceiling mounts.
-            var mounts = new Vector3[]
-            {
-                new(61.3470f, 150.5777f, -73.9207f),
-                new(43.7243f, 146.0741f, -35.5677f),
-                new(11.1370f, 146.4321f, -3.6359f),
-                new(-7.2970f, 145.2902f, 1.1677f),
-                new(-27.8768f, 145.8906f, -11.1802f),
-                new(-37.7888f, 147.1004f, -35.9293f),
-                new(-17.9445f, 153.1909f, -41.4123f),
-                new(5.2264f, 150.5160f, -116.2716f),
-                new(8.5178f, 152.5586f, -137.5286f),
-                new(12.0152f, 145.0751f, -170.8556f),
-                new(-9.6727f, 138.0859f, -179.3948f),
-                new(-32.5719f, 136.3491f, -189.7860f),
-            };
+            Assert.HasCount(12, mounts);
             var hive = meshes.GetForClass(21805);
             Assert.IsTrue(hive.HasBounds);
             var triangles = F.Near(geometry, mounts.ToList(), 13);
@@ -320,6 +318,7 @@ namespace Rasa.Test.Missions.Descent
                 Assert.IsTrue(F.Clear(near, mount with { Y = bottom }, mount with { Y = top }), $"Obstruction at {mount}");
                 Assert.IsFalse(F.Clear(near, mount with { Y = top }, mount + Vector3.UnitY * 1.1f), $"Missing ceiling at {mount}");
                 Assert.IsTrue(walk.Any(p => Vector3.Distance(p, mount) < 11 &&
+                    MathF.Abs(p.Y - mount.Y) <= PlacedDestructibles.SpawnerTriggerHeight &&
                     F.Clear(near, p + Vector3.UnitY * 1.2f, mount) &&
                     !copy.Cover.Blocked(p + Vector3.UnitY * 1.2f, mount)), $"No shot from tunnel at {mount}");
                 Assert.IsTrue(mounts.Take(i).All(p => Vector3.Distance(p, mount) >= 19), $"Crowded at {mount}");

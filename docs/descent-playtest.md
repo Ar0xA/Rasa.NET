@@ -625,3 +625,11 @@ The 02900 to 03000 SQLite upgrade, rollback and reapply matched 30 tables. Indep
 **Assisted playtest.** No new run. Repeat the 1771 route with 1773 after seeding the hives.
 
 **Normal playtest.** Still pending, including pulls from both approaches and combat balance.
+
+### Set 11k — Nothing But Nests world rows
+
+**Automated checks.** In an isolated Grotto squad copy, twelve spawners loaded. Walking distance was simulated by moving the harness player. A nearby intact hive produced two soldiers on the lower floor and stayed at rest while they lived. After their deaths it produced two more. Destruction stopped the next brood through the rearm window. The queen spawned within 2 m of her candidate point. SQLite upgrade, rollback and reapplication matched across 32 tables. SQLite and MySQL migration operations matched for all 34 Descent pairs. MySQL execution remains pending.
+
+**Assisted playtest.** Pending the 1773 objectives and payout. Include a repeat of 1771 with the new enemies present.
+
+**Normal playtest.** Pending separately. Check overlapping pulls, soldier and queen damage, nest durability and whether the route stays viable after a wipe.
