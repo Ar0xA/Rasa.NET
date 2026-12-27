@@ -1,3 +1,9 @@
+using System.Collections.Generic;
+using System.Linq;
+using Rasa.Game;
+using Rasa.Packets.MapChannel.Server;
+using Rasa.Packets.Mission.Server;
+using Rasa.Test.Missions.Abyss;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Rasa.Data;
 using Rasa.Managers;
@@ -55,11 +61,71 @@ namespace Rasa.Test.Missions.Descent
             W.Reload(h);
             Assert.AreEqual((uint)reply, Decision());
             Assert.IsFalse(Conversation(h, crowley).ContainsKey(ConversationType.ObjectiveChoice));
+            Assert.IsFalse(PlateauRetreadCampTests.Offers(h, crowley, 1488));
+            Assert.IsFalse(PlateauRetreadCampTests.Offers(h, crowley, 1550));
             FailedTurnInPaysNothing(h, crowley, 1470, 0);
             W.CompleteAndCheckReward(h, crowley, 1470, 0, 60000, 3450);
             W.Reload(h);
             Assert.AreEqual((uint)reply, Decision());
             Assert.IsFalse(PlateauRetreadCampTests.Offers(h, body, 1470));
+            VerifySeismic(h, map, crowley, reply == 1 ? 1550U : 1488U);
+        }
+
+        private static void VerifySeismic(WildernessRuntimeTestHarness h, MapChannel map, Creature crowley, uint id)
+        {
+            var other = id == 1550 ? 1488U : 1550U;
+            var charm = id == 1550 ? 1U : 0U;
+            Assert.IsTrue(PlateauRetreadCampTests.Offers(h, crowley, id));
+            Assert.IsFalse(PlateauRetreadCampTests.Offers(h, crowley, other));
+            Assert.IsFalse(h.Manager.AcceptOfferedMission(h.Client, crowley.EntityId, other));
+            Accept(h, crowley, id);
+            h.Manager.Scenes.Resume(h.Client);
+            Assert.AreEqual(charm, W.Held(h, 111199));
+            Assert.IsTrue(h.Manager.TryAbandon(h.Client, id));
+            Assert.AreEqual(0U, W.Held(h, 111199));
+            Accept(h, crowley, id);
+            h.Manager.Scenes.Resume(h.Client);
+            var npc = new NpcManager(h, h.Manager);
+            var roles = new[] { "upper", "lower", "master" };
+            foreach (var step in id == 1550 ? new uint[] { 2, 1, 3 } : new uint[] { 3, 2, 1 })
+            {
+                var terminal = map.DynamicObjects.Single(o => o.IsInWorld && o.SceneMissionId == id &&
+                    o.SceneOwnerCharacterId == h.Client.Player.Id && o.SceneActorRole == roles[step - 1]);
+                Assert.AreEqual(10519U, (uint)terminal.EntityClassId);
+                Assert.IsFalse(h.Manager.TryCompleteRadioMission(h.Client, id, 0, null));
+                h.MoveTo(terminal.Position);
+                h.Drain();
+                void Open() => npc.RequestNpcConverse(h.Client, new RequestNPCConversePacket
+                {
+                    EntityId = terminal.EntityId, ActionId = ActionId.Converse, ActionArgId = 1
+                });
+                int Download(uint objective)
+                {
+                    npc.CompleteNPCObjective(h.Client, new CompleteNPCObjectivePacket
+                    {
+                        EntityId = terminal.EntityId, MissionId = id, ObjectiveId = objective, PlayerFlagId = 1
+                    });
+                    return h.Drain().OfType<ObjectiveCompletedPacket>().Count(p => p.MissionId == id);
+                }
+
+                Open();
+                var talk = h.Drain().OfType<ConversePacket>().Single();
+                var topic = ((List<CompleteableObjectives>)talk.ConvoDataDict[ConversationType.ObjectiveComplete]).Single();
+                Assert.AreEqual(((int)id, (int)step, 1), (topic.MissionId, topic.ObjectiveId, topic.PlayerFlagId));
+                Assert.AreEqual(0, Download(step % 3 + 1));
+                Open();
+                h.Drain();
+                Assert.AreEqual(1, Download(step));
+                Assert.AreEqual(0, Download(step));
+                h.Manager.Scenes.Detach(h.Client, map);
+                W.Reload(h);
+                h.Manager.Scenes.Resume(h.Client);
+                Assert.AreEqual(charm, W.Held(h, 111199));
+            }
+            Assert.IsTrue(h.Client.Player.Missions[id].Completeable);
+            AbyssInstance.RadioReward(h, id, 280000, 9400);
+            Assert.AreEqual(0U, W.Held(h, 111199));
+            Assert.IsFalse(PlateauRetreadCampTests.Offers(h, crowley, other));
         }
     }
 }

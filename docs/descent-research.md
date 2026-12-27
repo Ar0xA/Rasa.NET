@@ -281,3 +281,24 @@ Migration 20271227001000_Descent_dobeck follows 20271227000900_Descent_fortuna. 
 - Place Dobeck at (109, 253.8, 445) on a 27.7 square metre polygon in region 1569 with a two-way client-floor walk to the Drill. The candidate lies 164 m along positive Z from waypoint 305. Other zone notes disagree about the compass axis, so verify direction in Descent. The exact tunnel entrance and console route still need confirmation. Revisit the location with the seismic survey.
 - Use Captain North's stationary male human model and appearance with pool pose 7, as for Norton on Plateau. The Bootcamp corpse object 21081 has only augmentation 52 and failed to produce an NPC in the initial runtime test. A prone contact carries the mission offer and name without adding a global exception for usable objects.
 - No prerequisite. Level 46, 60000 XP, 3450 credits and a choice of 33749, 24364, 39876 or 19693 from 1465, another single delivery to a Descent contact. Treat the note and armor as dialogue until evidence for separate inventory items emerges. Reply 1 saves 1470001 = 1 and reply 2 saves 1470001 = 2. Require both the rewarded mission and its decision for future variants. No follow-up is enabled yet.
+
+## 1488 and 1550 · Seismic Situation
+
+Migration 20271227001100_Descent_seismic follows 20271227001000_Descent_dobeck. The 01000 World contained neither variant. Existing Crowley 510158 gives the mission. The keyboards are personal scene objects, so the migration adds no public pools. It moves Dobeck 820021 in a reversible delta.
+
+Client 1.16.5.0 missionconversation 13287–13291 and 14034–14038 agree except for the extra charm in 14036. Missionobjective and objectiveconversation give the following three downloads. All use flag 1. The two versions have identical objective labels and console responses. The English class name for 26463 confirms Max's Lucky Charm.
+
+| Console | Package | 1488 label, body, reply | 1550 label, body, reply | Estimated position on map 2047 |
+| --- | ---: | --- | --- | --- |
+| Upper | 1774 | 13292–13294 | 14039–14041 | 182.67, 282.2, 115.2 |
+| Lower | 1775 | 13295–13297 | 14042–14044 | 222.9, 272.3, 128.2 |
+| Master | 1776 | 13298–13300 | 14045–14047 | 254, 282.2, 116.93 |
+
+The client map has two industrial tunnel entrances. The one at (177.5, 240.5, 37) connects through the ramp at (265.5, 240.5, 37) to control room 7047 at (218, 272.5, 117). The map has three separate banks of four Bane monitors here. The other entrance at (333.25, 260, -54) heads toward room 7049 and monitors grouped around X 555. [Seismic Situation](https://tabularasa.fandom.com/wiki/Seismic_Situation) describes the tunnels, ascent and three nearby consoles, with 1470 starting in the same area. [Operation Wolves Den](https://tabularasa.fandom.com/wiki/Operation_Wolves_Den) places the drill north of the exit. From the first entrance the Drill waypoint is in the positive Z direction. This supports that interpretation for this route. Check the compass in the client. Title and coordinates searches supplied no exact placements.
+
+The cached Seismic page gives Crowley, 1470, radio completion, 280000 XP, 9400 credits and the four armor options at confidence 0.5. The following reconstructions are **ESTIMATE** 0.3.
+
+- Move Dobeck to (157.84, 239.84, 40.16) outside the first entrance. The original guess was over 400 m away. Place the upper and master keyboards on the two high banks and the lower one beneath them. Which high bank is master is unresolved. The initial upper point (180.9, 282.2, 117.1) failed the floor walk to lower. The revised position passes.
+- Use class 10519 Bane CommLink Terminal as in Ashen 1497. Its NPC conversation uses Converse 142 argument 1. No Descent console name override was found. All three are available together, as in Abyss 1333. Require three distinct completions in any order.
+- Use level 46 as on 1470. Require the rewarded 1470 and decision 1 for 1550, decision 2 for 1488. Only 1550 issues template 111199. Treat the charm as an assignment item removed on abandonment or reward. Retention beyond payout and the choice mapping remain unconfirmed.
+- Use the same rewards on both paths. World class bands and quality IDs 4 and 5 match the wiki's Experimental Graviton vest 45 (26687), Experimental Hazmat vest 44 (22465), Prototype Reflective helmet 44 (122508) and Experimental Motor Assist helmet 43 (45976). Manufacturer and icon matches remain unverified. Neither numeric Wolves Den follow-up is wired in this migration.

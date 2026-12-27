@@ -154,7 +154,7 @@ The first timeout and abandonment tests left the runner alive. The corrected sce
 
 ## Set 5a · Normal play, Take it or Leave it
 
-- [ ] 1470. Find Corporal Max Dobeck near (109, 253.8, 445). Check that he lies still, is named correctly and can be selected. Decline the PDA offer, reopen it and accept. Check the nearest tunnel entrance and record the compass direction to the drill.
+- [ ] 1470. Find Corporal Max Dobeck near (157.84, 239.84, 40.16) outside the Bane tunnel on 01100. Check that he lies still, is named correctly and can be selected. Decline the PDA offer, reopen it and accept. Check the nearest tunnel entrance and record the compass direction to the drill.
 - [ ] Walk to the Drill waypoint 305, travel to Antaeus Hollow 211 and find Specialist Crowley at (128.1, 382.6, 588.1). Check the marker and terrain. Repeat with the control point contested and without discovered waypoints.
 - [ ] Use separate characters to return the armor or report only the note. Check that the decision survives relog, Crowley offers one payout with four choices and the body stops offering. Check full inventory and retry. Record the later charm and follow-up checks separately once enabled.
 
@@ -167,3 +167,21 @@ No bot or real-client result yet. Test both responses independently. Keep GM tra
 The first contact used object class 21081. It has NPC augmentation 52 and lacks creature augmentation 1. The public pool test found no NPC. The replacement uses a human contact in the lying-down pose. The two runtime cases verify the pose, offer, abandonment and reacceptance, wrong contact, invalid response, both valid responses, replay, reload, failed turn-in and single payout. Adding 1470 exposed two positional Mox counter checks. Those now look up 1539 by mission and objective.
 
 193 targeted tests passed including provider operation parity and NPC poses. The concurrent deadline test remained skipped under issue 132. The 64 walk rows passed with waypoints. The two-way candidate probe could reach Drill 305 but did not find a direct floor walk to Crowley. The scan used 305→211. The nearest recorded hostile pool on the approach was 531142 at 36.6 m. SQLite 00900→01000→00900→01000 matched 28 tables with 16, 15 and 16 Descent missions. Substituting package 1778 on the second choice failed the independent check as intended.
+
+## Set 5b · Normal play, Seismic Situation
+
+- [ ] 1488. Tell Crowley only about the note, collect the 1470 reward and check her next offer. Confirm no lucky charm. Visit all three consoles, starting at master. Check each label, interaction prompt and download response. Retry a completed console. Relog between downloads. Collect the radio reward after all three.
+- [ ] 1550. Return the armor and note on another character. Check the extra briefing line and one lucky charm. Abandon and reaccept to verify cleanup. Check lower, upper and master in that order. Compare armor previews and test a full bag, retry and single payout. Verify charm cleanup.
+- [ ] Travel from Antaeus Hollow 211 to Drill 305. Check the tunnel entrance (177.5, 240.5, 37), the ascending ramp near (265.5, 240.5, 37), both high banks and the lower bank. Check targeting at each keyboard with another player present. Repeat the trip with the control point contested. The Wolves Den radio follow-up is pending.
+
+### Set 5b · Assisted play
+
+No bot or real-client run yet. Keep GM-assisted results separate from the normal checks above.
+
+### Set 5b · Automated verification
+
+The runtime cases start from 1470. They require a recorded choice and payout, refuse acceptance of the opposite variant and check charm counts across abandonment and reload. Each keyboard receives Converse 142 argument 1, a wrong objective request, the correct one and a duplicate. The two paths use different orders with scene detach and reload after each download. The radio checks include early claims, full inventory and inbox, failed save and single payout.
+
+SQLite upgrade, rollback and reapplication matched 28 tables with 18, 16 and 18 Descent missions. A deliberately incorrect upper package on 1550 failed the independent check. All 70 walk rows passed with waypoints. The six keyboard use points were within 0.5 m of a stand on the client floor.
+
+301 targeted tests passed. The existing concurrent deadline case was skipped under issue 132. The route scan sampled 30 hostile pools with 1500 draws. The 1470 and seismic approaches via Drill 305 came within 0.2 m of a possible Thrax spawn from 531142. Four detours through X 68.8–140.07 still crossed the same pool. Expect combat near (-20, 241, 145). Verify on foot with the control point owned and contested. The paths between all three keyboards passed both ways. MySQL execution and the full suite remain open.
