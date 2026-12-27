@@ -497,3 +497,17 @@ All 126 targeted regression tests passed without skips. The four-map readiness a
 ### Assisted playtest
 
 The first automated approach from Hatch reached the exit cylinder and transferred to Descent before acceptance. The revised path and all six survey paths for 1556 stay at least 6 m from the exit centre. On an isolated level 50 save after 1553, the invisible, immune client walked to the hologram, entered the side room, opened both reliquaries with argument 1 and returned on foot in 2 minutes 26 seconds. No map changes occurred. Packets showed one visible objective and two separate objects changing to state 201 once each and becoming unusable. The character saved one rewarded completion and one Armor Piercing module 123147 (choice 4). Credits increased by 4,800. Zero XP was checked in the harness.
+
+## Set 10c · Holding Point reinforcements · World 02700
+
+### Normal play pending
+
+- [ ] 1556. Once enabled, verify two squad members can progress separately. Kill a soldier and watch for a replacement after 30 seconds. Try taking cover while another player is planting charges. Verify the last person taking cover ends the fight. Return through the tunnels after the blasts and re-enter the copy. Check 1552 and 1557 with a squad member doing 1556.
+
+### Automated verification only
+
+The wave harness supplied simulated 1556 journal states on a real squad copy. With no assignment, both pools stayed dormant. With an active runner, each supplied one soldier. In 21 cycles both pools remained empty for 29,999 ms after the kills and refilled at 30,000 ms. The base map stayed dormant. Taking cover while another member was active kept the soldiers present. The last member taking cover, leaving or abandoning withdrew the survivors. Re-entry restored the waves. Separate 1552 tests verified the escort identity, package and visibility changes on both branches.
+
+Both exact spawn points passed the client floor and navmesh checks. All 21 and 11 walkable 8 m rays respectively had clear sight at 1.5 m. SQLite upgrade from 02600, rollback and reapply matched 30 tables. The independent check rejected a deliberate change to automatic spawning. The four-map readiness report still covers 34 enabled missions. No assisted or normal 1556 completion is claimed.
+
+All 204 targeted regression checks passed without skips. The five follow-up checks included the expanded leave and re-entry case, Hatch visibility and the six site surveys. MySQL execution and the full suite remain pending.

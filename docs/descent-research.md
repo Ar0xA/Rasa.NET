@@ -577,3 +577,24 @@ The four consecutive World templates 115840–115843 match the [Holding Point we
 | 115843 | 28063 | Laser Chaingun | 48–49 |
 
 **ESTIMATE 0.3** Use that group as the four choices. No explicit mission binding or manufacturer confirmation found. The wiki lists 9,600 credits and unknown XP. Further searches did not establish XP or whether Hatch offers this during the race. The revised approach from Hatch to the six signs stays at least 6 m from the return trigger centre.
+
+## Set 10c · Holding Point reinforcements and Hatch
+
+[Holding Point](https://tabularasa.fandom.com/wiki/Holding_Point) describes repeated Bane waves, returning to the instance entrance, and six detonators. [An archived patch report](https://www.engadget.com/2007-10-27-tabula-rasa-goes-on-the-patch.html) documents a trapped-player bug after leaving cover. Keep the route out of the tunnels traversable during and after the blasts. The client calls for cover on objective 4. No source established the number of enemies, exact locations, refill timer or XP.
+
+**ESTIMATE 0.3** Migration 02700 stages two scripted pools, each with a level 46 Thrax Soldier (820018), at (-269, 12, -112) and (-224, 12.15, -64). The six signs are too close for six separate groups at 60 m spacing. Use the existing Descent 30-second refill. The two junctions are 65.8 m apart. Only a squad copy with a local active 1556 player still needing cover can run the waves. After the last player takes cover or leaves, surviving soldiers withdraw without a kill. The script leaves corpses and earned loot in place. The mission definition is still pending.
+
+**Route exception.** Four branches deliberately cross combat range. The nearest distances for the routes to signs ending 808, 817, 826, 838, 856 and 865 are 2.1, 20.2, 21.1, 1.0, 11.0 and 1.0 m respectively. The common path ends 21.1 m from the nearer junction. These are combat approaches. The surveyed interaction endpoints are at least 40 m from a wave spawn. The walked routes for 1552 and 1557 clear the new pools by over 100 m. Use the flat area around (-182, 12, -64) as a candidate for cover, over 40 m from either pool. Check all six final use positions and real combat before marking a normal pass.
+
+**ESTIMATE 0.3 for 1556** The wiki lists Race to the Finish as required, while client 14108 and 14109 describe a task before entering the inner chamber. Offer from Hatch while 1552 is active or after completion, with no change to the existing race timer or door. On both lead-ins the escort has the same creature ID and package 1938 as public Hatch. The public actor returns on timeout or on speaking to Ezekiel. Test actual offer and turn-in on both forms before enabling this interpretation. Use the precedent of Ashen Cycled Frequencies for Bane crate 7904 and Ashen Desistance for charge 7870. The independent client argument table in PlateauSoyuzDebrisUseTests gives 1 for both.
+
+**ESTIMATE 0.3 for object placement.** These candidate positions passed a 1 m ring check for level floor, overhead clearance and a sight line from the approach at 1.5 m. Site 826 had no suitable flat spot at the original endpoint. Stop on the approach at (-221, 11.41, -159) instead. Verify actual object interaction distances in the next migration.
+
+| Sign suffix | Candidate crate, then charge (X, Y, Z) |
+|---|---|
+| 808 | -313, 10.96, -111 |
+| 817 | -257, 10.96, -170 |
+| 826 | -223, 10.96, -158 |
+| 838 | -285, 18.96, -19 |
+| 856 | -311, 11, -80 |
+| 865 | -223, 10.96, -23 |

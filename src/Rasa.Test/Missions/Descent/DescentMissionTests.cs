@@ -116,6 +116,9 @@ namespace Rasa.Test.Missions.Descent
             Assert.AreEqual(1L, Count("mission_trigger WHERE mission_id=1563 AND subject_id=820029 AND counter_id=0 AND target_value=15"));
             Assert.AreEqual(3L, Count("spawnpool WHERE id BETWEEN 820029 AND 820031 AND creature_1_Id=820029"));
             Assert.AreEqual(6L, Count("spawnpool_patrol WHERE pool_id BETWEEN 820029 AND 820031"));
+            Assert.AreEqual(2L, Count("spawnpool WHERE id IN (820046,820047) AND mode=2 AND creature_1_Id=820018 AND map_context_id=2156 AND respown_time=300"));
+            migrator.Migrate("20271227002600_Descent_distraction");
+            Assert.AreEqual(0L, Count("spawnpool WHERE id IN (820046,820047)"));
             Assert.AreEqual(1L, Count("mission_area WHERE mission_id=1557 AND map_context_id=2156 AND radius=4"));
             migrator.Migrate("20271227002500_Descent_sides");
             Assert.AreEqual(0L, Count("mission_content_definition WHERE mission_id=1557"));

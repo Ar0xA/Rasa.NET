@@ -65,6 +65,10 @@ namespace Rasa.Test.Missions.Descent
             E.Tick(h, map, 250);
             E.Tick(h, map, 250);
             var escort = E.Follower(h, map, 1552, "hatch");
+            Assert.IsFalse(MissionNpcVisibility.IsShownTo(h.Client, hatch, h.Manager));
+            Assert.IsTrue(MissionNpcVisibility.IsShownTo(h.Client, escort, h.Manager));
+            Assert.AreEqual(hatch.DbId, escort.DbId);
+            Assert.AreEqual(1938U, (uint)escort.Npc.NpcPackageId);
             foreach (var landing in new[] { new Vector3(-29, 10.96f, 47), new Vector3(-67, 11, 56) })
             {
                 Assert.AreEqual(false, map.NavMesh.Connected(escort.Position, landing));
@@ -86,6 +90,7 @@ namespace Rasa.Test.Missions.Descent
             h.Manager.EvaluateDeadlines(h.Client);
             E.Tick(h, map, 250);
             Assert.AreEqual(MissionState.Failed, h.Client.Player.Missions[1552].State);
+            Assert.IsTrue(MissionNpcVisibility.IsShownTo(h.Client, hatch, h.Manager));
             Assert.AreEqual(before, h.Context.ReadRewardTotals());
             CheckDrill(map, UseObjectState.TsState0);
             Assert.IsTrue(h.Manager.TryClear(h.Client, 1552));
@@ -97,6 +102,7 @@ namespace Rasa.Test.Missions.Descent
             E.Tick(h, map, 250);
             CheckDrill(map, UseObjectState.TsState0);
             Assert.IsFalse(Alive(map).Any(c => c.SpawnPool?.ScenarioMissionId == 1552));
+            Assert.IsTrue(MissionNpcVisibility.IsShownTo(h.Client, hatch, h.Manager));
             h.UtcNow = h.UtcNow.AddHours(1);
             h.Manager.EvaluateDeadlines(h.Client);
             Assert.IsTrue(h.Client.Player.Missions[1552].Completeable);

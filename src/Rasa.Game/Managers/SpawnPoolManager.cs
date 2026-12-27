@@ -318,12 +318,45 @@ namespace Rasa.Managers
                     mapChannel.SpawnPools.Add(CloneSpawnPool(spawnPool, mapChannel));
         }
 
+        // Holding Point shares its reinforcements across this squad copy. A player taking
+        // cover stops the waves only when nobody else is still working on the entrances.
+        private void UpdateRefugeWaves(MapChannel map)
+        {
+            var needed = map.ClientList.Any(client => client.State == ClientState.Ingame &&
+                client.Player?.MapChannel == map && client.Player.Missions.TryGetValue(1556, out var mission) &&
+                mission.State == MissionState.Active && !mission.Completeable &&
+                mission.Objectives.TryGetValue(4, out var cover) && cover.State != MissionObjectiveState.Completed);
+
+            foreach (var pool in map.SpawnPools)
+            {
+                if (pool.DbId is < 820046 or > 820047 || pool.Mode != ModeScripted ||
+                    pool.ScenarioKey != null || pool.Woken == needed)
+                    continue;
+                pool.Woken = needed;
+                if (needed)
+                {
+                    pool.UpdateTimer = pool.RespawnTime;
+                    continue;
+                }
+
+                // Withdraw survivors without kill credit. Leave actual corpses and loot alone.
+                var survivors = map.MapCellInfo.Cells.Values.SelectMany(cell => cell.CreatureList)
+                    .Where(c => c.SpawnPool == pool && c.State != CharacterState.Dead && c.State != CharacterState.Dying)
+                    .Distinct().ToArray();
+                foreach (var soldier in survivors)
+                    if (CellManager.Instance.RemoveCreatureFromWorld(map, soldier))
+                        DecreaseAliveCreatureCount(map, pool);
+            }
+        }
+
         // timePassed is elapsed milliseconds since this map's previous spawn-pool update.
         public void SpawnPoolWorker(MapChannel mapChannel, long timePassed)
         {
             ControlPoints.Instance.RefreshServices(mapChannel);
             BaneArrivals.TeleportWorker(mapChannel, timePassed);
             LandingZoneGarrison.Worker(mapChannel, timePassed);
+            if (mapChannel.MapInfo.MapContextId == MapUsables.TheRefuge && mapChannel.IsSquadInstance)
+                UpdateRefugeWaves(mapChannel);
 
             // The pools of a squad's instance that died since the last pass, for the missions
             // of the players in it (SpawnPoolClearedProgress).
