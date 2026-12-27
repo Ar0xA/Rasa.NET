@@ -1,0 +1,105 @@
+# Valverde Descent client inventory · 27 December 2026
+
+First pass for the [implementation plan](descent-plan.md). Read directly from the 1.16.5.0 game.zip generated/client tables via pyo24.py. Selected IDs come from mission-crossref.json plus the candidates described in the plan. Section is the catalog label, which can be wrong. World shows the enabled revision in the local data/rasaworld.db, read only. Recheck on the migrated branch.
+
+The five text columns are missionconversation types 1, 2, 3, 4 and 6. Objectives are missionobjective keys, including hidden steps. Packages come from objectiveconversation keys. A package alone establishes neither the giver nor the receiver. A dash means no matching row found. These client values have confidence 1.0 and say nothing about server timing, ordering or placement.
+
+| ID | Client title | Section | Title | Log | Offer | Finish | Reminder | Objectives | Packages | World |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1348 | Take a Flying Leap | Descent | 10992 | 10993 | 10994 | 10995 | 10996 | 1, 2, 3, 4, 5, 6, 7 | 1465 | - |
+| 1351 | The General's Daughter | Descent | 11040 | 11041 | 11042 | 11043 | 11044 | 1, 3, 4, 5 | 1461, 1545 | - |
+| 1359 | The Skeletons in your Closet | Descent | 11178 | 11179 | 11180 | 11181 | 11182 | 1, 2, 3 | - | - |
+| 1405 | Thieves in the Night | Unknown zone | 12086 | 12087 | 12088 | 12089 | 12090 | 1 | - | - |
+| 1406 | Just the Artifacts, Man | Unknown zone | 12091 | 12092 | 12093 | 12094 | 12095 | 1, 2 | 1656 | - |
+| 1461 | Raging Inferno | Descent | 13010 | 13011 | 13012 | 13013 | 13014 | 2, 3, 5, 6 | 1753 | - |
+| 1462 | Defender of the Weak | Descent | 13023 | 13024 | 13025 | 13026 | 13027 | 1, 2 | 1772 | - |
+| 1463 | Pieces of History | Unknown zone | 13028 | 13029 | 13030 | 13031 | 13032 | 1 | - | - |
+| 1464 | Special Deliveries | Descent | 13033 | 13034 | 13035 | 13036 | 13037 | 1, 2, 3 | 1456, 1782 | - |
+| 1465 | Fortuna Smiles | Descent | 13038 | 13039 | 13040 | 13041 | 13042 | 1 | 1460 | - |
+| 1466 | Betrayal of Fortuna | Descent | 13043 | 13044 | 13045 | 13046 | 13047 | 1, 2 | 1460 | - |
+| 1467 | Beacon in the Night | Descent | 13048 | 13049 | 13050 | 13051 | 13052 | 1 | - | - |
+| 1468 | Drill Instructors | Descent | 13053 | 13054 | 13055 | 13056 | 13057 | 1, 2, 3, 4 | - | - |
+| 1470 | Take it or Leave it | Descent | 13067 | 13068 | 13069 | 13070 | 13071 | 1 | 1777 | - |
+| 1471 | Eloh Down and Dirty | Descent | 13072 | 13073 | 13074 | 13075 | 13076 | 1 | - | - |
+| 1488 | Seismic Situation | Descent | 13287 | 13288 | 13289 | 13290 | 13291 | 1, 2, 3 | 1774, 1775, 1776 | - |
+| 1489 | Operation Wolves Den | Descent | 13301 | 13302 | 13303 | 13304 | 13305 | 1 | 1778 | - |
+| 1490 | Operation Wolves Den | Descent | 13306 | 13307 | 13308 | 13309 | 13310 | 1 | 1778 | - |
+| 1496 | Filling the Duty Roster | Unknown zone | 13347 | 13348 | 13349 | 13350 | 13351 | 1, 2, 3, 4 | 1782, 1783, 1784, 1785 | - |
+| 1502 | Power Grab | Descent | 13415 | 13416 | 13417 | 13418 | 13419 | 1, 2, 3, 4 | - | - |
+| 1503 | Interception | Descent | 13423 | 13424 | 13425 | 13426 | 13427 | 1 | - | - |
+| 1504 | Betrayal | Descent | 13430 | 13431 | 13432 | 13433 | 13434 | 1 | 1790 | - |
+| 1505 | Tenacity | Descent | 13435 | 13436 | 13437 | 13438 | 13439 | 1, 2, 3 | - | - |
+| 1528 | Inferno at the Outpost | Descent | 13635 | 13636 | 13637 | 13638 | 13639 | 1, 2 | 1791 | - |
+| 1539 | Mox-a-million | Descent | 13894 | 13895 | 13896 | 13897 | 13898 | 1, 2 | - | - |
+| 1542 | Treebacteria | Descent | 13952 | 13953 | 13954 | 13955 | 13956 | 1, 2, 3 | 1942 | - |
+| 1550 | Seismic Situation | Descent | 14034 | 14035 | 14036 | 14037 | 14038 | 1, 2, 3 | 1774, 1775, 1776 | - |
+| 1552 | Race to the Finish | The Refuge | 14086 | 14087 | 14088 | 14089 | 14090 | 1 | 1940 | - |
+| 1553 | Into the Refuge | Descent | 14091 | 14092 | 14093 | 14094 | 14095 | 1 | 1938 | - |
+| 1554 | Choosing Sides | The Refuge | 14096 | 14097 | 14098 | 14099 | 14100 | 1, 2, 3 | 1487, 1792 | - |
+| 1556 | Holding Point | The Refuge | 14106 | 14107 | 14108 | 14109 | 14110 | 1, 2, 3, 4 | 1938 | - |
+| 1557 | Pretty Distraction | The Refuge | 14111 | 14112 | 14113 | 14114 | 14115 | 1 | - | - |
+| 1558 | Into the Refuge | Descent | 14133 | 14134 | 14135 | 14136 | 14137 | 1 | 1938 | - |
+| 1561 | Merrick and his Mercenaries | Descent | 14181 | 14182 | 14183 | 14184 | 14185 | 1, 2 | 1457 | - |
+| 1563 | Destroying Dystopia | Unknown zone | 14261 | 14262 | 14263 | 14264 | 14265 | 1 | - | - |
+| 1631 | Descent Targets of Opportunity | Descent | 15563 | 15564 | 15565 | 15566 | 15567 | 1, 5, 6, 40, 55, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 83 | - | targets_1 |
+| 1770 | Il Spiritu Sanctus Grotto | Descent | 17653 | 17654 | 17655 | 17656 | 17657 | 1, 2 | - | - |
+| 1771 | Baneful Excavations | Descent | 17658 | 17659 | 17660 | 17661 | 17662 | 1, 2, 3, 4, 5, 6 | - | - |
+| 1772 | The Secret of Sanctus Grotto | Descent | 17663 | 17664 | 17665 | 17666 | 17667 | 1, 2, 3, 4, 5, 6, 7, 8 | - | - |
+| 1773 | Nothing But Nests | Divide | 17668 | 17669 | 17670 | 17671 | 17672 | 1, 2, 3 | - | - |
+| 1913 | Head for the Hills | Descent | 19890 | 19891 | 19892 | 19893 | 19894 | 1, 2, 3 | 2394 | - |
+
+## Branch evidence
+
+The key order below is mission, objective, package, variant and conversation type. Types 4 and 5 give player replies. Type 1 is completion dialogue. Resolve all outcome flags separately before writing prerequisites.
+
+| Key | Text ID | English text excerpt |
+|---|---|---|
+| (1464, 1, 1456, 1, 4) | 14149 | But that's traitorous! Here, take the package. |
+| (1464, 1, 1456, 1, 5) | 14150 | I'm sure you're overreacting. And I've got a mission to complete. |
+| (1464, 3, 1782, 1, 4) | 14165 | Yes sir! Orders are orders, and I'm ready to follow wherever Montefell leads! |
+| (1464, 3, 1782, 1, 5) | 14166 | This all seems a little shady to me. I'm going to think about it for a bit. |
+| (1470, 1, 1777, 1, 4) | 13232 | I have the armor and last note for you right here. |
+| (1470, 1, 1777, 1, 5) | 13233 | I found a note, but there was nothing else on the body. |
+| (1554, 1, 1487, 1, 1) | 14281 | Eloh source genetic material?!?! This is amazing. We must quickly begin to study this. |
+| (1554, 2, 1792, 1, 1) | 14282 | You've retrieved the genetic material of the Eloh. We never dreamed we'd obtain a pure specimen |
+
+## Discrepancies and decisions
+
+Sources checked on 27 December 2026 include the client tables, server seeds and local World, period web guides and cached TaRapedia and Wayback pages. Confidence applies per fact. A catalog match is a search lead. An inferred game rule remains an ESTIMATE even if its inputs are certain.
+
+### Map ownership and travel
+
+Client gamecontext and uimapmarker.maplinkmarkers[2047] settle the zone assignment. Coordinates below are client marker centres in XYZ rounded to centimetres (1.0). They do not prove trigger radii, usable landings or return routes. World map_link and MapLinkPreloader agree on Inferno.
+
+| Destination | Level | Marker on Descent | Server path and next check |
+|---|---|---|---|
+| Descent 2047 | 46–48 | Home map | Check wormhole 406 to Fort Virgil waypoint 186 on foot. |
+| Outpost Inferno 2163 | 46–48 | 26.93, 444.50, -317.12 | Links 107 and 129 and reverse client marker. Test round trip with squad. |
+| The Refuge 2156 | 47–48 | 251.49, 146.29, 224.75 | No map_link pair or reverse client marker found. Check pit fall, landing, entry condition, escape and re-entry. |
+| Sanctus Grotto 1823 | 50 | -570.35, 629.93, 718.40 | No map_link pair or reverse client marker found. Scout both ends, including recovery after death. |
+
+All three destinations are squad maps in MapChannelManager.SquadInstances.cs. Its Plateau comment and the 1823 asset name conflict with the client description and explicit Descent entrance. [TaRapedia's Descent list](https://tabularasa.fandom.com/wiki/Descent) and a [player account](https://web.archive.org/web/20110209005021/http://tabularasa.gangrel.me.uk/index.php?topic=1485.0) corroborate access. Include 1773 with 1770–72. Its finish text names Sanctus Grotto and [period patch notes](https://web.archive.org/web/20071201203306/http://eu.rgtr.com:80/en/news_article/patch_notes_and_known_issues_29th_november_2007) group the missions. Discard the catalog's inferred Divide level for 1773. Verify individual level requirements separately.
+
+1913 names Pilot Engalls on Descent. Client gamecontext 2200 is Runi Valley, level 50, with a placeholder description and a marker back to 2051. No matching World map_info name or MapTemplates entry found. An [archived developer Q&A](https://web.archive.org/web/20090306185735/http://tabularasa.gangrel.me.uk:80/index.php?topic=2440.0) reports work paused for Earth. Defer until a playable destination and departure are demonstrated. Do not expose a dead-end offer.
+
+### Which four resonators?
+
+1553 and 1558 objective texts 14269 and 14272 both specify four. The [mission page](https://tabularasa.fandom.com/wiki/Into_the_Refuge) agrees. Five CONTROL_POINT markers exist in the client and five rows in World. The independent [GiddyGamer zone list, page 2](https://www.giddygamer.com/tabula/content/basics/zones.pdf#page=2) lists four named CPs. The [Descent wiki](https://tabularasa.fandom.com/wiki/Descent) also lists Phi Resonator 2. Compare [Drill Instructors](https://tabularasa.fandom.com/wiki/Drill_Instructors) for four technicians.
+
+| Server CP | Client label ID | Name | World waypoint |
+|---|---|---|---|
+| 34 | 573 | Phi Resonator 2 | none identified |
+| 35 | 787 | Virgil's | 299 |
+| 36 | 791 | Mal Dys Upper | 301 |
+| 37 | 795 | Mal Dys Lower | 303 |
+| 38 | 799 | Drill | 305 |
+
+**ESTIMATE ≤0.3** Use 35–38 as the leading hypothesis. Preserve 34. No source found that explicitly identifies the quest's four IDs, says whether ownership must be simultaneous, or establishes a universal entry lock. Check client map objects, retail reports and the runtime before deciding. Test each named point missing while 34 is held, all four without 34, loss during transit, existing AFS ownership, squad members with different progress and exit after loss. Keep 1467's single-console interaction independent.
+
+### Choices and duplicate titles
+
+- 1464 has two decisions, including an option to reconsider. [Fortuna](https://tabularasa.fandom.com/wiki/Fortuna_Corman) and [Merrick](https://tabularasa.fandom.com/wiki/Commander_Merrick) both lead to the Refuge depending on the earlier choice (wiki 0.5). 1558's opening matches the wiki briefing, which credits both. 1553's opening differs. Both end with package 1938. Verify which ID follows each survivor. The wiki header alone cannot establish that. Check [1466's reported 30-second failure and retry](https://tabularasa.fandom.com/wiki/Betrayal_of_Fortuna) against the client and distinguish the first offer from a retry.
+- 1470 offers returning the armor or withholding it. Only 1550's opening adds a lucky charm and the [Seismic Situation walkthrough](https://tabularasa.fandom.com/wiki/Seismic_Situation) includes it. Returning armor leading to 1550 is an ESTIMATE ≤0.3. 1488 and 1550 use the same three console packages. 1489 and 1490 share package 1778 and identical offer and finish wording. The extra trailing D in 1490's log is insufficient to map branches. Never assign by ID order.
+- The Seismic walkthrough supports an immediate radio follow-up. [Operation Wolves Den](https://tabularasa.fandom.com/wiki/Operation_Wolves_Den) gives ten minutes (wiki 0.5). The [area index](https://tabularasa.fandom.com/wiki/Antaeus_Hollow_mission_list) associates it with Crowley. Prefer the detailed radio account pending verification. The old missing-mechanic note is stale for the general feature. AshenSaveTheQueenV1 already uses MissionOfferSourceDefinition.MissionRewarded. Check each predecessor, timeout, retry and teleport recovery.
+- [Interception (Descent)](https://tabularasa.fandom.com/wiki/Interception_%28Descent%29) describes the same scientist and location as 1503. Treat as corroboration, no additional mission. For 1554 the two client packages and [Choosing Sides](https://tabularasa.fandom.com/wiki/Choosing_Sides) support alternate turn-ins on Howling Maw. Test one reward and exclusion of the other endpoint.
+- Unknown-zone candidates have varying support. 1496 names Fort Virgil, 1563 names Mal Dys and Crowley, 1406 links Montefell to Daro, and 1463 mentions Beatrice Lake. 1405 shares the dig and Light Bender theme with 1463, a weaker ESTIMATE. Confirm its NPC and map before inclusion. Reconcile Lake, Falls and Pool by markers and NPC packages.

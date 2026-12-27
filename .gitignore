@@ -272,6 +272,8 @@ docs/*
 !docs/thunderhead-mission-crossref.md
 !docs/abyss-playtest.md
 !docs/abyss-mission-crossref.md
+!docs/descent-plan.md
+!docs/descent-research.md
 !docs/gm-commands.md
 
 # Local runtime files
