@@ -1,6 +1,6 @@
 # Valverde Descent missions: sources (cross-reference)
 
-The 37 missions of the Valverde Descent quest branch, taken from the full mission cross-reference of the 1.16.5.0
+The 38 missions of the Valverde Descent quest branch, taken from the full mission cross-reference of the 1.16.5.0
 client. For each mission: the client text and objectives, the sources found (TaRapedia, TR MMO DB, Ellatha,
 Ten Ton Hammer, archived fan and official pages, patch notes) and a rebuild summary with the source of each
 value. Values without a source are marked ESTIMATE. "This PR" rows (where present) show the data this PR adds.
@@ -10,6 +10,7 @@ Playtest status and the deviations from the original game: `docs/descent-playtes
 | Zone | Missions |
 | --- | ---: |
 | Descent | 37 |
+| Divide | 1 |
 
 ## Descent
 
@@ -967,14 +968,15 @@ Client conversations 13349, 13406, 13354, 13357 and 13360 locate this mission at
 
 ### 1771 — Baneful Excavations
 
-- **Sanctus Grotto, 1823.** The [archived walkthrough](https://web.archive.org/web/20080723153725/http://tabularasavault.ign.com/wiki/index.php/Sanctus_Grotto) places the radio call in the caves, the drop in the machine valley and the field before the Stalker switch. See [Set 11h](descent-research.md) for reconstructed values.
+
+- **Instance mentioned:** Sanctus Grotto — the name appears in the client mission text or the TaRapedia page; not shown to happen there (ESTIMATE)
 - **Rebuild summary:**
   - level: 50 — source: [TaRapedia](https://tabularasa.fandom.com/wiki/Baneful_Excavations)
   - level ESTIMATE from zone: the Descent zone level range is 46-48 — source: [Ellatha map: Descent](https://www.ellatha.com/tr/mapsview.asp?key=Valverde+Descent) (a zone range, not this mission's own level)
   - level ESTIMATE from zone: most Descent missions are level 45–47 (median 46, 10th–90th percentile) — derived from 39 missions in this file with a sourced level
   - reward: 10,000 credits — source: [TaRapedia](https://tabularasa.fandom.com/wiki/Baneful_Excavations)
   - drops / mission items: not found (not critical, or not a collect mission)
-  - The two radio offers and both switches are inside the squad instance.
+  - location: zone Descent only
 - **Client:** The Bane are obviously here looking for the Temple, and new intel suggests that they've Baneified the local Foreans to get them to excavate the area. Investigate the excavation site and I'll update you as you find out more.
   - objectives (client): Investigate Bane Excavation Site — Investigate the area and try to find out what the Bane have already dug up.; Search Excavated Cave System — It looks like the Bane dug up some sort of underground cave system. Search the cave system and see what you can find.; Jump Into Excavated Hole — It looks like those stalkers are distracted with something. If you run, you might be able to make it into one of the excavated holes ahead before they start …; Shut Down the Force Field; Reprogram Stalker Targetting — Use the console to reprogram the Stalkers' targetting A.I. and put them to good use.; Excavation Operations Center Located
 - **TaRapedia** [Baneful Excavations](https://tabularasa.fandom.com/wiki/Baneful_Excavations) [stub]: giver: Headquarters; at: Sanctus Grotto; zone: Descent; level: 50; requires: Level Requirement 50; credits: 10,000; reward from: Headquarters
@@ -984,3 +986,23 @@ Client conversations 13349, 13406, 13354, 13357 and 13360 locate this mission at
 - **PlayTR EU** [eu.rgtr.com:80/en/news_article/patch_notes_and_known_issues_29th_novem …](https://web.archive.org/web/20071201203306/http://eu.rgtr.com:80/en/news_article/patch_notes_and_known_issues_29th_november_2007): “Valverede Divide: Sanctus Grotto: Mission rewards have been added to the new missions “Baneful Excavations”, “Nothing But Nests”, “The Hidden Grotto”, and “A Holy Cave”.”
 
 - **Requires (name not matched to a mission):** Level Requirement 50 — source: [TaRapedia](https://tabularasa.fandom.com/wiki/Baneful_Excavations)
+
+## Divide
+
+### 1773 — Nothing But Nests
+
+The Divide heading and low level estimates below come from the patch label. Client 17669–17671 and the [Grotto walkthrough](https://web.archive.org/web/20080723153725/http://tabularasavault.ign.com/wiki/index.php/Sanctus_Grotto) place this mission in Sanctus Grotto. The walkthrough gives 10,000 credits and four choices. See [Set 11](descent-research.md) for the level 50 estimate.
+
+
+- **Instance mentioned:** Sanctus Grotto — the name appears in the client mission text or the TaRapedia page; not shown to happen there (ESTIMATE)
+- **Rebuild summary:**
+  - level ESTIMATE from zone: the Divide zone level range is 12-18 — source: [TaRapedia: Divide](https://tabularasa.fandom.com/wiki/Divide) (a zone range, not this mission's own level)
+  - level ESTIMATE from zone: the Divide zone level range is 12-18 — source: [Ellatha map: Divide](https://www.ellatha.com/tr/Divide_Maps_Logos.asp) (a zone range, not this mission's own level)
+  - level ESTIMATE from zone: most Divide missions are level 9–20 (median 10, 10th–90th percentile) — derived from 22 missions in this file with a sourced level
+  - reward: not found (not critical)
+  - drops / mission items: not found (not critical, or not a collect mission)
+  - location: zone Divide only
+- **Client:** Two points for jumping down the hole, but it looks like there's nothing but nests down here... warnets nests. That's probably the reason for all of the heavy machinery brought in by the Bane. They're trying to keep the warnet problem from spreading as they continue their excavations. You need to …
+  - objectives (client): Find the Warnet Queen's Nest; Kill the Warnet Queen — Kill the Warnet Queen and her soldiers.; Destroy 10 Warnet Hives
+- **Web:** zone: Foreas / Concordia / Divide (Sanctus Grotto) — Patch 2007-11-29 lists it among new Sanctus Grotto (Valverde Divide) missions that received mission rewards, alongside Baneful Excavations, The Hidden Grotto and A Holy Cave. Sources: [Updates/2007-11-29 - TaRapedia](https://tabularasa.fandom.com/wiki/Updates/2007-11-29)
+- **PlayTR EU** [eu.rgtr.com:80/en/news_article/patch_notes_and_known_issues_29th_novem …](https://web.archive.org/web/20071201203306/http://eu.rgtr.com:80/en/news_article/patch_notes_and_known_issues_29th_november_2007): “Valverede Divide: Sanctus Grotto: Mission rewards have been added to the new missions “Baneful Excavations”, “Nothing But Nests”, “The Hidden Grotto”, and “A Holy Cave”.”

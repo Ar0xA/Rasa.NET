@@ -633,3 +633,13 @@ The 02900 to 03000 SQLite upgrade, rollback and reapply matched 30 tables. Indep
 **Assisted playtest.** Pending the 1773 objectives and payout. Include a repeat of 1771 with the new enemies present.
 
 **Normal playtest.** Pending separately. Check overlapping pulls, soldier and queen damage, nest durability and whether the route stays viable after a wipe.
+
+### Set 11l — Nothing But Nests 1773
+
+**Automated checks.** Tested both radio entries, the 1771 shaft objective alongside the 1773 offer, a missed offer followed by another shaft transfer, wrong deck, early queen kill, ten of twelve distinct hives, a repeated site after journal reload, an extra GM hive, late squad credit, abandonment and reacceptance. Tested a squad with a 45-minute respawn clock at 44 and 46 minutes after a pre-accept clear. All four choices paid 150,000 XP, 10,000 credits and the selected item only. Reload blocked a second claim. SQLite up, down and up again matched across 32 tables.
+
+**Assisted playtest.** Pending on 03500. Check actual shots against hanging targets and the queen on the way to the 1771 switches.
+
+**Normal playtest.** Pending separately. Include overlap between hive pulls, the lair approach and recovery after a wipe or a late offer.
+
+**Readiness.** The 38-mission scan initially missed the queen's region. Using the Grotto arrival and the verified upper walk from Bowers to the shaft connected the lower legs to the entrance. All eleven queen pool polygons passed floor and route checks. Two exceptions remain documented. The queen is an expected hostile on 1771's walk. The 1773 radio has no NPC or map-arrival fallback, but the alternate landing test verified a repeat offer after local transfers.

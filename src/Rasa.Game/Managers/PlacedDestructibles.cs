@@ -922,8 +922,16 @@ namespace Rasa.Managers
             // A mission's count of what the player destroys - "Destroy 8 warnet nests" - shared
             // with their squad as a kill is (GroupCreditService).
             if (by is Manifestation destroyer && GameEffectManager.ClientOf(map, destroyer) is { } client)
-                Missions?.Credit.RecordKill(client,
-                    new[] { MissionProgressEvent.ObjectDestroyed((uint)obj.EntityClassId) }, obj.Position);
+            {
+                var destroyed = MissionProgressEvent.ObjectDestroyed((uint)obj.EntityClassId);
+                // Nothing But Nests counts placements across respawns, even in a fresh squad copy.
+                var placement = live.Placement;
+                var events = !placement.IsPutDown && placement.MapContextId == 1823 &&
+                    (uint)placement.ClassId == 21805 && placement.Id is >= 820051 and <= 820062
+                    ? new[] { destroyed, MissionProgressEvent.Scenario(1773, 1, placement.Id - 820050) }
+                    : new[] { destroyed };
+                Missions?.Credit.RecordKill(client, events, obj.Position);
+            }
 
             return 0;
         }
