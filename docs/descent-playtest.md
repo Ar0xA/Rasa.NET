@@ -90,11 +90,25 @@ These runs used the private SQLite upgrade from 20271227000400 before replacing 
 ## Set 4a · The package and Mal Dys
 
 - [ ] 1464 Special Deliveries. Verify no offer before 1406 and one package afterward. Visit Kath by Camp Cato tower pad 853 and North inside Fort Virgil. Check travel in both directions via waypoints 186 and 361, including discovery on a fresh character. Decline both requests, relog and reopen. Check abandon cleanup and retry. Hand over to different officers on two characters. Confirm one package consumed, both conversations closed, one radio reward and only the chosen follow-up.
-- [ ] 1465 Fortuna Smiles. Return to Kath after her delivery. Reach Fortuna from Camp Cato and compare the upper resonator approach. Verify her dialogue and reward work with Merrick nearby and that North's route stays locked.
-- [ ] 1471 Eloh Down and Dirty. After North's delivery, talk to Merrick in Mal Dys. Hunt the soldiers near (492, 333) in X/Z. Verify personal pickups, sight lines, natural refill, no twenty-first item, full inventory, reload at ten, hand-in at twenty and the four armor options. Confirm other characters can talk to Fortuna safely.
+- [ ] 1465 Fortuna Smiles. Return to Kath after her delivery. From Camp Cato take 361 to 303 if available. Use the first two Mal Dys pads below and find Fortuna at (545, 417.6, 164). Verify her dialogue, marker and reward and that North's route stays locked.
+- [ ] 1471 Eloh Down and Dirty. After North's delivery, take all three pads to Merrick at (382, 387.6, 277). Return via the same pads and travel from 303 to 301 if available. Hunt the soldiers near (492, 333) in X/Z. Verify personal pickups, sight lines, natural refill, no twenty-first item, full inventory, reload at ten, hand-in at twenty and the four armor options. Confirm other characters can talk to Fortuna safely.
 
 ### Automated verification on 27 December 2026
 
 The two branch tests start with the actual 1406 handoff. They exercise reconsideration, abandon, reload, radio payout, prerequisite rejection, both follow-ups, failed turn-ins and item cleanup. Two clients on one map also delivered to opposite officers. The secondary test client initially lacked the attributes needed for leveling. Initializing it like the primary player allowed both characters to receive their rewards. The deliberate 36360 reward pin failed against 36359. The final layout passed 56 walk rows and five hostile pools. The direct walk from Fort Virgil to the tower is disconnected. The scan used the 186–361 waypoint link in both directions. No assisted or normal Set 4a client passes yet.
 
 All 53 focused tests passed, including a failed save during the 1464 radio reward. The generated SQLite scripts took a copy of the previous World from 10 to 13 missions, back to 10 and again to 13. Comparisons covered 25 tables and the integrity check passed. MySQL execution and the full test suite remain open.
+
+### Set 4b · Normal play, Mal Dys travel
+
+- [ ] From Lower Resonator 303 walk to (647, 367, 104). Ride to the junction, step off and go west 12 m for the second ride. Check visibility, floor, facing, camera and the exit from each pad.
+- [ ] From the second arrival walk to Fortuna or follow the corridor 11 m to the quarters pad. Walk from the third arrival to Merrick. Check both rooms allow interaction. Return all the way to Lower without a warp. Test standing still, stepping off and back on, relogging and two concurrent players.
+- [ ] Repeat with undiscovered or contested waypoints. Record overland stops separately. Verify 1471 can be completed and turned in without assistance.
+
+### Set 4b · Assisted play
+
+No assisted bot or client results yet. Keep any repositioning, waypoint grants and control point overrides here.
+
+### Set 4b · Automated verification on 27 December 2026
+
+The 56 focused tests included provider operation parity, the mission branches, the zone scan and a server transfer test. The test walked in steps of at most 1 m, advanced the passage clock, acknowledged six transfers and checked for unintended returns. The first zone scan flagged three direct overland walks. Explicit waypoint routing cleared those floor checks. The exterior approach still crosses hostile territory near (528, 352, 87). Check 531154 and 531148 in both directions. The in-memory SQLite upgrade, rollback and reapply matched 27 tables. Redirecting exit 941 to junction 938 deliberately failed the link check. Restoring it to 940 passed.

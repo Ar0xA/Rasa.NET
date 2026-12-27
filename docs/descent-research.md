@@ -218,3 +218,21 @@ The [Ellatha directions](https://www.ellatha.com/tr/bossnpcview.asp?key=Commande
 The Descent map contains two 11132 overlook windows near (543, 416, 165) and (383, 386, 280), supporting the two wiki room locations. Fortuna's room has walkable surfaces on region 2374 near (546.88, 417.6, 169.52). Merrick's has region 2254 near (383, 387.6, 279). Neither connects directly to the other or the exterior. These findings do not establish the teleporter models or intermediate room.
 
 **ESTIMATE** 0.3 probe a lower entrance near (647.3, 367.25, 104), beside the 9338 endcap at (650, 365, 109). Floor walks passed to waypoint 303 in both directions. The nearest point to the literal published coordinates was on disconnected region 2481. A second 9338 at (690, 365, 69) also shares region 81 with that entrance. Automatic upper routes from there fail at (326, -109) going out and (256, 859) coming back in X/Z. Test a complete chain including egress before moving any NPC. The current exterior placements keep the two initial handoffs reachable until then.
+
+### Set 4b · Mal Dys routes, migration 00700
+
+[Ellatha's Merrick directions](https://www.ellatha.com/tr/bossnpcview.asp?key=Commander+Merrick&id=79) give two rides to Fortuna, a short left turn between rides and one more ride to Merrick. They also mention level 47. Check the level against each confrontation before setting its prerequisite. A further web search found no independent pad coordinates. The client floor survey found a third large disconnected surface between the lower entrance and Block AA-23, region 2536, with a 456 m² central polygon and a walkable west exit. This is a plausible junction. The client does not identify it as the historical junction.
+
+**ESTIMATE** 0.3 for each pad position, class 29648 as used on other Descent local pads, return links, zero rotation, junction choice and exact contact standing points. Use server IDs 936–941 below the personal waypoint range. Each row gives X, Y, Z in metres. The room positions use the wiki X/Z and the client floor height. The 1465 indicator moves with Fortuna. Keep the two original public NPC packages.
+
+| Pair | Outbound departure | Arrival | Floor regions |
+|---|---|---|---|
+| 936 ↔ 937 | 647.30, 366.72, 104 | 659.07, 421.80, 254.93 | 81 → 2536 |
+| 938 ↔ 939 | 647, 421.86, 255 | 536.60, 407.89, 220.93 | 2536 → 2374 |
+| 940 ↔ 941 | 547.73, 407.88, 220.93 | 408.60, 377.80, 305.20 | 2374 → 2254 |
+
+The entrance height at the polygon centre was 0.53 m above the local surface. Sampling the actual point gives 366.724. All six final landings are less than 2 cm below the navmesh. The initial zero-length entrance probe was inconclusive. The 0.35 m half-width floor test passed all 48 approaches and exits at 2.5 m from the pads, plus 14 walks covering 303, the junction, both rooms and 301 to the soldier pool in both directions. The return test must include stepping off the arrival pad before boarding again.
+
+The unassisted route planner reported three missing walking legs. From Kath the direct climb exceeds 55° near (101, -103). Between the entrance and the 1471 pool the direct walks lose floor near (326, -109) and (256, 859). Check the waypoint alternatives separately. They depend on discovery and control point ownership. A player without access to the waypoints still needs an overland route.
+
+Explicit routing via 361 → 303 for Kath and 303 ↔ 301 for the soldier hunt passed the floor checks on all 56 zone walks. A second scan sampled these routes at 1 m against all 30 automatic hostile pools, with 1,500 draws per circle. The shortest exterior walk from 303 passes within 22.4 m of 531148 and 0.7 m of 531154, with 0.5 m on return. This falls short of 30 m clearance. Expect combat near (528, 352, 87). Check a detour and the active control point defenses in play. Preserve the existing Thrax placements. Inside, 531149 is on a different floor. Its nearest draw to the quarters path was 30.4 m at pad 941. No other automatic hostile pool came within 40 m of the interior walks. The 301 route meets its intended 1471 targets.

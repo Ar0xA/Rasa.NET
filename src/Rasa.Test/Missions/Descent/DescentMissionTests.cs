@@ -83,6 +83,14 @@ namespace Rasa.Test.Missions.Descent
             Assert.AreEqual(5L, Count("spawnpool WHERE id BETWEEN 820011 AND 820015"));
             Assert.AreEqual(1L, Count("creature WHERE id=820016 AND name_id=9543"));
             Assert.AreEqual(1L, Count("creature c JOIN npc_package p ON p.id=c.id WHERE c.id=820017 AND c.name_id=9332 AND p.package_id=1456"));
+            Assert.AreEqual(6L, Count("local_teleporter_link WHERE from_teleporter_id BETWEEN 936 AND 941"));
+            Assert.AreEqual(1L, Count("mission_indicator WHERE mission_id=1465 AND objective_id=1 AND pos_x=545 AND pos_z=164"));
+            migrator.Migrate("20271227000600_Descent_mal_dys");
+            Assert.AreEqual(0L, Count("local_teleporter_link WHERE from_teleporter_id BETWEEN 936 AND 941 OR to_teleporter_id BETWEEN 936 AND 941"));
+            Assert.AreEqual(0L, Count("teleporter WHERE id BETWEEN 936 AND 941"));
+            Assert.AreEqual(1L, Count("spawnpool WHERE id=510155 AND ABS(pos_x-543.9)<0.001 AND pos_y=471.12 AND pos_z=401.5"));
+            Assert.AreEqual(1L, Count("spawnpool WHERE id=510156 AND ABS(pos_x-540.2)<0.001 AND pos_y=471.72 AND pos_z=401.5"));
+            Assert.AreEqual(1L, Count("mission_indicator WHERE mission_id=1465 AND objective_id=1 AND pos_x=540.2 AND pos_z=401.5"));
             migrator.Migrate("20271227000500_Descent_artifact_kits");
             Assert.AreEqual(0L, Count("creature WHERE id IN (820017,820018)"));
             Assert.AreEqual(10L, Count("mission_content_definition WHERE content_revision='descent_1_16_5'"));
