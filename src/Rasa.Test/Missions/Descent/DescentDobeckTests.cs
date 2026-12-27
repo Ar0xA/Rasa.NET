@@ -146,12 +146,31 @@ namespace Rasa.Test.Missions.Descent
             EnterTunnel();
             Assert.AreEqual(0, Calls());
             Assert.IsFalse(h.Manager.TryAcceptRadioMission(h.Client, id));
+            var unpaid = h.Context.ReadRewardTotals();
+            Assert.IsFalse(h.Manager.TryCompleteRadioMission(h.Client, seismic, null, null));
+            Assert.AreEqual(unpaid, h.Context.ReadRewardTotals());
+            Assert.AreEqual(0, Calls());
+            Assert.AreEqual(seismic == 1550 ? 1U : 0U, W.Held(h, 111199));
             Assert.IsTrue(h.Manager.TryCompleteRadioMission(h.Client, seismic, 0, null));
             var packets = h.Drain().ToList();
             var reward = packets.OfType<MissionRewardedPacket>().Single(p => p.MissionId == seismic);
             var offer = packets.OfType<DispenseRadioMissionPacket>().Single(p => p.MissionId == id || p.MissionId == other);
-            Assert.AreEqual(id, offer.MissionId);
             Assert.IsTrue(packets.IndexOf(reward) < packets.IndexOf(offer));
+            void CheckPreview(DispenseRadioMissionPacket packet)
+            {
+                Assert.AreEqual(id, packet.MissionId);
+                var preview = packet.MissionInfo.MissionConstantData.RewardInfo;
+                CollectionAssert.AreEqual(new uint[] { 46393, 46449, 46497, 46425 },
+                    preview.SelectableReward.Select(item => item.ItemTemplateId).ToArray());
+                CollectionAssert.AreEqual(id == 1489 ? new uint[] { 115851 } : System.Array.Empty<uint>(),
+                    preview.FixedReward.FixedItems.Select(item => item.ItemTemplateId).ToArray());
+            }
+            CheckPreview(offer);
+            h.Client.InvalidateMissionSession();
+            W.Reload(h);
+            h.Drain();
+            h.Manager.OfferArrivalMissions(h.Client);
+            CheckPreview(h.Drain().OfType<DispenseRadioMissionPacket>().Single(p => p.MissionId == id || p.MissionId == other));
             Assert.IsFalse(h.Manager.TryAcceptRadioMission(h.Client, other));
             Assert.IsTrue(h.Manager.TryAcceptRadioMission(h.Client, id));
             h.Drain();

@@ -160,7 +160,7 @@ The first timeout and abandonment tests left the runner alive. The corrected sce
 
 ### Set 5a · Assisted play
 
-No bot or real-client result yet. Test both responses independently. Keep GM travel and simulated choices here.
+Private 01200 SQLite copies, loopback only. Two level 50 characters started beside Dobeck with GM invisibility and immunity. Both accepted 1470 from the body, jumped to Crowley and took the first reward. Choice 1 opened 1550 and choice 2 opened 1488 on the next login. The bot refused missing offers and never used a mission grant. The optional missioninfo command was unavailable. All normal client checks remain open.
 
 ### Set 5a · Automated verification
 
@@ -176,7 +176,7 @@ The first contact used object class 21081. It has NPC augmentation 52 and lacks 
 
 ### Set 5b · Assisted play
 
-No bot or real-client run yet. Keep GM-assisted results separate from the normal checks above.
+1550 accepted from Crowley, one assisted jump to the upper bank, then keyboard conversations 1 → 2 → 3 using Converse argument 0. For 1488 the bot jumped to each bank in order 3 → 2 → 1 and used argument 1. Both runs saw packages 1774–1776. In both runs the bot tried radio completion without a selection first. The server logged an invalid selection, then paid once on the first armor choice. The matching Wolves Den offer arrived after payout and repeated on login.
 
 ### Set 5b · Automated verification
 
@@ -195,7 +195,12 @@ SQLite upgrade, rollback and reapplication matched 28 tables with 18, 16 and 18 
 
 ### Set 5c · Assisted play
 
-Pending for both routes. Record any positioning, combat help or other intervention here.
+Both characters accepted by radio after relog, walked the Karloff leg with invisibility and immunity and turned in to package 1778. No jumps on either timed leg. Session logs and private Char history agree on one reward per mission, a Bio Armor Vest from Karloff on each route and no remaining charm. The rifle appeared in both previews of 1489 only and reached that character's inventory. Normal combat and client UI remain unchecked.
+
+| Choice | Mission sequence | Acceptance to Karloff objective | Fixed rifles |
+|---|---|---|---|
+| Returned armor | 1470 → 1550 → 1489 | 172.233 s | 1 |
+| Reported note | 1470 → 1488 → 1490 | 171.689 s | 0 |
 
 ### Set 5c · Automated verification
 
@@ -204,3 +209,5 @@ Both routes initially blocked a repeat radio offer after abandonment. The entry 
 SQLite upgrade, rollback and reapplication matched 28 tables with 20, 18 and 20 missions. The wrong predecessor was detected. All 72 waypoint walk rows passed. Separate client-floor checks from upper, lower and master keyboards to Karloff passed both ways at 971, 940 and 975 m respectively. Each approach came within 0.2 m of a possible spawn from pool 531142.
 
 297 targeted tests passed. The existing concurrent deadline case was skipped under issue 132. MySQL execution and the full suite remain open.
+
+Follow-up after assisted runs. Both paths now assert that an omitted selection leaves totals and charm unchanged and issues no follow-up. Both check four selectable items and the fixed reward before and after reconnect. The initial test reused the same mission session, so the pending offer correctly suppressed a second packet. Invalidating that session before reload reproduced the bot's reconnect. 35 targeted tests passed with the existing issue 132 skip.

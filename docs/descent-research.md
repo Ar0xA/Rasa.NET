@@ -320,3 +320,35 @@ The earlier comparison of the briefing and finish missed a difference in the obj
 - Place Karloff at Y 258.2 in region 1569 and copy the stationary human appearance of Agent Earhardt 810010. Nearby regions 1858 and 1859 are different surfaces. Client-floor walks from all three keyboards pass in both directions. No separate data item was identified.
 - Level 46 as on Seismic Situation. Use 130000 XP as on Descent 1539. Match the four listed Prototype types using World quality 5, class band 45–49 and English names. Bio vest 46393, Mech gloves 46449, Stealth helmet 46497 and Graviton legs 46425. Manufacturers and icons are unverified.
 - Treat the weapon in 14118 as a fixed extra reward only on 1489. Client physical names and template labels have no named Dobeck weapon. Template 115851 is a generic physical rifle in the 46–49 band with Prototype quality, basic rifle skill and an existing weapon definition. Its identity, quality and the grant at payout are estimates. Check inventory space for both items. Revisit if a historical item record surfaces.
+
+## Set 6 preflight · 27 December 2026
+
+Compared client 1.16.5.0 mission and objective text, creature names, archived MMO DB entries, cached wiki articles and Ellatha. A fresh web search did not settle the level discrepancy or supply numeric patrol locations. World 01200 has no creature rows for name IDs 9669, 9705, 9670, 9338, 9337, 9339 or 9753. Check anonymous console classes and existing control point actors separately.
+
+- 1467 (13048–13052, 13163–13165). One beacon at any Phi Resonator satisfies the sole client objective. [MMO DB, August 2008](https://web.archive.org/web/20080829155557/http://tr.mmodb.com/quests/beacon-in-the-night-340.php) and [Beacon in the Night](https://tabularasa.fandom.com/wiki/Beacon_in_the_Night) agree on Field Sergeant Tick (9705), 140000 XP and 7050 credits. MMO DB lists level 45 and the wiki requires 46. Verify whether quest level and minimum acceptance level differ. Wiki choices are a shotgun, leech gun, RPG launcher or net gun. Check the client action and template IDs before choosing equivalents.
+- 1468 (13053–13057, 13099–13110). [MMO DB, December 2008](https://web.archive.org/web/20081202022625/http://tr.mmodb.com/quests/drill-instructors-338.php) and [Drill Instructors](https://tabularasa.fandom.com/wiki/Drill_Instructors) agree on Captain Maddox (9669), four named kills and 9400 credits. MMO DB places him at Antaeus Hollow in the bestiary and lists level 45 on the quest. The wiki marks level 46 uncertain and lists four modifications. XP is unresolved. Use the client ordering below even though both lists start with Gissa.
+- 1563 (14261–14268). Briefing and summary identify roaming Kael, **15** Mal Dys Elite Guard kills and turn-in at Specialist Crowley. Match creature name 9753. Exclude Cuthah Elite Kael 9764 and unrelated guards. Confirm how the spawns relate to control point changes and check the giver separately.
+
+| 1468 client objective | Name ID | Ellatha enemy type | Location evidence |
+|---|---|---|---|
+| 1 [Vaasti](https://www.ellatha.com/tr/bossnpcview.asp?key=Preceptor+Vaasti&id=72) | 9670 | Lightbender | Northwest of Drill |
+| 2 [Maalev](https://www.ellatha.com/tr/bossnpcview.asp?key=Preceptor+Maalev&id=73) | 9338 | Caretaker | Patrol around Mal Dys Upper |
+| 3 [Kai Zul](https://www.ellatha.com/tr/bossnpcview.asp?key=Preceptor+Kai+Zul&id=74) | 9337 | Thrax Hunter | South of Mal Dys Lower |
+| 4 [Gissa](https://www.ellatha.com/tr/bossnpcview.asp?key=Preceptor+Gissa&id=71) | 9339 | Thrax Technician | Approach path to Virgil |
+
+The Ellatha entries reference Targets of Opportunity. They support type and area. The client supplies the association with 1468. No exact coordinates, paths or spawn rates were given. Verify against terrain and both ownership states before assigning estimates.
+
+### Beacon interaction and floor survey
+
+Client missionobjectiveindicatorlanguage 237 reads Predator Radio-Control Beacon. 381 is the generic Phi Resonator label. No dedicated Predator console appeared in the usable class search. 22099 has a radio label but its internal name marks it as a deleted duplicate. **ESTIMATE 0.3** Prototype a separate personal Bane switch 7468 beside each named resonator, using indicator 237. The client gives 7468 and 7469 the same argument 1 and states 55/56. The existing Plateau Mountain Spring Toxins console uses 7468. Keep capture class 26486 separate and preserve CP 34. Check clearance, line of sight and competing capture prompts before committing positions.
+
+The static mesh name survey within 100 m found no repeated radio console installation. The consoles near Lower are down in the seismic room. Sampled up to 20 polygon centres per point with area above 1, distance 9–26 m and height difference under 6 m. Required a complete navmesh path from the associated waypoint and client-floor travel in both directions. These are survey results only. Ownership, collision with spawned objects and actual use remain untested.
+
+| Waypoint → CP | Passing samples | Example X, Y, Z | Walk |
+|---|---|---|---|
+| 299 → 35 | 15/20 | -540.87, 725.80, 66.73 | 122 m |
+| 301 → 36 | 13/13 | 544.00, 470.15, 302.70 | 50 m |
+| 303 → 37 | 1/1 | 259.20, 333.10, 54.40 | 74 m |
+| 305 → 38 | 6/6 | 105.60, 240.75, 208.00 | 99 m |
+
+Avoid disconnected regions 693, 769 and 712 at Virgil's. Region 81 near (-510.56, 722.72, 59.84) and (-519.20, 724.40, 80.90) ended 2.00 and 1.72 m above the expected floor respectively. Sample more points on the broad Lower polygon before choosing a placement.
