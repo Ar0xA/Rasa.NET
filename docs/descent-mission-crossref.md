@@ -1,6 +1,6 @@
 # Valverde Descent missions: sources (cross-reference)
 
-The 28 missions of the Valverde Descent quest branch, taken from the full mission cross-reference of the 1.16.5.0
+The 29 missions of the Valverde Descent quest branch, taken from the full mission cross-reference of the 1.16.5.0
 client. For each mission: the client text and objectives, the sources found (TaRapedia, TR MMO DB, Ellatha,
 Ten Ton Hammer, archived fan and official pages, patch notes) and a rebuild summary with the source of each
 value. Values without a source are marked ESTIMATE. "This PR" rows (where present) show the data this PR adds.
@@ -9,7 +9,7 @@ Playtest status and the deviations from the original game: `docs/descent-playtes
 
 | Zone | Missions |
 | --- | ---: |
-| Descent | 28 |
+| Descent | 29 |
 
 ## Descent
 
@@ -480,6 +480,27 @@ Client conversations 13349, 13406, 13354, 13357 and 13360 locate this mission at
   - objectives (client): Report in to Supply Sergeant Chen — He can be found in the Armor shop at Fort Virgil.; Report in to Chief Medical Officer Reynolds — He can be found in the Hospital at Fort Virgil.; Report to Captain North — She can be found in the HQ building at Fort Virgil.; Report to Reception Officer Arvis — She can be found underground, greeting new arrivals to Fort Virgil from the wormhole.
 - **This PR:** revision `descent_1_16_5`, level 46, solo, category 10000050 (Battlefield (Descent))
   - reward: 60000 XP; 3450 credits; choose 1 of: Mech Armor Legs, Graviton Armor Gloves, Stealth Armor Legs, Bio Armor Helmet
+
+### 1502 — Power Grab
+
+
+- **Instance mentioned:** Outpost Inferno — the name appears in the client mission text or the TaRapedia page; not shown to happen there (ESTIMATE)
+- **Rebuild summary:**
+  - level: 45 — source: this PR's World data (`mission_content_definition` / `mission_reward_*`); 45 — source: [TR MMO DB quest list](https://web.archive.org/web/20120731172426/http://tr.mmodb.com/quests/startingzone-descent/)
+  - level ESTIMATE from zone: the Descent zone level range is 46-48 — source: [Ellatha map: Descent](https://www.ellatha.com/tr/mapsview.asp?key=Valverde+Descent) (a zone range, not this mission's own level)
+  - level ESTIMATE from zone: most Descent missions are level 45–47 (median 46, 10th–90th percentile) — derived from 35 missions in this file with a sourced level
+  - reward: 150000 XP; 7200 credits; choose 1 of: Bio Armor Legs, Graviton Armor Legs, Mech Armor Helmet, Stealth Armor Helmet — source: this PR's World data (`mission_content_definition` / `mission_reward_*`)
+  - reward: 7200 credits; Phoenix Bio Armor Legs; Teleract Graviton Armor Legs; Phoenix Mech Armor Helmet; Teleract Stealth Armor Helmet — source: [TaRapedia](https://tabularasa.fandom.com/wiki/Power_Grab)
+  - drops / mission items: not found (not critical, or not a collect mission)
+  - location: zone Descent only
+- **Client:** Scout McAllister has asked you to find and destroy three generators that the Bane have recently brought into the Outpost.
+  - objectives (client): Destroy Bane Generators — Destroy three generators that the Bane are using for power.; Bane Generator (1 of 3); Bane Generator (2 of 3); Bane Generator (3 of 3)
+- **This PR:** revision `descent_1_16_5`, level 45, solo, category 10000050 (Battlefield (Descent)), giver Scout McCallister
+  - reward: 150000 XP; 7200 credits; choose 1 of: Bio Armor Legs, Graviton Armor Legs, Mech Armor Helmet, Stealth Armor Helmet
+- **TaRapedia** [Power Grab](https://tabularasa.fandom.com/wiki/Power_Grab) [stub]: giver: Scout McCallister; at: Outpost Inferno; zone: Descent; credits: 7200; items: Phoenix Bio Armor Legs; Teleract Graviton Armor Legs; Phoenix Mech Armor Helmet; Teleract Stealth Armor Helmet
+  - overview: Scout McAllister has asked you to find and destroy three generators that the Bane have recently brought into the Outpost.
+  - objectives: • Destroy Bane Generators • Bane Generator (1 of 3) • Bane Generator (2 of 3) • Bane Generator (3 of 3)
+- **TaRapedia mission list** [Outpost Inferno mission list](https://tabularasa.fandom.com/wiki/Outpost_Inferno_mission_list): zone Descent, given by Scout McCallister
 
 ### 1503 — Interception [instance]
 

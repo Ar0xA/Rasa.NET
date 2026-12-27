@@ -764,8 +764,10 @@ namespace Rasa.Test.Missions.Wilderness
                     and not (1882, 9) && row.MissionId != 1575 && (row.MissionId != 1574 || row.ObjectiveId == 3) && (row.MissionId != 1886 || row.ObjectiveId == 2) &&
                     (row.MissionId, row.ObjectiveId) is not (1391, 4) and not (1391, 5) and not (1578, 4) and not (1578, 5) and not (1415, 1) and not (1454, 1)
                     && !(row.MissionId is 1411 or 1412 or 1413 or 1414 or 1424 or 1425 or 1427 or 1764 && row.IndicatorId < Rasa.Structures.MissionIndicator.UnnamedFrom)))
+                // Descent uses 255 for Maximillian and 243 for the three individual Bane generators.
+                .Concat(descent.Where(row => (row.MissionId, row.ObjectiveId, row.IndicatorId) is not (1539, 1, 255)
+                    and not (1502, 2 or 3 or 4, 243)))
                 // Native names for the gauges, Nyogthu's lair and Dybukkar generators.
-                .Concat(descent.Where(row => (row.MissionId, row.ObjectiveId, row.IndicatorId) != (1539, 1, 255)))
                 .Concat(abyss.Where(row => (row.MissionId, row.IndicatorId) is not (1506, 239) and not (1343, 233) &&
                     (row.MissionId != 1511 || row.IndicatorId != 255 + row.ObjectiveId))))
                 Assert.IsTrue(row.IndicatorId > Rasa.Structures.MissionIndicator.UnnamedFrom,

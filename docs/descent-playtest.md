@@ -364,10 +364,30 @@ GM invisibility, immunity and four GM kills were used. This leaves XP at level c
 
 ### Assisted play
 
-Pending on 02000, including the moved Tenacity encounter.
+On 02000 the private level 50 bot walked 1528 → 1503 → 1504 with invisibility and immunity, reconnecting between missions. The four objective completions arrived in order. The three missions paid once each (4800, 7200, 4800 credits). The saved inventory had one rifle 11937, stacks 111234 ×3, 118816 ×3, 111020 ×6 and 45448 ×6, and no letter 111175. No GM kills or teleports on this run. XP at cap and hostile reactions remain unverified.
 
 ### Automated verification
 
 The harness checked the 1528 gate, wrong receiver, 1 m discovery steps, reward preview, abandonment, reissue, reload, wrong speaker and flag, letter consumption and a failed save followed by a single payout. The two-map survey covered 102 walk rows. Shaw's approach on 1461 still lacks a verified leg. The new placement cleared both 1504 aggro failures. A wandering soldier sample 19.6 m from Dockery remains a risk against the 20 m readiness threshold and 30 m route target. Check with hostile AI active. The original 01900 approach passed through the soldiers directly.
 
 87 targeted checks passed with no skips, including two-map readiness and sampled routes to Rogers, Albright, the revised assault and Dockery. SQLite upgrade, rollback to 01900 and reapply matched 29 tables. A deliberate flag 2 substitution failed the independent 1790/1 check and was rolled back. MySQL execution and the full suite remain open.
+
+### Assisted Tenacity retest on 02000
+
+A separate private run walked 1528 → 1505 through links 107 and 129. Three soldiers stood 3.5–10.4 m from the attack position. Sarbuk was 18.7 m away there and 5.7 m away at the boss approach. The three kills preceded the report to Dockery and Sarbuk's kill. Objective order, 4800 and 7200 credits, one Pulse Chaingun 12033 and the final save on 2047 passed. The level 50 bot used invisibility, immunity and four GM kills. Normal pulls, damage and XP remain unchecked.
+
+## Set 8b · Power Grab
+
+### Normal client
+
+- [ ] 1502. Check the offer at Scout McCallister independently of 1528. Find three different Bane Generators. Verify the markers, powered effect, device visibility, use prompt and destroyed mesh. Confirm a direct shot does nothing and the counter reaches three only at the last distinct site. Try a different order with a late squad member. Reconnect, leave and re-enter, abandon and retake. Return to the scout, choose one armour reward and verify XP below cap.
+
+### Automated verification
+
+02100 passed 89 targeted checks with no skips, including the two-map survey and Power Grab walk probe. All seven new marker legs and three device positions passed. Across 109 walks the Shaw approach still lacks a leg and the Dockery risk remains. SQLite upgrade from 02000, rollback and reapply matched 29 tables. A deliberate substitution of argument 3 for device 2 failed the independent check. The shared indicator test allows name 243 only on 1502 rows 2–4 within Descent.
+
+The harness checked wrong use argument, direct fire, stale device reuse, out-of-order credit, reload, closing the empty squad copy and restoring the scene in a new copy, abandon and retake, a late member finishing their missed site, full gear bag and inbox, failed save and retry. The first bag fixture filled the wrong category. Gear filler 3869 reproduced the expected refusal.
+
+### Assisted play
+
+Discarded one setup attempt that opened the prior isolated Albright save and could not take 1528 again. Corrected both private database paths and verified the open files. On fresh 02100 the level 50 bot used invisibility and immunity, walked through 107, finished 1528 and reconnected inside Inferno. It accepted 1502, used three separate 7334 devices with argument 1 and walked back to the scout without GM kills or teleports. The client received objective completions 2, 3, 1, 4. The aggregate and final site completed together. Both missions paid once, with 4800 and 7200 credits and one Mech helmet 33620 from choice three. The saved map was 2163. This leaves normal play and visual checks open.
