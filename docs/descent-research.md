@@ -382,3 +382,13 @@ The first Gissa survey capped distance from the point at 78 m and found at most 
 ### 1563 follow-up
 
 A fresh search for Destroying Dystopia and Mal Dys Elite Guard and a check of cached archives found no independent mission record. The client class table distinguishes Bane_Kael_Armored 3901 from Standard 4046, boss forms 25413/25414 and CP boss 29052. The name 9753 alone does not determine the class. Compare World 567031 (3901) and 531088 (4046) and their different actions before choosing. Check the client floor on each patrol segment and time natural respawns for fifteen kills.
+
+### 1563 implementation · 20271227001500_Descent_guard
+
+Client 14262 explicitly names Specialist Crowley as receiver, Antaeus Hollow, Mal Dys and fifteen Elite Kael. The briefing (14263) describes roaming guards. 14266–14268 supply the sole kill objective and counter. Match the exact name 9753. The 01400 World already contains Crowley 510158 (9691, package 1777). Fresh searches for the title with XP, Crowley, Kael and Mal Dys did not establish the offer, rewards, respawn or patrol coordinates. The archived quest lists lack an independent entry. Keep the following choices provisional.
+
+- **ESTIMATE 0.3** Use Crowley as giver and receiver because the summary says to report back to her. Offer independently of the Dobeck choice. Level 46, 280000 XP, 9400 credits and choices 36359, 21120, 39876 or 28654 follow the same city's soldier hunt 1471.
+- **ESTIMATE 0.3** Use armored non-boss Kael 3901. Its existing Centurion 567031 and standard Kael 531088 use the same four attack types. Use the higher Plateau damage set (53135, 53136, 54011, 58003), with 10406 HP and 340 armor like the 1468 enemies. Combat difficulty still needs client testing.
+- **ESTIMATE 0.3** Three single public guards share a creature template and each has a two-stop patrol, two-second pauses, 12 m marker and 30-second respawn like the local soldier pool. Keep them independent of control ownership. Anchor the patrols around the client city marker (540,472,402), with a route from Upper waypoint 301.
+
+The first patrol design passed spacing against other spawns but came within 14.2 m and 15.5 m of the 1467 and 1468 routes. Repositioned all three to keep their paths apart and give those missions room. The revised segments start at (585,482.82,413.8), (647.8,487.39,460.3) and (578.27,495.37,514.13). Recheck with the other control owner and in combat.

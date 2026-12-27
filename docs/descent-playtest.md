@@ -249,3 +249,22 @@ No bot or real-client run yet. Record positioning, immunity and combat intervent
 The client order and reverse order both passed. The cases start with opposite owners, repeat the first kill, reload and change ownership after two distinct kills. They check all four module previews, full inventory and inbox, failed save and single payout. The public pools use normal one-second worker ticks in the isolated harness.
 
 74 final targeted tests passed with no skips, including provider parity and global coverage. Both ownership orders verified each preceptor was absent for 49 seconds and returned at 50. Adjusted Maalev's three patrol heights to the sampled client floor. All three straight legs passed both directions with 0.4 m half-width. The zone scan passed all 82 walk rows with waypoints, including 211 → 305 → 301 → 303 → 299 → 211. The approach from 299 came within 2.3 m of a possible 531157 spawn and 17.9 m of 531162. SQLite upgrade, rollback and reapplication matched 29 tables (22 → 21 → 22 missions). Giving Gissa Vaasti's trigger subject failed the independent check, and restoring it passed. MySQL execution and the full suite remain open.
+
+## Set 6c · Normal play, Destroying Dystopia
+
+- [ ] Check Specialist Crowley at Antaeus Hollow before 1470 and after each branch. Verify the offer, decline and reoffer, objective label and four reward previews.
+- [ ] Visit Mal Dys from waypoint 301. Check three patrols near (585,483,414), (648,487,460) and (578,495,514). Watch each complete a loop. Check the armor, name, movement and difficulty of the Kael under both ownership states. Repeat the approach during 1467 and 1468.
+- [ ] Check a Thrax Soldier gives no credit. Kill seven Guards, relog and check the count. Test abandonment separately. Time refills, record any competition for kills and confirm completion only on kill 15.
+- [ ] Return to Crowley with a full bag, free space and retry. Confirm a single payout and the selected reward. Record XP and credit balance changes.
+
+### Set 6c · Assisted play
+
+No assisted run yet. Record any combat help, repositioning or other intervention here.
+
+### Set 6c · Automated verification
+
+The original 820029 spawn interfered with both other Set 6 routes. Moved all three patrols, preserving public respawns and separate control point ownership. The initial harness runs passed both ownership orders through five waves and a reload after seven kills.
+
+78 final targeted checks passed without skips. The harness rejected Maddox as giver and receiver, ignored the local soldier, reset credit on abandonment without replacing the killed guard, and verified the three public respawns at 30 seconds in each of four refills. Both ownership orders passed through 15 kills, reload at seven, full bag and inbox, failed save and single payout.
+
+The final 23-mission survey passed 86 waypoint walk rows. All six endpoints passed in both directions from 301. Patrol segments passed both ways at 0.6 m half-width and stayed at least 71.17 m from previously sampled hostiles and 75.29 m apart. The return from the last guard to 301 passes 29.6 m from the first guard's spawn. Watch for a second encounter. The estimated two minutes of refill time excludes travel and combat. SQLite upgrade, rollback and reapplication matched 29 tables (23 → 22 → 23 missions). The independent check detected a wrong Thrax Soldier subject and passed after restoration. MySQL execution and the full suite remain open.
