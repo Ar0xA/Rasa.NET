@@ -2067,6 +2067,21 @@ namespace Rasa.Managers
             creature.HomePos.Position = destination;
             var follow = creature.Controller.ActionFollow;
             var gap = Vector3.Distance(creature.Position, destination);
+            // The Sanctuary pads cross two sealed endcaps. Hatch cannot walk the gap.
+            // Wait for the owner's transfer to finish, then rejoin on the new island.
+            if (map.MapInfo.MapContextId == MapUsables.TheRefuge && creature.SpawnPool.ScenarioMissionId == 1552 &&
+                gap > 20 && map.NavMesh?.Connected(creature.Position, destination) == false)
+            {
+                var beside = EscortPlace(map, creature, destination);
+                if (RestoreScriptedPose(map, creature, beside, Math.Atan2(destination.X - beside.X, destination.Z - beside.Z)))
+                {
+                    creature.Controller.ScriptedMove = null;
+                    creature.Controller.CurrentAction = BehaviorActionFollow;
+                    follow.PathUpdateTime = 0;
+                    return true;
+                }
+            }
+
             var target = follow.OwnerAttackTarget;
             var hadOwnerTarget = target != null;
             var wasFighting = creature.Controller.CurrentAction == BehaviorActionFighting;

@@ -500,6 +500,26 @@ namespace Rasa.Managers
             return usable.State;
         }
 
+        // A race pauses the single drill in this copy. A second runner keeps it paused
+        // when the first reaches Ezekiel, times out, abandons or leaves the instance.
+        internal static void UpdateRefugeDrill(MapChannel map)
+        {
+            if (map.MapInfo.MapContextId != TheRefuge)
+                return;
+            var drill = Find(134419591462928);
+            var racing = map.ClientList.Any(client => client.State == ClientState.Ingame &&
+                client.Player?.MapChannel == map && client.Player.Missions.TryGetValue(1552, out var race) &&
+                race.State == MissionState.Active && race.Objectives.TryGetValue(1, out var goal) &&
+                goal.State == MissionObjectiveState.Incomplete);
+            var state = racing ? UseObjectState.TsState1 : drill.State;
+            if (StateOf(map, drill) == state)
+                return;
+            SetState(map, drill.EntityId, state);
+            foreach (var client in map.ClientList)
+                if (client.State == ClientState.Ingame && client.Player?.MapChannel == map)
+                    client.CallMethod(drill.EntityId, new ForceStatePacket(state, 0));
+        }
+
         /// <summary>
         /// Gives the player's client the state of each usable of the map they have arrived on.
         /// Returns how many were sent.

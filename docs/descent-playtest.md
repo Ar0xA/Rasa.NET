@@ -429,3 +429,28 @@ A private bot reloaded the assisted 1558 save on 2156. The route took 77 seconds
 The harness walked both legs in steps of at most 1 m and checked the pad hold, acknowledgement, arrival, absence of an immediate return and squad copy identity. Both navmesh directions passed the static client floor with 0.6 m lateral clearance. SQLite upgrade from 02200, rollback and reapply matched 30 tables. Removing the reverse link failed an independent check, which passed again after restoration. The wider Refuge terrain exception for the lead-ins still needs a separate combat check.
 
 103 targeted checks passed without skips, including local teleporter regressions, three-map readiness, the Refuge approach probes and paired migration checks. Full-suite and MySQL execution remain open.
+
+## Set 9b · Race to the Finish · World 02400
+
+### Normal play pending
+
+- [ ] 1552. Enter from each lead-in, accept from Hatch, watch the drill pause, walk to pad 942 and confirm one Hatch crosses with you. Try the reverse pad and re-enter with a squad. Check visibility of each player's companion. Confirm one runner can abandon while another continues. Check the last runner restarts the drill. Time out, clear and retry. Speak to Ezekiel before expiry, then claim one of four choices. Check the inventory, XP and credit changes after reconnecting.
+
+### Assisted runs
+
+Private loopback, level 50, invisible and immune, using the previous assisted saves with seeded earlier history. The first 1558 run paid but left Hatch at the pad. The follower now rejoins across disconnected navmesh on 2156. The retest required Hatch within 12 m of Ezekiel before the conversation.
+
+| Prior | Elapsed | Choice | Saved result |
+|---|---|---|---|
+| 1558 | 53 s | 3 | One 123262 and rewarded history |
+| 1553 | 53 s | 1 | One 123277 and rewarded history |
+
+Both retests stayed on 2156, crossed once to (-29, 11.96, 47), saw drill states 55 → 56 → 56 on arrival → 55, and recorded one objective, completion, reward and 9,600 credit increase each. The level cap limits XP verification to the harness.
+
+### Automated verification
+
+The harness checked the two lead-ins, offer choices, both directions of follower recovery, deadline reload, the last millisecond, timeout, retry, wrong response, delayed claim after a timely conversation, failed save and single payout. Two runners abandoned separately with drill state isolated by map copy. SQLite upgrade from 02300, rollback and reapply matched 30 tables. A 180-second clock failed the independent check.
+
+Readiness passed the 1552 route through 942→943. The wider sample now includes Ezekiel, so the earlier terrain warning near Hatch still warrants a local check before adding combat. The 1461 approach to Shaw and 1504 soldier sample remain open. MySQL execution and the full suite remain pending.
+
+All 133 targeted tests passed without skips, including the shared escort, teleporter, usable and provider checks.

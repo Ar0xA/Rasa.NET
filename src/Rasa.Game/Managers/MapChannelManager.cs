@@ -504,6 +504,8 @@ namespace Rasa.Managers
                     Guard("TampeiiDoors.Worker", mapChannel, () => TampeiiDoors.Worker(mapChannel));
                     Guard("TampeiiPatch.Worker", mapChannel, () => TampeiiPatch.Worker(mapChannel));
                     Guard("OmegaLabs.Worker", mapChannel, () => OmegaLabs.Worker(mapChannel));
+                    if (mapChannel.MapInfo.MapContextId == MapUsables.TheRefuge)
+                        Guard("MapUsables.UpdateRefugeDrill", mapChannel, () => MapUsables.UpdateRefugeDrill(mapChannel));
 
                     // Guardian Prominence's jamming towers, the Chamber of Eternity's door, the Juggernauts and the reinforcements, in each copy of it.
                     Guard("GuardianProminence.Worker", mapChannel, () => GuardianProminence.Worker(mapChannel));
