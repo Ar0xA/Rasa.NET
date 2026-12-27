@@ -395,7 +395,7 @@ The first patrol design passed spacing against other spawns but came within 14.2
 
 ## Set 7 · Inferno evidence before placement
 
-- **1461** Client text 13010–13014 sends the player to meet Captain Shaw (9666) along the road from Fort Virgil. Objective 3, package 1753 and response 13020 precede escort objective 2. Shaw stays to fight the ambush while part of his unit follows the player to Corporal Richardson (9668) outside Inferno. Objectives 5 and 6 have placeholder text. The initial giver, party size and failure conditions remain unresolved.
+- **1461** Client text 13010–13014 sends the player to meet Captain Shaw (9666) along the road from Fort Virgil. Objective 3, package 1753 and response 13020 precede escort objective 2. Shaw stays to fight the ambush while part of his unit follows the player to Corporal Richardson (9668) outside Inferno. Objectives 5 and 6 have placeholder text. See the implementation notes below for the giver and deadline evidence recovered from the cached mission listing.
 - **1528** Text 13635–13643 identifies Richardson as the sender. Locate the entrance, then talk to Captain Marcus Kayle (9712) inside, package 1791 and response 13899. Distinguish the full rank in 1461 from the other Richardson names 9024 and 10236.
 - **1505** Text 13435–13441 places the holdout around the Eloh artifact at the back of the outpost. Objective 3 explicitly requires Hunter Lord Sarbuk (9723), even though the briefing omits him. Preserve the recapture goal and report to Major Dockery (9711). The text does not establish a separate order between killing Sarbuk and recapturing the outpost.
 
@@ -425,3 +425,20 @@ The closest existing spawn pool centre to any of these forward samples was 53116
 3. Continue via (-278, -125), (-304, 20) and (26.9251, -299.1158) to the entrance.
 
 The outbound walk covered 1,172 m in 2,227 floor samples and the return covered 1,163 m in 2,210 samples. The nearest pool with a faction 0 first creature was mortar 592293 at 170.33 m outbound and 174.09 m returning. This checks static centres only. Check actual movement around the narrow uphill turn in normal play.
+
+### 1461 implementation · 20271227001600_Descent_reinforcements
+
+The 01500 World had no rows at 820032–820035 in creature, appearance, pool or NPC package. The four objective text pairs in the client are 13018/13019 (3), 17597/17598 (5), 17599/17600 (6) and 13021/13022 (2). Shaw has the only objective conversation, 3/1753/1/1. The English mission text does not identify the original giver. Medic Hollander (9667) falls between the two names in the client but has no mention in the briefing. Name order alone does not establish a role.
+
+The cached [Raging Inferno listing](https://tabularasa.fandom.com/wiki/Raging_Inferno) and [Antaeus Hollow mission list](https://tabularasa.fandom.com/wiki/Antaeus_Hollow_mission_list) both give the initial offer to Captain Maddox (820024). The walkthrough calls the interaction with Shaw acceptance. Client objective 3 resolves this as the dispatch conversation. Start the ten-minute deadline there, with no deadline on reaching Shaw. The listing gives level 46, 130,000 XP, 6,900 credits and Electric, Virulent, Fire and Ice resistance debuff options at Richardson (0.5). This replaces the provisional Montefell offer and armor rewards before migration release.
+
+- **ESTIMATE 0.3** Independent offer. The listing supplies no prior mission. Use grade 5 as on 1468. Client itemtemplatelanguage confirms weapon modules 123167, 123202, 123177, 123182 in listing order.
+- **ESTIMATE 0.3** Shaw (820032) stands at (-170,440.72,-113.2), using North's appearance. Richardson (820033) stands at (26.9251,443.13,-299.1158), using Chen's appearance. This gives a measured 275.5 m escort on the lower approach and keeps Richardson's 6 m arrival area outside the door. The nearest sampled hostile from the prior survey was 193.93 m from the walking track.
+- **ESTIMATE 0.3** Resolve the two placeholder steps privately when Shaw divides his unit. Use two personal invulnerable followers as in the 1351 escort model. Infantryman 8716 and Shotgunner 8718 are client names used by Landing Zone reinforcements. Templates 820034 and 820035 use the local Chen and Arvis models, move at 9/5 and start one and two metres along each horizontal axis toward the road. They have no public pools. Shaw remains available for other players. The ambush is described in the dialogue. No independent combat objective was found.
+- **ESTIMATE 0.3** Delivery uses the player's arrival during step 2 and removes both followers. As on 1351, the trigger does not separately require proximity of each soldier.
+
+The [TR MMO DB Descent list](https://web.archive.org/web/20120731172426/http://tr.mmodb.com/quests/startingzone-descent/) gives level 45. Use the mission-specific listing's 46 for display, without imposing a new minimum-level gate. The cross-reference classifies the title as an instance mission from its destination name. Text 13011 explicitly places this escort on the exterior battlefield, so its completion area stays on 2047.
+
+### Set 7b leads · check before implementing
+
+The cached [TR MMO DB series](https://web.archive.org/web/20120731163711/http://tr.mmodb.com/quests/seriesname-inferno_at_the_outpost/) starts with 1528 and lists 1505 next, both level 45. No 1461 prerequisite was found for 1528. [Inferno at the Outpost](https://tabularasa.fandom.com/wiki/Inferno_at_the_Outpost) gives Richardson to Kayle, 75,000 XP and 4,800 credits. The four Class IX items match World templates 45068 (advanced med pack), 118909 (power charger), 111050 (cryogenic grenade) and 111040 (incendiary grenade). Quantities and choice rules remain open. [Tenacity](https://tabularasa.fandom.com/wiki/Tenacity) explicitly requires 1528 and lists 150,000 XP, 7,200 credits and four weapons. Check manufacturer and level variants against client classes before selecting templates.

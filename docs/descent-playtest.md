@@ -291,3 +291,25 @@ No assisted run yet.
 DescentInfernoTests loads links 107 and 129 from the migrated World. It moves a leader and member toward each door in steps of at most one metre and processes the live link worker and map load. The member leaves and rejoins before the leader leaves. All six crossings used the expected maps and protected the arrival from an immediate return. The outsider lookup created a separate squad instance. The harness supplies squad membership directly. It does not exercise party invitations.
 
 See the [floor survey](descent-research.md#inferno-route-and-abandonment-checks) for the candidate approaches. Escort behavior and full normal travel remain unverified.
+
+## Set 7a · Normal play, Raging Inferno
+
+- [ ] Accept 1461 from Captain Maddox at Antaeus Hollow. Record the route to Shaw at (-170, -113) in X/Z. The [Camp Cato bends](descent-research.md#inferno-route-and-abandonment-checks) cover the lower approach.
+- [ ] Speak with Shaw. Verify the ten-minute timer starts here and expires cleanly on a separate attempt. Check that the two placeholder objectives stay hidden and two reinforcements follow. Test a second player taking the same route, abandoning and retrying. Check for stragglers and duplicate soldiers after relogging.
+- [ ] Reach Richardson at (27, -299) before entering the door. Check that both followers disappear and one reward is paid. Test sprinting ahead separately.
+
+### Set 7a · Assisted play
+
+No assisted client run yet.
+
+### Set 7a · Automated verification
+
+The harness checked premature arrival, wrong contact, Shaw dialogue, reload, both followers on the walk in steps up to 1 m, cleanup, wrong receiver and single payout. A second test abandoned and retook the mission with another player's two followers present. The SQLite up/down/up comparison matched 29 tables (24 → 23 → 24 missions). An independent check rejected a substituted Shaw package and passed on restoration.
+
+The 24-mission readiness survey recorded 91 walk rows. Shaw to Richardson passed. The giver to Shaw remained NOLEG, including a failed automated approach via waypoint 187. No normal pass claimed. The previous missing public farm exception for the personal 1561 encounter remains. MySQL execution and the full suite are open.
+
+Rechecking with the sourced ten-minute timer exposed two regressions. Expiry and abandonment kept the private actors alive. Both now run the removal sequence on the timed failure transition. The retest waited fifteen minutes before Shaw, reloaded during the timed leg, checked the last millisecond and expiry, verified no payment and cleared the failed attempt for retry. The two-player test also passed with timed abandonment.
+
+An additional route probe reached Shaw from Virgil's Resonator waypoint 299 via X/Z (-254, -161), (-278, -125) and (-304, 20). The outbound floor check passed 2,716 samples over 1,433 m at 0.6 m half-width. It passed within 3 m of possible draws from pools 531156, 820028, 531155 and 531157. Expect combat if using this approach. The reverse probe failed near (-268, -166) or farther west near (-659, -130) and (-678, -91) depending on the bend. The direct walk from Antaeus Hollow waypoint 211 ended early. Access to 299 and the full giver-to-Shaw route remain open.
+
+The final targeted run passed 81 checks without skips. The additional route probe above is separate.

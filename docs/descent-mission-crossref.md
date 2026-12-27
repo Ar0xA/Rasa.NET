@@ -1,6 +1,6 @@
 # Valverde Descent missions: sources (cross-reference)
 
-The 23 missions of the Valverde Descent quest branch, taken from the full mission cross-reference of the 1.16.5.0
+The 24 missions of the Valverde Descent quest branch, taken from the full mission cross-reference of the 1.16.5.0
 client. For each mission: the client text and objectives, the sources found (TaRapedia, TR MMO DB, Ellatha,
 Ten Ton Hammer, archived fan and official pages, patch notes) and a rebuild summary with the source of each
 value. Values without a source are marked ESTIMATE. "This PR" rows (where present) show the data this PR adds.
@@ -9,7 +9,7 @@ Playtest status and the deviations from the original game: `docs/descent-playtes
 
 | Zone | Missions |
 | --- | ---: |
-| Descent | 23 |
+| Descent | 24 |
 
 ## Descent
 
@@ -120,6 +120,31 @@ Playtest status and the deviations from the original game: `docs/descent-playtes
 
 - **Chain** (explicit prerequisite links): Just the Artifacts, Man chain (22 missions), step 1
   - Leads to: Special Deliveries (id 1464) — source: this PR's World data (`mission_content_definition` / `mission_reward_*`)
+
+### 1461 — Raging Inferno [instance]
+
+
+- **Instance:** Outpost Inferno — client objective/log text: "Report to Captain Shaw on the path to Outpost Inferno"
+- **Rebuild summary:**
+  - level: 46 — source: this PR's World data (`mission_content_definition` / `mission_reward_*`); 45 — source: [TR MMO DB quest list](https://web.archive.org/web/20120731172426/http://tr.mmodb.com/quests/startingzone-descent/)
+  - level ESTIMATE from zone: the Descent zone level range is 46-48 — source: [Ellatha map: Descent](https://www.ellatha.com/tr/mapsview.asp?key=Valverde+Descent) (a zone range, not this mission's own level)
+  - level ESTIMATE from zone: most Descent missions are level 45–47 (median 46, 10th–90th percentile) — derived from 35 missions in this file with a sourced level
+  - reward: 130000 XP; 6900 credits; choose 1 of: Weapon Module: Debuff Electric Resist [5], Weapon Module: Debuff Virulent Resist [5], Weapon Module: Debuff Fire Resist [5], Weapon Module: Debuff Ice Resist [5] — source: this PR's World data (`mission_content_definition` / `mission_reward_*`)
+  - reward: 130000 XP; 6900 credits; Modification: Debuff to Electric Resist; Modification: Debuff to Virulent Resist; Modification: Debuff to Fire Resist; Modification: Debuff to Ice Resist — source: [TaRapedia](https://tabularasa.fandom.com/wiki/Raging_Inferno)
+  - drops / mission items: not found (not critical, or not a collect mission)
+  - location: zone Descent only
+- **Client:** Rendevous with Captain Shaw along the road to Outpost Inferno, then escort the reinforcements to Corporal Richardson at the Inferno exterior battlefield.
+  - objectives (client): Escort the reinforcements to Corporal Richardson at Outpost Inferno; Report to Captain Shaw on the path to Outpost Inferno
+- **This PR:** revision `descent_1_16_5`, level 46, solo, category 10000050 (Battlefield (Descent)), giver Captain Maddox → Corporal Richardson
+  - reward: 130000 XP; 6900 credits; choose 1 of: Weapon Module: Debuff Electric Resist [5], Weapon Module: Debuff Virulent Resist [5], Weapon Module: Debuff Fire Resist [5], Weapon Module: Debuff Ice Resist [5]
+- **TaRapedia** [Raging Inferno](https://tabularasa.fandom.com/wiki/Raging_Inferno) [stub]: giver: Captain Maddox; at: Descent; zone: Descent; requires: Level 46; XP: 130000; credits: 6900; items: Modification: Debuff to Electric Resist; Modification: Debuff to Virulent Resist; Modification: Debuff to Fire Resist; Modification: Debuff to Ice Resist; reward from: Corporal Richardson
+  - overview: Objectives: • Report to Captain Shaw on the path to Outpost Inferno • Escort the reinforcements to Corporal Richardson at Outpost Inferno (10 min timer)
+  - objectives: • Report to Captain Shaw on the path to Outpost Inferno • Escort the reinforcements to Corporal Richardson at Outpost Inferno (10 min timer)
+  - walkthrough: Once you accept the mission from Captain Shaw, you have 10 min to escort a group of soldiers to Outpost Inferno. It would be prudent to kill the immediate enemies before accepting mission from Captain Shaw.
+- **TaRapedia mission list** [Antaeus Hollow mission list](https://tabularasa.fandom.com/wiki/Antaeus_Hollow_mission_list): zone Descent, area Antaeus Hollow, given by Captain Maddox
+- **IGN TR boards** [vnboards.ign.com/tabula_rasa_general_board/b22750/106585290/r106594805 …](https://web.archive.org/web/20080518034441/http://vnboards.ign.com/tabula_rasa_general_board/b22750/106585290/r106594805/): “* Fixed Plains: Rock and Rumble mission item to go into correct inventory slot. / * Fixed Descent: Raging Inferno to delete the correct number of spawns when abandoned. / * Fixed reward levels in Pravus Research.”
+
+- **Requires (name not matched to a mission):** Level 46 — source: [TaRapedia](https://tabularasa.fandom.com/wiki/Raging_Inferno)
 
 ### 1462 — Defender of the Weak
 
