@@ -95,9 +95,17 @@ These runs used the private SQLite upgrade from 20271227000400 before replacing 
 
 ### Automated verification on 27 December 2026
 
-The two branch tests start with the actual 1406 handoff. They exercise reconsideration, abandon, reload, radio payout, prerequisite rejection, both follow-ups, failed turn-ins and item cleanup. Two clients on one map also delivered to opposite officers. The secondary test client initially lacked the attributes needed for leveling. Initializing it like the primary player allowed both characters to receive their rewards. The deliberate 36360 reward pin failed against 36359. The final layout passed 56 walk rows and five hostile pools. The direct walk from Fort Virgil to the tower is disconnected. The scan used the 186–361 waypoint link in both directions. No assisted or normal Set 4a client passes yet.
+The two branch tests start with the actual 1406 handoff. They exercise reconsideration, abandon, reload, radio payout, prerequisite rejection, both follow-ups, failed turn-ins and item cleanup. Two clients on one map also delivered to opposite officers. The secondary test client initially lacked the attributes needed for leveling. Initializing it like the primary player allowed both characters to receive their rewards. The deliberate 36360 reward pin failed against 36359. The final layout passed 56 walk rows and five hostile pools. The direct walk from Fort Virgil to the tower is disconnected. The scan used the 186–361 waypoint link in both directions. Normal client checks remain open.
 
 All 53 focused tests passed, including a failed save during the 1464 radio reward. The generated SQLite scripts took a copy of the previous World from 10 to 13 missions, back to 10 and again to 13. Comparisons covered 25 tables and the integrity check passed. MySQL execution and the full test suite remain open.
+
+### Set 4a · Assisted bot, 27 December 2026
+
+Two level 50 characters in a private loopback server with a copy of the 00900 SQLite World completed 1406 through Montefell and Daro. The bot used GM travel, invisibility and immunity. It chose the first response at North (1464/3/1) on one character and at Kath (1464/1/1) on the other. The second run explicitly moved to Camp Cato before choosing. Both consumed the package. Database flag 1464001 was 2 for North and 1 for Kath. Both initial radio requests omitted the mandatory armor selection and were rejected. Both retries selected the first reward and paid once. The harness now reloads after both missing and out-of-range reward selections and checks the package, locked follow-ups, flag and reward totals on both paths.
+
+Kath offered 1465. The bot spoke to Fortuna on package 1460 and collected the first reward. North's character accepted 1471 from Merrick. The first four soldiers refilled about 31 seconds after the last kill. The bot reports inventory slot changes, so several successful pickups printed zero new items. After disconnecting at ten, the inventory stack (111208) and objective counter (26470) both held ten. The mission was present in the login packet on reconnect. The original bot then automatically discarded the assignment and used GM reissue in the field. The character kept the ten samples and reached fourteen after four more pickups. The stack and counter reached twenty together. Merrick paid the first of four choices once and the stack cleared. Treat this as assisted recovery. For uninterrupted relog checks use a driver that resumes active missions and fails if an expected offer is absent.
+
+The 161 passing targeted tests include both an uninterrupted reload and an abandonment, reload and reacceptance at Merrick after ten pickups. While abandoned, a soldier dropped no marker. Both variants required all twenty for completion. The existing concurrent deadline test remained skipped under issue 132.
 
 ### Set 4b · Normal play, Mal Dys travel
 
@@ -107,7 +115,7 @@ All 53 focused tests passed, including a failed save during the 1464 radio rewar
 
 ### Set 4b · Assisted play
 
-No assisted bot or client results yet. Keep any repositioning, waypoint grants and control point overrides here.
+The invisible bot used one GM move to (643, 367.2, 104), walked onto 936 and rode 936→937, 938→939 and 940→941. It walked to Merrick at (382, 387.6, 277), then rode 941→940, 939→938 and 937→936. After each acknowledgment, server position and bot position agreed within 1 cm with the destination pad plus 1 m vertically. Changing the last recorded client X by 2 m failed the comparison. The server ignored trailing movement packets during transfers. All six landings held. The approach from 303 and real-client camera remain open.
 
 ### Set 4b · Automated verification on 27 December 2026
 
@@ -121,7 +129,7 @@ The 56 focused tests included provider operation parity, the mission branches, t
 
 ### Set 4b · Assisted play, 1561
 
-No assisted bot or client pass recorded. The automated test sets character levels directly and uses injected damage. It does not measure fight balance.
+After 1465 the bot accepted 1561 from Fortuna, spoke to public Merrick (package 1457) and used GM kill on a separate hostile entity with the same class 3846 and name 9333. It returned to Fortuna and received one reward. The database shows exactly one rewarded entry for each of 1406, 1464, 1465 and 1561 on this character. Both trips used GM travel. Fight balance, bystander visibility in a real client and normal travel remain open.
 
 ### Set 4b · Automated verification, 1561
 
@@ -136,7 +144,7 @@ All 184 targeted tests passed, including combat regressions and provider operati
 
 ### Set 4b · Assisted play, 1466
 
-No bot or real-client result yet. Harness tests inject level, time, movement and damage. Normal checks remain open.
+The bot accepted at North after 1471. No deadline was present before the conversation with Fortuna (package 1460). Objective 1 activated at 17:41:00 UTC, with expiry at 17:41:30. The bot stopped after objective 2 and disconnected. The deadline was still pending on disk while offline. After login the bot saw objective 1 failed, objective 2 complete and no reward. Its first resume attempt correctly reported failure. A fresh request at Merrick (1457) accepted the retry without a GM grant. The bot talked to Fortuna, used GM kill on her hostile copy and returned to Merrick for reward one of four. History still showed one unpaid failure and one rewarded attempt after the second deadline passed. Normal travel, combat and chase pacing remain open.
 
 ### Set 4b · Automated verification, 1466
 

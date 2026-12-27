@@ -261,3 +261,11 @@ The client order, texts and package above were checked against missionconversati
 - **ESTIMATE** 0.3 for each of the level gate at acceptance, 130000 XP as on 1539, and the four template mappings above. The private opponent copies Fortuna's class 6340, name 9331 and appearance. Use 7600 health as on Maximillian and 340 armor as on the Mal Dys soldiers. No attack actions or ordinary loot. A personal actor preserves access to the public contact on Kath's path.
 - **ESTIMATE** 0.3 for the escape path and speed. Start the 30 seconds at Fortuna's refusal. The 12-point path follows the client floor down the ramp toward (499, 410, 221). At 3 m/s the 103.4 m path outlasts the timer. The floor probe passed forward and reverse at 0.35 m half-width. The closest sampled distances to pads 939 and 940 were 8.4 and 14.3 m.
 - The first automatic North walk used 186 to 187 and hit a 56° slope. Routing via 186 to 303 and the lower entrance passed. The exterior approach still goes within 0.7 m of 531154. Check contested points and the first visit without waypoints separately.
+
+## Set 5 preflight · 27 December 2026
+
+The isolated SQLite World through 00900 has one npc_package row in 1774–1778. Specialist Crowley 510158 uses 1777, creature name 9691 and a single pool on map 2047 at (128.1, 382.6, 588.1). Reuse him. There is no matching package row for the consoles or Karloff. A creature comment search for Karloff and Dobeck was empty. Check client names, objects and map placements before allocating IDs.
+
+The entityclass to itemtemplate_itemclass join resolves MisDescentItemMaxsLuckyCharm to class 26463 and template 111199. The template is character-bound and excludes trade and lockbox storage. A search of class names for Maxs, LastNote and Seism found only the charm. This leaves the note, armor and data representation open. Check localized item names and usable objects next.
+
+A fresh web search for Crowley, Karloff, Take it or Leave it and the charm produced no independent route mapping. Rechecked the cached [Seismic Situation](https://tabularasa.fandom.com/wiki/Seismic_Situation) and [Operation Wolves Den](https://tabularasa.fandom.com/wiki/Operation_Wolves_Den) pages. The former explicitly mentions the charm, matching 1550. Neither page identifies the two numeric follow-up IDs. Keep the earlier confidence levels.

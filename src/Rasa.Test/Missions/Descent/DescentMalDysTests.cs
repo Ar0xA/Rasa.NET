@@ -138,9 +138,10 @@ namespace Rasa.Test.Missions.Descent
         }
 
         [TestMethod]
-        [DataRow(true)]
-        [DataRow(false)]
-        public void DeliveryCommitsOnePathOnlyAfterPayout(bool kathPath)
+        [DataRow(true, false)]
+        [DataRow(false, false)]
+        [DataRow(false, true)]
+        public void DeliveryCommitsOnePathOnlyAfterPayout(bool kathPath, bool restartCollection)
         {
             using var h = WildernessRuntimeTestHarness.Create(lootRoll: (min, max) => max - 1);
             var map = DescentFortVirgilTests.Enter(h);
@@ -176,6 +177,18 @@ namespace Rasa.Test.Missions.Descent
             Assert.IsFalse(Offered(merrick, 1471));
             W.Reload(h);
             var before = h.Context.ReadRewardTotals();
+            // The assisted client tries radio turn-in without a selection before choosing a reward.
+            foreach (int? selection in new int?[] { null, 4 })
+            {
+                Assert.IsFalse(h.Manager.TryCompleteRadioMission(h.Client, 1464, selection, null));
+                W.Reload(h);
+                Assert.AreEqual(before, h.Context.ReadRewardTotals());
+                Assert.IsTrue(h.Client.Player.Missions[1464].Completeable);
+                Assert.AreEqual(0U, W.Held(h, 97550));
+                Assert.AreEqual(kathPath ? 1U : 2U, AshenFormalComplaintsTests.Flag(h, 1464001));
+                Assert.IsFalse(Offered(kath, 1465));
+                Assert.IsFalse(Offered(merrick, 1471));
+            }
             h.Context.BeforeSave = _ => throw new DbUpdateException("Injected delivery reward failure.");
             try
             {
@@ -211,7 +224,19 @@ namespace Rasa.Test.Missions.Descent
                 Assert.AreEqual(count, W.Held(h, 111208));
                 Assert.IsFalse(h.Client.Player.Missions[1471].Completeable);
                 PickUp(h, loot);
-                if (count == 9) W.Reload(h);
+                if (count != 9) continue;
+
+                W.Reload(h);
+                Assert.AreEqual(10U, W.Held(h, 111208));
+                if (restartCollection)
+                {
+                    Assert.IsTrue(h.Manager.TryAbandon(h.Client, 1471));
+                    W.Reload(h);
+                    Assert.AreEqual(10U, W.Held(h, 111208));
+                    Assert.IsFalse(Holds(AshenScavengerTests.Kill(h, map, 820018, pools), 111208));
+                    Accept(h, merrick, 1471);
+                    Assert.AreEqual(10U, W.Held(h, 111208));
+                }
             }
             Assert.IsFalse(Holds(AshenScavengerTests.Kill(h, map, 820018, pools), 111208));
             FailedTurnInPaysNothing(h, merrick, 1471, 0);
