@@ -348,3 +348,26 @@ The default navigation path stops between regions at the Eloh corridor. The [rou
 ### Set 7c · Entrance correction
 
 01900 passed 84 targeted checks, including a walk from Kayle to the interior bend against the actual return link. SQLite upgrade, rollback and reapply matched all 29 tables. A separate probe passed the adjusted entry track and generated floor samples for the onward trip. The assisted 1528 replay from Richardson walked through 107, down the ramp and spoke to Kayle at his new position. Rewarded once. No normal pass recorded.
+
+### Set 7c · Assisted completion on 01900
+
+The private level 50 bot took 21 seconds for 1528 and 11 minutes 25 seconds for 1505. After reconnecting on 2163 it accepted at Kayle, walked the ten legs, cleared three soldiers, entered Dockery's report radius, defeated Sarbuk, returned to Dockery and walked the route in reverse through 129. No GM jump or teleport. The server ignored two movement updates entering and one exiting during map transfer. Both previously flagged stretches and the corridor passed in this sampled movement run. The server recorded rewarded history once each, 4,800 and 7,200 mission credits, one Pulse Chaingun (third choice) and a final save on 2047.
+
+GM invisibility, immunity and four GM kills were used. This leaves XP at level cap, real-client collision, normal combat and the revised 02000 camp open. The harness separately checked Sarbuk after 50 seconds, the soldier group before and at the configured squad refill time and a new camp after closing an empty copy with simulated disconnect hold expiry.
+
+## Set 8a · Interception and Betrayal
+
+### Normal client
+
+- [ ] 1503. Confirm Rogers offers Interception after 1528. Find Albright in the workstation room, check the approach marker and choose one reward. Confirm the correct Interception in the mission log.
+- [ ] 1504. Take the letter, abandon and reaccept, relog and reach Dockery without accepting Tenacity. Watch for soldiers while standing at Dockery. Check package 1790, letter removal and all four reward stacks. Repeat alongside 1505, watch for the two groups pulling together and check each member's letter and payout.
+
+### Assisted play
+
+Pending on 02000, including the moved Tenacity encounter.
+
+### Automated verification
+
+The harness checked the 1528 gate, wrong receiver, 1 m discovery steps, reward preview, abandonment, reissue, reload, wrong speaker and flag, letter consumption and a failed save followed by a single payout. The two-map survey covered 102 walk rows. Shaw's approach on 1461 still lacks a verified leg. The new placement cleared both 1504 aggro failures. A wandering soldier sample 19.6 m from Dockery remains a risk against the 20 m readiness threshold and 30 m route target. Check with hostile AI active. The original 01900 approach passed through the soldiers directly.
+
+87 targeted checks passed with no skips, including two-map readiness and sampled routes to Rogers, Albright, the revised assault and Dockery. SQLite upgrade, rollback to 01900 and reapply matched 29 tables. A deliberate flag 2 substitution failed the independent 1790/1 check and was rolled back. MySQL execution and the full suite remain open.

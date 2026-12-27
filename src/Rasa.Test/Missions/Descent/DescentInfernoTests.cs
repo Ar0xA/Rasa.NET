@@ -20,6 +20,61 @@ namespace Rasa.Test.Missions.Descent
     [TestClass]
     public class DescentInfernoTests
     {
+        [TestMethod]
+        public void InfernoAssaultRefillsOnItsTwoClocksAndResetsWithTheCopy()
+        {
+            using var h = WildernessRuntimeTestHarness.Create();
+            DescentFortVirgilTests.Enter(h);
+            PlateauInstanceMaps.LoadMap(h, 2163);
+            h.Maps.UtcNow = () => h.UtcNow;
+            var copy = PlateauInstanceMaps.ThroughTheDoor(h, 2163);
+            const uint troops = 820038, boss = 820039;
+            Assert.IsTrue(SpawnPoolManager.Instance.IsNamedPublicSpawn(boss));
+            Assert.IsFalse(SpawnPoolManager.Instance.IsNamedPublicSpawn(troops));
+            var delay = copy.SquadState.RespawnMs;
+            Assert.IsGreaterThan(50000L, delay);
+            PlateauCampResistanceTests.Spawn(copy, troops, boss);
+            Creature[] Alive(MapChannel map, uint pool) => PlateauCampResistanceTests.Living(map)
+                .Where(c => c.RuntimeMapChannel == map && c.SpawnPool?.DbId == pool).ToArray();
+            Assert.HasCount(3, Alive(copy, troops));
+            Assert.HasCount(1, Alive(copy, boss));
+            foreach (var target in Alive(copy, troops).Concat(Alive(copy, boss)).ToArray())
+            {
+                h.MoveTo(target.Position);
+                AshenScavengerTests.KillForGood(h, copy, target);
+            }
+
+            var cleared = h.UtcNow;
+            void Tick(int ms)
+            {
+                h.UtcNow = h.UtcNow.AddMilliseconds(ms);
+                SpawnPoolManager.Instance.SpawnPoolWorker(copy, ms);
+            }
+            Tick(49999);
+            Assert.IsEmpty(Alive(copy, boss));
+            Tick(1);
+            Assert.HasCount(1, Alive(copy, boss));
+            h.UtcNow = cleared.AddMilliseconds(delay - 1);
+            Tick(0);
+            Assert.IsEmpty(Alive(copy, troops));
+            Tick(1);
+            Assert.HasCount(3, Alive(copy, troops));
+
+            // A reset must discard the cleared camp even before the next refill.
+            foreach (var soldier in Alive(copy, troops))
+                AshenScavengerTests.KillForGood(h, copy, soldier);
+            Assert.IsEmpty(Alive(copy, troops));
+            Assert.IsFalse(h.Maps.CloseSquadInstance(copy));
+            PlateauInstanceMaps.ThroughTheDoor(h, 2047);
+            copy.HeldUntil = 0; // simulate expiry of the empty copy's disconnect hold
+            Assert.IsTrue(h.Maps.CloseSquadInstance(copy));
+            var next = PlateauInstanceMaps.ThroughTheDoor(h, 2163);
+            Assert.AreNotSame(copy, next);
+            PlateauCampResistanceTests.Spawn(next, troops, boss);
+            Assert.HasCount(3, Alive(next, troops));
+            Assert.HasCount(1, Alive(next, boss));
+        }
+
         private static void PlaceMember(Client member, MapChannel outside, Vector3 position)
         {
             CellManager.Instance.RemoveFromWorld(member);

@@ -1,6 +1,6 @@
 # Valverde Descent missions: sources (cross-reference)
 
-The 26 missions of the Valverde Descent quest branch, taken from the full mission cross-reference of the 1.16.5.0
+The 28 missions of the Valverde Descent quest branch, taken from the full mission cross-reference of the 1.16.5.0
 client. For each mission: the client text and objectives, the sources found (TaRapedia, TR MMO DB, Ellatha,
 Ten Ton Hammer, archived fan and official pages, patch notes) and a rebuild summary with the source of each
 value. Values without a source are marked ESTIMATE. "This PR" rows (where present) show the data this PR adds.
@@ -9,7 +9,7 @@ Playtest status and the deviations from the original game: `docs/descent-playtes
 
 | Zone | Missions |
 | --- | ---: |
-| Descent | 26 |
+| Descent | 28 |
 
 ## Descent
 
@@ -481,6 +481,70 @@ Client conversations 13349, 13406, 13354, 13357 and 13360 locate this mission at
 - **This PR:** revision `descent_1_16_5`, level 46, solo, category 10000050 (Battlefield (Descent))
   - reward: 60000 XP; 3450 credits; choose 1 of: Mech Armor Legs, Graviton Armor Gloves, Stealth Armor Legs, Bio Armor Helmet
 
+### 1503 — Interception [instance]
+
+
+- **Instance:** Outpost Inferno — client objective/log text: "A distress signal was intercepted from Scientist Albright who is hiding somewhere within Outpost Inferno. Locate the …"
+- **Rebuild summary:**
+  - level: 45 — source: this PR's World data (`mission_content_definition` / `mission_reward_*`); 45 — source: [TR MMO DB quest list](https://web.archive.org/web/20120731172426/http://tr.mmodb.com/quests/startingzone-descent/)
+  - level ESTIMATE from zone: the Descent zone level range is 46-48 — source: [Ellatha map: Descent](https://www.ellatha.com/tr/mapsview.asp?key=Valverde+Descent) (a zone range, not this mission's own level)
+  - level ESTIMATE from zone: most Descent missions are level 45–47 (median 46, 10th–90th percentile) — derived from 35 missions in this file with a sourced level
+  - reward: 150000 XP; 7200 credits; choose 1 of: Direct Repair Tool, Pulse Disperser, Rifle, Laser Torqueshell Rifle — source: this PR's World data (`mission_content_definition` / `mission_reward_*`)
+  - reward: 150000 XP; 7200 credits; Prodigy Repair Tool Cannon; Animatics pulse Disperser; Animatics Rifle; AccuMax Laser TorqueShell Rifle — source: [TaRapedia](https://tabularasa.fandom.com/wiki/Interception_%28Descent%29)
+  - drops / mission items: not found (not critical, or not a collect mission)
+  - location: zone Descent only
+- Zone set by hand: client log names Outpost Inferno, gamecontext 2163 adv_foreas_valverde_descent_inferno_outpost.
+- **Client:** A distress signal was intercepted from Scientist Albright who is hiding somewhere within Outpost Inferno. Locate the scientist, and try to help him if you can.
+  - objectives (client): Find Scientist Albright — Find Scientist Albright and help him if you can.
+- **This PR:** revision `descent_1_16_5`, level 45, solo, category 10000050 (Battlefield (Descent)), giver Lieutenant Rogers → Scientist Luther Albright
+  - reward: 150000 XP; 7200 credits; choose 1 of: Direct Repair Tool, Pulse Disperser, Rifle, Laser Torqueshell Rifle
+  - prerequisites: Requires completed mission 1528
+- **TaRapedia** [Interception (Descent)](https://tabularasa.fandom.com/wiki/Interception_%28Descent%29) (zone-qualified title match): giver: Lieutenant Rogers; at: Outpost Inferno; zone: Descent; requires: Inferno at the Outpost; follow-up: Betrayal; XP: 150000; credits: 7200; items: Prodigy Repair Tool Cannon; Animatics pulse Disperser; Animatics Rifle; AccuMax Laser TorqueShell Rifle; reward from: Scientist Luthar Albright
+  - overview: A distress signal was intercepted from Scientist Albright who is hiding somewhere within Outpost Inferno. Locate the scientist, and try to help him if you can.
+  - objectives: • Find Scientist Albright • Find Scientist Albright and help him if you can.
+  - walkthrough: Find the scientist and talk to him.
+
+- **Chain** (explicit prerequisite links): Inferno at the Outpost chain (4 missions), step 2
+  - Requires: Inferno at the Outpost (id 1528) — source: [TaRapedia](https://tabularasa.fandom.com/wiki/Interception_%28Descent%29), this PR's World data (`mission_content_definition` / `mission_reward_*`)
+  - Leads to: Betrayal (id 1504) — source: [TaRapedia](https://tabularasa.fandom.com/wiki/Betrayal), [TaRapedia](https://tabularasa.fandom.com/wiki/Interception_%28Descent%29), this PR's World data (`mission_content_definition` / `mission_reward_*`)
+- **Requires an instance mission:** Inferno at the Outpost (1528) — source: the chain links above
+
+### 1504 — Betrayal
+
+
+- **Instance mentioned:** Outpost Inferno — the name appears in the client mission text or the TaRapedia page; not shown to happen there (ESTIMATE)
+- **Rebuild summary:**
+  - level: 45 — source: this PR's World data (`mission_content_definition` / `mission_reward_*`); 45 — source: [TR MMO DB](https://web.archive.org/web/20081010175404/http://tr.mmodb.com/quests/betrayal-350.php)
+  - level ESTIMATE from zone: the Descent zone level range is 46-48 — source: [Ellatha map: Descent](https://www.ellatha.com/tr/mapsview.asp?key=Valverde+Descent) (a zone range, not this mission's own level)
+  - level ESTIMATE from zone: most Descent missions are level 45–47 (median 46, 10th–90th percentile) — derived from 35 missions in this file with a sourced level
+  - reward: 75000 XP; 4800 credits; Class IX EMP Bomb ×3, Class IX Adrenaline Booster ×3, Class IX Concussion Grenade ×6, Class IX Fragmentation Grenade ×6 — source: this PR's World data (`mission_content_definition` / `mission_reward_*`)
+  - reward: 75000 XP; 4800 credits; 3x Class IX EMP Bomb; 3x Class IX Adrenaline Booster; 6x Class IX Concussion Grenade; 6x Class IX Fragmentation Grenade — source: [TaRapedia](https://tabularasa.fandom.com/wiki/Betrayal)
+  - reward: 4800 (the page gives no unit; probably credits — ESTIMATE) — source: [TR MMO DB](https://web.archive.org/web/20081010175404/http://tr.mmodb.com/quests/betrayal-350.php)
+  - drops / mission items: not found (not critical, or not a collect mission)
+  - location: Commander Merrick, zone Descent — Storyline Bosses. To get to them easily, enter a teleporter at 650, 120, then take a quick left and enter another teleporter. Fortuna is here, to get to Merrick, go … — source: [Ellatha boss NPC](https://www.ellatha.com/tr/bossnpcview.asp?key=Commander+Merrick&id=79)
+- **Client:** Albright has sent you to deliver a secret message to Major Dockery, the man in charge of Outpost Inferno. It appears that Commander Merrick betrayed the secret of Outpost Inferno to the Bane. Major Dockery needs to hear about this immediately.
+  - objectives (client): Deliver Letter — Deliver Scientist Albright's classified letter to Major Dockery.
+- **This PR:** revision `descent_1_16_5`, level 45, solo, category 10000050 (Battlefield (Descent)), giver Scientist Luther Albright → Major Dockery
+  - reward: 75000 XP; 4800 credits; items: Class IX EMP Bomb ×3, Class IX Adrenaline Booster ×3, Class IX Concussion Grenade ×6, Class IX Fragmentation Grenade ×6
+  - prerequisites: Requires completed mission 1503
+- **TaRapedia** [Betrayal](https://tabularasa.fandom.com/wiki/Betrayal) [stub]: giver: Scientist Luther Albright; at: Outpost Inferno; zone: Descent; requires: Interception (Descent); XP: 75000; credits: 4800; items: 3x Class IX EMP Bomb; 3x Class IX Adrenaline Booster; 6x Class IX Concussion Grenade; 6x Class IX Fragmentation Grenade; reward from: Major Dockery
+  - overview: Albright has sent you to deliver a secret message to Major Dockery, the man in charge of Outpost Inerno. It appears that Commander Merrick betrayed the secret of Outpost Inferno to the Bane. Major Dockery needs to hear about this immediately.
+  - objectives: • Deliver Letter • Deliver Scientist Albright's letter to Major Dockery.
+  - walkthrough: Deliver the letter.
+- **TaRapedia mission list** [Outpost Inferno mission list](https://tabularasa.fandom.com/wiki/Outpost_Inferno_mission_list): zone Descent, given by Scientist Luther Albright
+- **TR MMO DB** [Betrayal](https://web.archive.org/web/20081010175404/http://tr.mmodb.com/quests/betrayal-350.php): level: 45; starts at npc: Scientist Luther Albright; starts in zone: Descent; objectives: Deliver letter to Major Dockery; reward: 4800
+  - related mob Major Dockery (not in the archived bestiary pages)
+- **TR MMO DB NPC** [Major Dockery](https://web.archive.org/web/20081204102901/http://tr.mmodb.com/bestiary/major-dockery-769.php): Quest NPC, location Outpost Inferno, zone Descent (related to this quest)
+- **Where (locations / coordinates):**
+  - Commander Merrick, zone Descent — Storyline Bosses. To get to them easily, enter a teleporter at 650, 120, then take a quick left and enter another teleporter. Fortuna is here, to get to Merrick, go forward into another teleporter. You must be level 47 to … — source: [Ellatha boss NPC](https://www.ellatha.com/tr/bossnpcview.asp?key=Commander+Merrick&id=79)
+- **NPCs (TaRapedia NPC pages):**
+  - [Commander Merrick](https://tabularasa.fandom.com/wiki/Commander_Merrick): Descent, Merrick's Quarters, /loc 382, 389, 277 (named in client text)
+- **Ellatha boss NPC** [Commander Merrick](https://www.ellatha.com/tr/bossnpcview.asp?key=Commander+Merrick&id=79): zone Descent; Storyline Bosses. To get to them easily, enter a teleporter at 650, 120, then take a quick left and enter another teleporter. Fortuna is here, to get to Merrick, go forward into another teleporter. You must be level 47 to complete the appropriate quest, and have finished the delivery mission for the commander in Fort Virgil.; needed for: Descent Targets of Opportunity (boss named in client text)
+
+- **Chain** (explicit prerequisite links): Inferno at the Outpost chain (4 missions), step 3
+  - Requires: Interception (id 1503) — source: [TaRapedia](https://tabularasa.fandom.com/wiki/Betrayal), [TaRapedia](https://tabularasa.fandom.com/wiki/Interception_%28Descent%29), this PR's World data (`mission_content_definition` / `mission_reward_*`)
+- **Requires an instance mission:** Interception (1503) — source: the chain links above
+
 ### 1505 — Tenacity
 
 
@@ -538,7 +602,7 @@ Client conversations 13349, 13406, 13354, 13357 and 13360 locate this mission at
 - **TR MMO DB NPC** [Captain Marcus Kayle](https://web.archive.org/web/20081121082559/http://tr.mmodb.com/bestiary/captain-marcus-kayle-765.php): Quest NPC, location Outpost Inferno, zone Descent (related to this quest)
 
 - **Chain** (explicit prerequisite links): Inferno at the Outpost chain (4 missions), step 1
-  - Leads to: Interception (id 1503) — source: [TaRapedia](https://tabularasa.fandom.com/wiki/Interception_%28Descent%29)
+  - Leads to: Interception (id 1503) — source: [TaRapedia](https://tabularasa.fandom.com/wiki/Interception_%28Descent%29), this PR's World data (`mission_content_definition` / `mission_reward_*`)
   - Leads to: Tenacity (id 1505) — source: [TaRapedia](https://tabularasa.fandom.com/wiki/Inferno_at_the_Outpost), [TaRapedia](https://tabularasa.fandom.com/wiki/Tenacity), this PR's World data (`mission_content_definition` / `mission_reward_*`)
 - **TR MMO DB quest series:** "Inferno At The Outpost", row 1 of 2 ([list](https://web.archive.org/web/20120731163711/http://tr.mmodb.com/quests/seriesname-inferno_at_the_outpost/)). The row order is an ESTIMATE of the play order. The list does not say which mission unlocks which.
 
