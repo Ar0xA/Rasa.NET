@@ -331,6 +331,9 @@ namespace Rasa.Services.Preloader.Missions.Descent
         public void EnterArea(uint objective, uint area) =>
             Trigger(objective, MissionTriggerKind.AreaEntered, ("area_id", area));
 
+        public void EnterArea(uint objective, uint area, uint transition) =>
+            Trigger(objective, transition, MissionTriggerKind.AreaEntered, 1, ("area_id", area));
+
         /// <summary>
         /// One source of the mission. Confidence: <paramref name="confidence"/>, else 1.0 for the
         /// client's data and 0.5 for anything else; lower it where little is known.

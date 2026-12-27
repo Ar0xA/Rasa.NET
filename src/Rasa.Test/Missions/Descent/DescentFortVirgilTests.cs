@@ -21,7 +21,7 @@ namespace Rasa.Test.Missions.Descent
     {
         private static readonly Vector3 Wormhole = new(-349.69f, 713.75f, -741.15f);
 
-        private static MapChannel Enter(WildernessRuntimeTestHarness h)
+        internal static MapChannel Enter(WildernessRuntimeTestHarness h)
         {
             var map = PlateauInstanceMaps.LoadMap(h, 2047);
             var client = h.Client;

@@ -133,3 +133,13 @@ On the scratch World, a test with substitute contacts exercised both transitions
 **ESTIMATE** 0.3 use Cannell (-327, 737.24, -619), Sara (-282, 737.2, -655), Bernstein (-351.6, 737.8, -663.6) and Murray (-347.44, 714.60, -694.44). Client-floor probes passed between these points on their respective floors. Reject (-333, 714, -693) for Murray because it has no walkable surface. The two regions connect via hub 384 → 363. If the follower cannot traverse, replace the personal actor at the destination using the AbyssTampeiiV1 escort pattern.
 
 The landing pad sits at about Y 737.66. A one-meter floor grid around 266 shows a drop near (-345, -600) in X/Z. Verify in the real client before fixing the trigger. Prototype a TransferIntent back to the pad as in MarshesRetreadArenaV1. The arrival point in 1359 might mean the dropship or the wormhole. Check both in the client before choosing.
+
+### Set 2 implementation decisions
+
+**ESTIMATE** 0.3 use level 46 and the 1340 armor choices throughout. 1351 pays 90000 XP and 5100 credits for an escort between the two floors. 1348 and 1359 each pay 60000 XP and 3450 credits as in 1496. A third jump adds another 3450 credits. Contact models use the seeded Fort officers. The reconstructed telechute volume is below the walking surface near the measured drop. It returns the player to Cannell's side of the pad. Both early exits qualify for the next initiation. The hidden outcome on 6 prevents claiming a reward while another jump is pending. The 1359 first stop uses the dropship arrival from Cannell's preceding briefing. No Descent-specific named indicators matched the contacts in missionobjectiveindicatorlanguage.
+
+## Set 3 leads
+
+- 1406 texts 12092 and 12093 disagree on Lake versus Falls. Daro (9545, package 1656) asks for help in 13217 before returning the find to Montefell. Check the relationship to the other digs. **ESTIMATE** 0.3 the Phi Sensitive Artifact (class 26387, template 111140) matches the Phi resonators in the offer. Check package 25710/97550 too.
+- 1462 report to Albert Corman (9688, package 1772). 13210 describes a woman to escort, name 9689. The destination is Fortuna Village. The seeded Fortuna Corman 510156 is at Mal Dys. Do not equate the NPC and village solely by name.
+- 1463 return ten shards to Yardley (9543). 13030 locates them in abandoned artifact kits. Class 26449 maps to 111192. 1405 instead cites theft by Light Benders near a peripheral dig. **ESTIMATE** 0.3 use ten looted pieces 25791/110826 if the item and zone checks agree. The web searches for the titles and Daro yielded no reliable new attribution.

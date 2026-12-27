@@ -40,3 +40,13 @@ All three missions had one completion each in the test character's history. Trav
 - 1496 repeated the ascent successfully from beside Arvis via (-323.43, 714.12, -648.16). Allow time for the transfer to register. Starting inside Arvis or trying to walk directly through the crafting stations can stall the helper.
 - 1539 the first ability from about 11 m did no damage. Closer primary fire defeated Maximillian, leaving ordinary Mox at zero. Primary fire and natural refills brought the second counter to ten. Burr paid reward choice 1.
 - 1542 three primary-fire kills left the item count at zero. Looting the corpses incremented it. Used GM kills for the remainder and looted each corpse. Verified ten 111193 before Lerch, ten 111193 plus one 111194 after one conversation, and neither item after Burr paid reward choice 1. Abandon and reaccept covered in harness only.
+
+## Set 2 · Officer's Club
+
+- [ ] 1351 The General's Daughter. Accept from Cannell by the landing pad. Speak to Sara. Walk through the upper hub before distracting Bernstein to check failure, clear and retry. Distract Bernstein on the second attempt. Verify Sara follows the correct owner, including through the hub, after relog, and with a second player on the same step. Meet Murray in the tunnel and turn in.
+- [ ] 1348 Take a Flying Leap. Verify one telechute on acceptance and cleanup on abandon. Step off the edge near (-345, -600) in X/Z. Verify the fall triggers a safe return. Check missed jumps and retry. Try stopping after one or two jumps and completing all three on independent characters. Check no payout while continuing, the third bonus and removal at turn-in.
+- [ ] 1359 The Skeletons in your Closet. Visit the landing pad, armor shop and hospital in order, then claim armor from Cannell. Check the first marker can be entered from the offer point.
+
+### Set 2 verification on 27 December 2026
+
+47 targeted checks passed in the SDK 10.0.403 readiness checkout. The six-mission scan covered 28 walk legs with no flagged failures or risks. The SQLite harness exercised prerequisite order, owner-bound follow and arrival actors, clearing the failed escort, retries, three dialogue paths, transfer destinations, telechute cleanup, bonus amount, reload and duplicate turn-in rejection. Confirmed a regression when continuing after jump one initially allowed payout. Requiring hidden outcome 6 only on stop or final report fixed it. The harness simulates completion of each pending map transfer. Actual pad geometry, two-player visibility, bot completion and real-client runs remain open. Provider parity compares migration operations. MySQL execution remains open.

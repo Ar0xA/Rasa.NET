@@ -142,7 +142,7 @@ namespace Rasa.Services.Preloader.Missions.Descent
             });
         }
 
-        private static void Contact(MigrationBuilder db, uint id, string name, uint nameId, uint model, double x, double y, double z)
+        internal static void Contact(MigrationBuilder db, uint id, string name, uint nameId, uint model, double x, double y, double z)
         {
             db.Sql($"INSERT INTO creature (id, comment, class_id, faction, level, max_hp, name_id, run_speed, walk_speed, action1, action2, action3, action4, action5, action6, action7, action8) " +
                 $"SELECT {id}, '{name} - Descent', class_id, faction, level, max_hp, {nameId}, run_speed, walk_speed, 0,0,0,0,0,0,0,0 FROM creature WHERE id = {model};");

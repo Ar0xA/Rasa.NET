@@ -1,6 +1,6 @@
 # Valverde Descent missions: sources (cross-reference)
 
-The 3 missions of the Valverde Descent quest branch, taken from the full mission cross-reference of the 1.16.5.0
+The 6 missions of the Valverde Descent quest branch, taken from the full mission cross-reference of the 1.16.5.0
 client. For each mission: the client text and objectives, the sources found (TaRapedia, TR MMO DB, Ellatha,
 Ten Ton Hammer, archived fan and official pages, patch notes) and a rebuild summary with the source of each
 value. Values without a source are marked ESTIMATE. "This PR" rows (where present) show the data this PR adds.
@@ -9,9 +9,83 @@ Playtest status and the deviations from the original game: `docs/descent-playtes
 
 | Zone | Missions |
 | --- | ---: |
-| Descent | 3 |
+| Descent | 6 |
 
 ## Descent
+
+### 1348 — Take a Flying Leap
+
+
+- **Rebuild summary:**
+  - level: 46 — source: this PR's World data (`mission_content_definition` / `mission_reward_*`)
+  - level ESTIMATE from zone: the Descent zone level range is 46-48 — source: [Ellatha map: Descent](https://www.ellatha.com/tr/mapsview.asp?key=Valverde+Descent) (a zone range, not this mission's own level)
+  - level ESTIMATE from zone: most Descent missions are level 45–50 (median 45, 10th–90th percentile) — derived from 22 missions in this file with a sourced level
+  - reward: 60000 XP; 3450 credits; choose 1 of: Mech Armor Legs, Graviton Armor Gloves, Stealth Armor Legs, Bio Armor Helmet — source: this PR's World data (`mission_content_definition` / `mission_reward_*`)
+  - reward: Telechute (mission item, removed on completion) — source: [web](https://tabularasa.fandom.com/wiki/Fort_Virgil_mission_list)
+  - drops / mission items: not found (not critical, or not a collect mission)
+  - location: zone Descent only
+- **Client:** Leap from the dropship pad with the telechute in your backpack.
+  - objectives (client): Leap off the Fort Virgil Landing Pad to test out the Telechute; Report in to Corporal Cannell; Leap off the Fort Virgil Landing Pad to test out the Telechute; Report in to Corporal Cannell; Leap off the Fort Virgil Landing Pad to test out the Telechute; Report in to Corporal Cannell
+- **This PR:** revision `descent_1_16_5`, level 46, solo, category 10000050 (Battlefield (Descent)), giver Corporal Cannell
+  - reward: 60000 XP; 3450 credits; choose 1 of: Mech Armor Legs, Graviton Armor Gloves, Stealth Armor Legs, Bio Armor Helmet
+  - prerequisites: Requires completed mission 1351
+- **Web:** zone: Foreas / Valverde / Descent (Fort Virgil); giver: Corporal Cannell; items: Telechute (mission item, removed on completion) — Descent mission from Corporal Cannell at Fort Virgil. Patch notes (2008-01/02) note it did not complete or fail if the player kept jumping 3 times; 2008-06-23 notes the telechute now appears in the Equipment tab and is removed on completion. It is a requirement for 'The skeletons in your closet'. Sources: [Fort Virgil mission list - TaRapedia](https://tabularasa.fandom.com/wiki/Fort_Virgil_mission_list), [Updates/2008-06-23 - TaRapedia](https://tabularasa.fandom.com/wiki/Updates/2008-06-23), [The skeletons in your closet - TaRapedia](https://tabularasa.fandom.com/wiki/The_skeletons_in_your_closet)
+- **TaRapedia mission list** [Fort Virgil mission list](https://tabularasa.fandom.com/wiki/Fort_Virgil_mission_list): zone Descent, area Fort Virgil, given by Corporal Cannell
+- **IGN TR boards** [vnboards.ign.com:80/tabula_rasa_general_board/b22750/106459602/p1/?](https://web.archive.org/web/20080302101520/http://vnboards.ign.com:80/tabula_rasa_general_board/b22750/106459602/p1/?): “is not working correctly; enemies get flashed eyes, but they can still attack you up to, and including, 60 meters away while "blinded". / o Mission: Take a Flying Leap (Descent): Does not complete or fail if you choose to continue to jump 3 times. / o Ability: Self-Destruct: Demolitionist: Occasionally you will get stuck in place after being hit in PVP. Restart your game to correct the issue.”
+- **PlayTR EU** [eu.playtr.com/en/news_article/deployment_93_patchnotes_and_known_issue …](https://web.archive.org/web/20090105235435/http://eu.playtr.com/en/news_article/deployment_93_patchnotes_and_known_issues_5th_june_2008_test_server): “leaves a PvP clan (by their own decision - not including kicks) it will keep any other character from joining another PvP clan for 7 days. / Descent: Take a Flying Leap - The telechute will now appear in the Equipment tab of your inventory. / Descent: Take a Flying Leap - The telechute is now correctly removed from your character upon completing the mission.”
+- **PlayTR EU** [eu.rgtr.com:80/en/news_article/patch_notes_and_known_issues_26th_febru …](https://web.archive.org/web/20080303001652/http://eu.rgtr.com:80/en/news_article/patch_notes_and_known_issues_26th_february_2008): “h” is not working correctly; enemies get flashed eyes, but they can still attack you up to, and including, 60 meters away while “blinded”. / Mission: Take a Flying Leap (Descent): Does not complete or fail if you choose to continue to jump 3 times. / Ability: Self-Destruct: Demolitionist: Occasionally you will get stuck in place after being hit in PVP. Restart your game to correct the issue.”
+- **RGTR official site** [rgtr.com:80/news/patch_notes/patch_notes_and_known_issues_109.html](https://web.archive.org/web/20071011062613/http://rgtr.com:80/news/patch_notes/patch_notes_and_known_issues_109.html): “Issue: Cannot turn in mission / Foreas Valverde Descent / Mission: Take a Flying Leap / Issue: The mission does not complete if you choose to jump 3 times / Mission: Just the Artifacts, Man”
+- **RGTR official site** [www.rgtr.com/news/patch_notes/patch_notes_and_known_issues_0.html](https://web.archive.org/web/20081117172617/http://www.rgtr.com/news/patch_notes/patch_notes_and_known_issues_0.html): “rently has a bug where you cannot deploy one mine of each type at the same time. You can currently only deploy 3 different types at a time. / Mission: Take a Flying Leap (Descent): Does not complete or fail if you choose to continue to jump 3 times. / Mission: Release the Hounds (Torden:Mires): Fort Haroun Officer traitor regens too fast.”
+
+- **Chain** (explicit prerequisite links): The General's Daughter chain (3 missions), step 2
+  - Requires: The General's Daughter (id 1351) — source: this PR's World data (`mission_content_definition` / `mission_reward_*`)
+  - Leads to: The Skeletons in your Closet (id 1359) — source: [TaRapedia](https://tabularasa.fandom.com/wiki/The_skeletons_in_your_closet), this PR's World data (`mission_content_definition` / `mission_reward_*`)
+
+### 1351 — The General's Daughter
+
+
+- **Rebuild summary:**
+  - level: 46 — source: this PR's World data (`mission_content_definition` / `mission_reward_*`)
+  - level ESTIMATE from zone: the Descent zone level range is 46-48 — source: [Ellatha map: Descent](https://www.ellatha.com/tr/mapsview.asp?key=Valverde+Descent) (a zone range, not this mission's own level)
+  - level ESTIMATE from zone: most Descent missions are level 45–50 (median 45, 10th–90th percentile) — derived from 22 missions in this file with a sourced level
+  - reward: 90000 XP; 5100 credits; choose 1 of: Mech Armor Legs, Graviton Armor Gloves, Stealth Armor Legs, Bio Armor Helmet — source: this PR's World data (`mission_content_definition` / `mission_reward_*`)
+  - drops / mission items: not found (not critical, or not a collect mission)
+  - location: zone Descent only
+- **Client:** Escort Sarah Montefell to meet up with Private Murray. Make sure the Base Guards don't detect you on the way!
+  - objectives (client): Escort the General's daughter to meet Private Murray; Distract Base Guard Bernstein; hidden objective to acquire the escort; Talk to Sarah Montefell
+- **This PR:** revision `descent_1_16_5`, level 46, solo, category 10000050 (Battlefield (Descent)), giver Corporal Cannell → Private Murray
+  - reward: 90000 XP; 5100 credits; choose 1 of: Mech Armor Legs, Graviton Armor Gloves, Stealth Armor Legs, Bio Armor Helmet
+- **Web:** zone: Foreas / Valverde / Descent (Fort Virgil); giver: Corporal Cannell — Listed under Corporal Cannell in the Fort Virgil mission list. Sources: [Fort Virgil mission list - TaRapedia](https://tabularasa.fandom.com/wiki/Fort_Virgil_mission_list)
+- **TaRapedia mission list** [Fort Virgil mission list](https://tabularasa.fandom.com/wiki/Fort_Virgil_mission_list): zone Descent, area Fort Virgil, given by Corporal Cannell
+- **WarCry TR** [tr.warcry.com:80/forums/read/191.50079](https://web.archive.org/web/20071013203606/http://tr.warcry.com:80/forums/read/191.50079): “Mission: Just the Artifacts, Man / Issue: The mission is not offered correctly to the player / Mission: The General's Daughter / Issue: Mission does not complete correctly / ----------------------------------”
+
+- **Chain** (explicit prerequisite links): The General's Daughter chain (3 missions), step 1
+  - Leads to: Take a Flying Leap (id 1348) — source: this PR's World data (`mission_content_definition` / `mission_reward_*`)
+
+### 1359 — The Skeletons in your Closet
+
+
+- **Rebuild summary:**
+  - level: 46 — source: this PR's World data (`mission_content_definition` / `mission_reward_*`)
+  - level ESTIMATE from zone: the Descent zone level range is 46-48 — source: [Ellatha map: Descent](https://www.ellatha.com/tr/mapsview.asp?key=Valverde+Descent) (a zone range, not this mission's own level)
+  - level ESTIMATE from zone: most Descent missions are level 45–50 (median 45, 10th–90th percentile) — derived from 22 missions in this file with a sourced level
+  - reward: 60000 XP; 3450 credits; choose 1 of: Mech Armor Legs, Graviton Armor Gloves, Stealth Armor Legs, Bio Armor Helmet — source: this PR's World data (`mission_content_definition` / `mission_reward_*`)
+  - reward: 60,000 XP; 4,500 credits; Class IX EMP Bomb (2); Class IX Armor Charger (2); Class IX Cryogenic Grenade (4); Class IX Incendiary Grenade (4) — source: [TaRapedia](https://tabularasa.fandom.com/wiki/The_skeletons_in_your_closet)
+  - drops / mission items: not found (not critical, or not a collect mission)
+  - location: zone Descent only
+- **Client:** Report to the specific locations to make a complete fool of yourself.
+  - objectives (client): Share your Skeletons at the Fort Virgil Arrival Point; Report to the Armor Shop; Report to the Fort Virgil Hospital
+- **This PR:** revision `descent_1_16_5`, level 46, solo, category 10000050 (Battlefield (Descent)), giver Corporal Cannell
+  - reward: 60000 XP; 3450 credits; choose 1 of: Mech Armor Legs, Graviton Armor Gloves, Stealth Armor Legs, Bio Armor Helmet
+  - prerequisites: Requires completed mission 1348
+- **TaRapedia** [The skeletons in your closet](https://tabularasa.fandom.com/wiki/The_skeletons_in_your_closet) [stub, bug noted]: giver: Corporal Cannell; at: Fort Virgil; zone: Descent; requires: Take a Flying Leap; XP: 60,000; credits: 4,500; items: Class IX EMP Bomb (2); Class IX Armor Charger (2); Class IX Cryogenic Grenade (4); Class IX Incendiary Grenade (4); reward from: Corporal Cannell
+  - overview: Objectives: • Share your Skeletons at the Fort Virgil Arrival Point • Report to the Armor Shop • Report to the Fort Virgil Hospitial
+  - objectives: • Share your Skeletons at the Fort Virgil Arrival Point • Report to the Armor Shop • Report to the Fort Virgil Hospitial
+  - walkthrough: The locations to travel to to complete this mission are not marked. The first objective completes by traveling through the transporter near Corporal Cannell, marked "Wormhole Transport", and proceeding to the center of the room you arrive in. Then proceed back through the transport and up to the weapons shop, not the armor shop as it says in your mission list.
+- **TaRapedia mission list** [Fort Virgil mission list](https://tabularasa.fandom.com/wiki/Fort_Virgil_mission_list): zone Descent, area Fort Virgil, given by Corporal Cannell
+
+- **Chain** (explicit prerequisite links): The General's Daughter chain (3 missions), step 3
+  - Requires: Take a Flying Leap (id 1348) — source: [TaRapedia](https://tabularasa.fandom.com/wiki/The_skeletons_in_your_closet), this PR's World data (`mission_content_definition` / `mission_reward_*`)
 
 ### 1496 — Filling the Duty Roster
 
@@ -21,7 +95,7 @@ Client conversations 13349, 13406, 13354, 13357 and 13360 locate this mission at
 - **Rebuild summary:**
   - level: 46 — source: this PR's World data (`mission_content_definition` / `mission_reward_*`)
   - level ESTIMATE from zone: the Descent zone level range is 46-48 — source: [Ellatha map: Descent](https://www.ellatha.com/tr/mapsview.asp?key=Valverde+Descent) (a zone range, not this mission's own level)
-  - level ESTIMATE from zone: most Descent missions are level 45–50 (median 45, 10th–90th percentile) — derived from 19 missions in this file with a sourced level
+  - level ESTIMATE from zone: most Descent missions are level 45–50 (median 45, 10th–90th percentile) — derived from 22 missions in this file with a sourced level
   - reward: 60000 XP; 3450 credits; choose 1 of: Mech Armor Legs, Graviton Armor Gloves, Stealth Armor Legs, Bio Armor Helmet — source: this PR's World data (`mission_content_definition` / `mission_reward_*`)
   - drops / mission items: not found (not critical, or not a collect mission)
   - location: zone Descent only
@@ -36,7 +110,7 @@ Client conversations 13349, 13406, 13354, 13357 and 13360 locate this mission at
 - **Rebuild summary:**
   - level: 46 — source: this PR's World data (`mission_content_definition` / `mission_reward_*`)
   - level ESTIMATE from zone: the Descent zone level range is 46-48 — source: [Ellatha map: Descent](https://www.ellatha.com/tr/mapsview.asp?key=Valverde+Descent) (a zone range, not this mission's own level)
-  - level ESTIMATE from zone: most Descent missions are level 45–50 (median 45, 10th–90th percentile) — derived from 19 missions in this file with a sourced level
+  - level ESTIMATE from zone: most Descent missions are level 45–50 (median 45, 10th–90th percentile) — derived from 22 missions in this file with a sourced level
   - reward: 130000 XP; 6900 credits; choose 1 of: Cryogenic Net Gun, Incendiary Leech Gun, Pulse Grenade Launcher, Pulse Rifle — source: this PR's World data (`mission_content_definition` / `mission_reward_*`)
   - drops / mission items: not found (not critical, or not a collect mission)
   - location: zone Descent only
@@ -53,7 +127,7 @@ Client conversations 13349, 13406, 13354, 13357 and 13360 locate this mission at
 - **Rebuild summary:**
   - level: 46 — source: this PR's World data (`mission_content_definition` / `mission_reward_*`)
   - level ESTIMATE from zone: the Descent zone level range is 46-48 — source: [Ellatha map: Descent](https://www.ellatha.com/tr/mapsview.asp?key=Valverde+Descent) (a zone range, not this mission's own level)
-  - level ESTIMATE from zone: most Descent missions are level 45–50 (median 45, 10th–90th percentile) — derived from 19 missions in this file with a sourced level
+  - level ESTIMATE from zone: most Descent missions are level 45–50 (median 45, 10th–90th percentile) — derived from 22 missions in this file with a sourced level
   - reward: 130000 XP; 6900 credits; choose 1 of: Mech Armor Legs, Graviton Armor Gloves, Stealth Armor Legs, Bio Armor Helmet — source: this PR's World data (`mission_content_definition` / `mission_reward_*`)
   - drops / mission items: not found (not critical, or not a collect mission)
   - location: zone Descent only
