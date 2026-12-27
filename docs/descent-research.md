@@ -529,3 +529,28 @@ The 1.16.5.0 map shows two opposing closed endcaps. Neither the [Race to the Fin
 The client gives 1552 one objective (14204–14206) and conversation package 1940 flag 1 for Ezekiel (9749). The [mission page](https://tabularasa.fandom.com/wiki/Race_to_the_Finish) gives Hatch as sender, Into the Refuge as prerequisite, a 30-minute window, 9,600 credits and XP None. The [archived series](https://web.archive.org/web/20120731162020/http://tr.mmodb.com/quests/seriesname-into_the_refuge/) supports level 45 and the credit amount. No stronger XP or recipe evidence surfaced. Migration 02400 uses zero XP and the four module substitutes above. The conversation stops the clock, so a timely arrival can be rewarded later.
 
 **ESTIMATE 0.3** Either completed variant 1553 or 1558 unlocks the offer. Acceptance starts the timer. Hatch accompanies each runner privately and cannot die. His presence adds no separate objective. Across the sealed passage he rejoins his owner on the destination navmesh. Ezekiel uses Zuriel's appearance at (-18, 11.03, 60), radius 5 m on the surveyed chamber floor. Drill 134419591462928 uses state 56 while any local runner still needs the conversation and returns to 55 when the last stops. Verify the animation on the client. The packet states alone cannot establish the visual effect.
+
+## Set 10a · Choosing Sides (1554)
+
+The [mission walkthrough](https://tabularasa.fandom.com/wiki/Choosing_Sides) requires Race to the Finish and gives both recipients, the payout and item stacks. The [archived quest](https://web.archive.org/web/20081121021709/http://tr.mmodb.com/quests/choosing-sides-354.php) corroborates level 45 and 4,800. The client supplies 14096–14100 and 14275–14282. Both conversations take reply 1. Hidden objective 3 records the single choice. The unused conversation closes as in 1464. Only one recipient flag is written. Neither 1556 nor 1557 is a documented prerequisite.
+
+**Location discrepancy.** Both officers already have the correct packages on 2051. Sherk 510142 (1487) stays at the reachable Gangus Outpost spawn, despite a different point in the same outpost on [his page](https://tabularasa.fandom.com/wiki/Colonel_Sherk). The seeded Welling 510144 (1792) at Dia Moroyo is on a disconnected navmesh island. A finer client-floor search did get within 3 m, so this alone does not establish an inaccessible NPC. Both the walkthrough and [Welling's location table](https://tabularasa.fandom.com/wiki/Field_Commander_Welling) place him in the Gangus Forward Base bunker. The recorded (-1124.4, 236.9, -671.4) has client floor 236.92 and a clear route from waypoint 252. No existing mission definition names 510144 as giver or receiver and no existing trigger uses 1792 on World 02400. Migration 02500 moves his existing spawn and updates the label. Rollback restores the original values.
+
+**ESTIMATE 0.3** No dedicated Eloh Gene Data template turned up in client class names, English item names, notes or web searches. The Descent genetic marker already serves 1465. Use one assignment-bound Logos Receptive DNA (117042) to represent Ezekiel's data, consumed on delivery. Use 5 m markers, flag 1554001 (1 Sherk, 2 Welling) and a radio claim as in 1464. Grant all four stacks together, treating the unnumbered EMP bomb as one. No downstream missions are enabled by this migration.
+
+### Set 10b leads
+
+[Holding Point](https://tabularasa.fandom.com/wiki/Holding_Point) lists Race to the Finish as a requirement, yet the briefing and debriefing describe opening the way in. Check whether acceptance during the race best matches the physical route. The guide supports continuous Bane waves, containers in the tunnels and a final return to the entrance. Client objective order is 1 → 3 (1938, reply 1) → 2 (six insertion points) → 4 (cover). Classes 26465 and 26464 are the Refuge parts and bomb, templates 111202 and 111201. [Pretty Distraction](https://tabularasa.fandom.com/wiki/Pretty_Distraction) lists no prerequisite, a right-wall backtrack, one or both reliquaries and a return to the hologram. Client 14192 specifies room entry alone.
+
+**ESTIMATE 0.3 for candidate sites only.** The 403 placed entities on 2156 include six Bane road signs (20618), each near a Bane light (10300). There are no matching static supply crates. The default navmesh routes from Hatch to all six failed client knee clearance near (-136.8, 5.3, 1). A separate floor search from Hatch via (-206, 11.97, -75) reached the following points within 3 m of their signs. Each segment passed both ways at 0.6 m lateral clearance. The longest sample step was 0.89 m. These are survey points, pending spawn, line-of-sight and combat checks.
+
+| Sign entity | Nearby floor (X, Y, Z) | Approximate walk from Hatch |
+|---|---|---|
+| 134419591463808 | -312, 10.95, -112 | 490 m |
+| 134419591463817 | -260, 11.49, -170 | 479 m |
+| 134419591463826 | -220, 12.53, -165 | 468 m |
+| 134419591463838 | -284, 18.95, -20 | 501 m |
+| 134419591463856 | -313, 11, -80 | 471 m |
+| 134419591463865 | -224, 10.95, -24 | 429 m |
+
+The map has a static Eloh door at (-113, 11, 56) and projectors at (-127.12, 2.07, 0.81) and (-34.52, 11.01, 55.99). Check these against the hidden room description before choosing the hologram location. There are no placed class 10308 reliquaries.

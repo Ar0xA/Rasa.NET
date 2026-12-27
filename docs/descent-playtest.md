@@ -454,3 +454,28 @@ The harness checked the two lead-ins, offer choices, both directions of follower
 Readiness passed the 1552 route through 942→943. The wider sample now includes Ezekiel, so the earlier terrain warning near Hatch still warrants a local check before adding combat. The 1461 approach to Shaw and 1504 soldier sample remain open. MySQL execution and the full suite remain pending.
 
 All 133 targeted tests passed without skips, including the shared escort, teleporter, usable and provider checks.
+
+## Set 10a · Choosing Sides · World 02500
+
+### Normal play pending
+
+- [ ] 1554. Accept from Ezekiel after 1552. Check one DNA sample appears. Abandon and reaccept. Leave via 943 and the Refuge exit. Travel normally to Howling Maw and inspect the two markers. On separate characters, walk from Gangus Outpost (213) to Sherk and from Moroyo Highlands Post (252) into the Gangus Forward Base bunker to Welling. Check the named officer takes the data. Confirm the other conversation closes and the hidden objective stays hidden. Claim by radio, reconnect and check one reward. Test with and without discovered waypoints.
+
+### Automated verification
+
+The runtime harness tested both choices with a map transfer and reload, missing prerequisite, abandon and reissue, premature claim, wrong officer and reply, and rejection of the other turn-in after reload. A failed reward save followed by retry paid exactly 75,000 XP, 4,800 credits and four stacks. Repeating the claim failed. SQLite 02400 → 02500 → 02400 → 02500 matched across 30 tables, including the original Welling spawn on rollback. Substituting Sherk's package for Welling's failed the independent check.
+
+All 122 targeted regression checks passed without skips, including four-map readiness with the Pools exit exception below. MySQL execution and the full suite remain pending.
+
+The generic route checker treats the alternative officers as consecutive stops and uses the Pools exit (link 71) as the first available arrival on 2051. That exit is within 5.4 m of a Miasma spawn sample. The mission never directs players through it. Separate waypoint paths passed the client floor at 0.6 m lateral clearance with 101 and 140 samples respectively. The largest step was 0.58 m or less and neither approach came within 60 m of a hostile pool after subtracting its radius.
+
+### Assisted runs
+
+Two initial client runs teleported directly to the seeded NPCs. After the location correction, both were repeated from the waypoint approaches on isolated loopback with earlier assisted 1552 saves, level 50, invisibility and immunity. Each accepted at Ezekiel, used GM travel to the waypoint location on 2051 and walked the remaining path without a movement correction.
+
+| Earlier branch | Walk | Elapsed | Saved choice |
+|---|---|---|---|
+| 1553 | 213 to Sherk | 21 s | 1554001 = 1 |
+| 1558 | 252 to Welling | 24 s | 1554001 = 2 |
+
+Each log recorded one officer conversation, one radio completion, one reward and a 4,800 credit increase. The pre/post saves confirmed one rewarded history, no net extra DNA, three fragmentation grenades, one EMP bomb, three cryogenic grenades and three standard med packs. Both objective rows close on delivery. Check how this looks on the real client. XP was checked in the harness.
