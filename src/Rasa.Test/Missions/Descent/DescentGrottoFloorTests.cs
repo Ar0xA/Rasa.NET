@@ -6,6 +6,10 @@ using System.Numerics;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Rasa.ClientData;
+using Rasa.Managers;
+using Rasa.Navigation;
+using Rasa.Structures;
+using Rasa.Structures.World;
 using Rasa.Test.Missions.Ashen;
 using Rasa.Test.Missions.Plateau;
 using Rasa.Test.Missions.Wilderness;
@@ -18,11 +22,13 @@ namespace Rasa.Test.Missions.Descent
     [DoNotParallelize]
     public class DescentGrottoFloorTests
     {
+        private const string Map = "adv_foreas_valverde_plateau_sanctusgrotto";
+
         [TestMethod]
         public void BowersToSouthExcavationHasAWalkableRampInBothDirections()
         {
             using var meshes = new MeshLibrary(F.ClientData(), F.MeshCsv());
-            var geometry = MapGeometry.Load(Path.Combine(F.ClientData(), "maps", "adv_foreas_valverde_plateau_sanctusgrotto"), meshes, 1);
+            var geometry = MapGeometry.Load(Path.Combine(F.ClientData(), "maps", Map), meshes, 1);
             using var h = WildernessRuntimeTestHarness.Create();
             DescentFortVirgilTests.Enter(h);
             PlateauInstanceMaps.LoadMap(h, 1823);
@@ -101,9 +107,170 @@ namespace Rasa.Test.Missions.Descent
 
             // Stop at turns and changes of grade. The straight navmesh route misses
             // the east bend at x 319 and the west step at x 310 on the lower ramp.
+            CheckRoute(geometry, copy, pads, 1002, route,
+                new[] { 1, 4, 7, 8, 9, 12, 15, 18, 19, 23, 34, 37, 38, 42, 43, 44, 54, 56, 61, 64 });
+        }
+
+        [TestMethod]
+        public void BothLandingsReachTheLowerCavesAndOperationsConsole()
+        {
+            using var meshes = new MeshLibrary(F.ClientData(), F.MeshCsv());
+            var geometry = MapGeometry.Load(Path.Combine(F.ClientData(), "maps", Map), meshes, 1);
+            using var h = WildernessRuntimeTestHarness.Create();
+            DescentFortVirgilTests.Enter(h);
+            PlateauInstanceMaps.LoadMap(h, 1823);
+            var copy = PlateauInstanceMaps.ThroughTheDoor(h, 1823);
+            var pads = h.World.TeleporterEntries.AsNoTracking().Where(p => p.MapContextId == 1823 && p.Type == 1).ToArray();
+            var south = pads.Single(p => p.Id == 1003).Position;
+            var north = pads.Single(p => p.Id == 1001).Position;
+
+            // Pass west of the north return trigger, then loop around the pond.
+            // The south end of the landing tunnel stops short of the lower chambers.
+            var caves = new Vector3[]
+            {
+                new(60, 144.97f, -136),
+                new(57.5f, 145.2674f, -87),
+                new(58, 139.90788f, -59),
+                new(59, 139.35646f, -58),
+                new(59, 138.10905f, -56),
+                new(41, 139.41055f, -22),
+                new(39, 140.19377f, -18),
+                new(30, 137.43492f, -10),
+                new(22, 136.4f, -9),
+                new(20, 136.27513f, -4),
+                new(17, 137.48633f, -1),
+                new(5, 137.20497f, 1),
+                new(-5, 139, -2),
+                new(-30, 140.16483f, -17),
+                new(-30, 141.00703f, -18),
+                new(-31, 141.32518f, -19),
+                new(-32, 140.56053f, -19),
+                new(-36, 138.76007f, -22),
+                new(-34, 141.27711f, -38),
+                new(-25, 145.60468f, -45),
+                new(-16, 144.95f, -46),
+                new(-2, 140.89122f, -47),
+                new(1, 141.09872f, -49),
+                new(2, 140.6843f, -50),
+                new(11, 137.28087f, -72),
+                new(7, 137.74509f, -98),
+                new(11, 145, -125),
+                new(13, 142.7231f, -152),
+                new(7, 136.3237f, -175),
+                new(4, 133.09407f, -179),
+                new(-24, 128.3924f, -188),
+                new(-28, 129, -190),
+                new(-14, 130.08698f, -183),
+                new(-14, 130.62161f, -181),
+                new(-15, 131.28008f, -181),
+                new(-17, 129.20264f, -177),
+                new(-18, 128.81528f, -176),
+                new(-18, 129.32425f, -175),
+                new(-21, 129.56252f, -175),
+                new(-22, 129.5183f, -176),
+                new(-23, 129.5183f, -176),
+                new(-24, 129.33113f, -177),
+                new(-25, 129.18112f, -176),
+                new(-37, 128.59937f, -176),
+                new(-53, 129.0649f, -181),
+                new(-58, 129.66556f, -176),
+                new(-59, 129.17451f, -174),
+                new(-52, 124.585266f, -158),
+                new(-54, 122.45488f, -156),
+                new(-57, 119.68044f, -155),
+                new(-58, 119.00442f, -156),
+                new(-61, 113.59999f, -187),
+                new(-65, 113.59999f, -190),
+                new(-68, 113.59999f, -195),
+                new(-57, 117.06332f, -217),
+                new(-55, 116.933014f, -219),
+                new(-52, 117.48365f, -220),
+                new(-35, 121, -221),
+                new(-28, 123.79479f, -223),
+                new(-18, 129.88335f, -240),
+                new(-19, 130.7196f, -242),
+                new(-13, 138, -253),
+            };
+            Assert.IsLessThan(.1f, Vector3.Distance(south, caves[0]));
+            CheckRoute(geometry, copy, pads, 1001, new[] { north, caves[1] }, new[] { 1 });
+            CheckRoute(geometry, copy, pads, 1003, caves, new[] { 25, 33, 34, 37, 46, 47, 48, 50, 60, 61 });
+
+            // The three 10424 monitors lead up to the 10422 console.
+            var climb = new Vector3[]
+            {
+                new(-13, 138, -253),
+                new(-3, 137.64526f, -249.5f),
+                new(-0.5f, 139.03795f, -250.5f),
+                new(-0.5f, 139.6836f, -250),
+                new(0, 140.0752f, -250),
+                new(0, 140.32968f, -249.5f),
+                new(1, 141.06728f, -249.5f),
+                new(1, 141.66649f, -249),
+                new(1, 142.45773f, -248.5f),
+                new(1.5f, 142.51915f, -248.5f),
+                new(2.5f, 143.28217f, -247.5f),
+                new(2.5f, 143.43678f, -247),
+                new(3.5f, 143.3341f, -247),
+                new(3.5f, 144.59277f, -245.5f),
+                new(5.5f, 144.91391f, -245.5f),
+                new(7.5f, 146.87067f, -243),
+                new(10, 146.99695f, -232.5f),
+                new(10.5f, 146.85573f, -232),
+                new(10.5f, 147.0129f, -231.5f),
+                new(11, 146.74281f, -231.5f),
+                new(11.5f, 146.69577f, -231),
+                new(11.5f, 146.81558f, -230.5f),
+                new(12, 146.98222f, -230),
+                new(9.5f, 146.02441f, -223),
+                new(9.5f, 145.5859f, -221),
+                new(10, 145.4f, -219),
+                new(9.5f, 145.35315f, -219),
+                new(10, 145.08f, -212),
+                new(13, 147.63318f, -205),
+                new(21, 150.89246f, -200),
+                new(35, 155.15288f, -198),
+                new(46, 161.39883f, -215),
+                new(45, 162.7196f, -218),
+                new(46, 164.28233f, -220),
+                new(52, 169.77505f, -226),
+                new(53, 170.55772f, -226),
+                new(54, 169.85f, -227.5f),
+                new(57, 169.22478f, -229.5f),
+                new(60, 168.89133f, -228.5f),
+                new(61, 169.77664f, -228.5f),
+                new(61, 169.92749f, -227.5f),
+                new(63, 170.53998f, -226.5f),
+                new(64, 171.29701f, -226.5f),
+                new(64, 172.32968f, -225.5f),
+                new(66, 173.41177f, -225.5f),
+                new(66, 175.3473f, -223.5f),
+                new(67, 174.24515f, -224.5f),
+                new(68, 174.25084f, -224.5f),
+                new(78, 176.74043f, -210.5f),
+                new(77, 176.81546f, -209.5f),
+                new(76, 176.88168f, -205.5f),
+                new(77, 176.87183f, -205.5f),
+                new(77, 177.55234f, -203.5f),
+                new(78, 177.7761f, -201.5f),
+                new(92, 181.11995f, -189.5f),
+                new(93, 181.05745f, -189.5f),
+                new(105, 179.93243f, -177.5f),
+                new(105, 178.80742f, -173.5f),
+                new(115, 178.47928f, -158.5f),
+                new(114, 178.12f, -141.5f),
+            };
+            Assert.AreEqual(caves[^1], climb[0]);
+            Assert.IsLessThan(3f, Vector3.Distance(climb[^1], new Vector3(115.8f, 178.1f, -140.6f)));
+            CheckRoute(geometry, copy, pads, null, climb, new[] { 1, 2, 7, 11, 16, 18, 20, 22, 23, 40, 41, 45, 46, 47, 51, 52, 59 });
+        }
+
+        private static void CheckRoute(MapGeometry geometry, MapChannel copy, TeleporterEntry[] pads,
+            uint? allowedPad, Vector3[] route, int[] stops)
+        {
+            copy.Cover ??= CoverMesh.Read(CoverMesh.PathFor(Path.Combine(F.RepositoryRoot(), "navmesh"), Map));
             var start = 0;
             var samples = new List<Vector3>();
-            foreach (var end in new[] { 1, 4, 7, 8, 9, 12, 15, 18, 19, 23, 34, 37, 38, 42, 43, 44, 54, 56, 61, 64 })
+            foreach (var end in stops)
             {
                 var leg = route[start..(end + 1)];
                 Check(leg);
@@ -117,13 +284,20 @@ namespace Rasa.Test.Missions.Descent
             {
                 var at = samples[i];
                 Assert.IsTrue(F.Clear(near[i], at + Vector3.UnitY * .12f, at + Vector3.UnitY * 2.2f), $"Headroom at {at}");
-                Assert.IsFalse(pads.Any(p => p.Id != 1002 && Vector3.Distance(at, p.Position) < 2), $"Unexpected passage at {at}");
+                Assert.IsFalse(pads.Any(p => p.Id != allowedPad && Vector3.Distance(at, p.Position) < 2), $"Unexpected passage at {at}");
             }
 
             void Check(Vector3[] leg)
             {
+                var first = samples.Count;
                 var error = AshenFixBTests.ClientFloorLine(geometry, leg, leg[^1], halfWidth: .6f, track: samples, rampFoot: true);
                 Assert.IsNull(error, $"{leg[0]} to {leg[^1]}: {error}");
+                for (int i = first + 1; i < samples.Count; i++)
+                {
+                    Assert.IsTrue(MovementChecks.IsSupported(copy, samples[i]), $"No support at {samples[i]}");
+                    Assert.IsFalse(MovementChecks.ThroughGeometry(copy.Cover, samples[i - 1], samples[i]),
+                        $"Server collision from {samples[i - 1]} to {samples[i]}");
+                }
             }
         }
     }

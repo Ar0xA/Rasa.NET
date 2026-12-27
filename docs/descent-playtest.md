@@ -587,3 +587,11 @@ The 02900 to 03000 SQLite upgrade, rollback and reapply matched 30 tables. Indep
 **Assisted playtest.** Pending for this route. Verify actual server movement across the navmesh break and passage acknowledgement. The floor test does not send movement packets.
 
 **Normal playtest.** Pending, including hostile pulls, return travel and death recovery.
+
+## Set 11g — lower tunnel, ascent and recovery
+
+**Automated checks.** 19 targeted tests passed, including both Grotto floor tests, squad transfers, Stalkers and movement checks. The new test connects both lower landings to the same loop and validates the walk in both directions. The southern approach stays at least 2.51 m from the north pad centre (trigger under 2 m). The surveyed route from the lower south pad covers about 699 m to the first monitor and 270 m to the operations console. The floor tests also check server collision and ground support on these walks and the Bowers approach using the Grotto cover mesh. These checks cover geometry only. The last database migration remains 03200.
+
+**Assisted playtest.** Pending for 1771. No movement packets, console interaction or reward claim exercised this batch.
+
+**Normal playtest.** Pending, including combat, the ledge return and recovery after death.
