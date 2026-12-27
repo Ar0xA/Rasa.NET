@@ -1,3 +1,4 @@
+using Rasa.Test.Missions.Ashen;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -19,6 +20,119 @@ namespace Rasa.Test.Missions.Descent
     [TestClass]
     public class DescentInfernoTests
     {
+        private static void PlaceMember(Client member, MapChannel outside, Vector3 position)
+        {
+            CellManager.Instance.RemoveFromWorld(member);
+            member.Player.MapChannel.ClientList.Remove(member);
+            member.Player.MapChannel = member.Player.RuntimeMapChannel = outside;
+            member.Player.MapContextId = 2047;
+            outside.ClientList.Add(member);
+            member.SetWorldPosition(position, 0);
+            CellManager.Instance.AddToWorld(member);
+        }
+
+        [TestMethod]
+        [DataRow(true)]
+        [DataRow(false)]
+        public void TenacityNeedsTheEntireAssaultSarbukAndDockery(bool bossFirst)
+        {
+            using var h = WildernessRuntimeTestHarness.Create();
+            var outside = DescentFortVirgilTests.Enter(h);
+            PlateauInstanceMaps.LoadMap(h, 2163);
+            var member = h.Context.CreateAdditionalClient(81236, manager: h.Manager);
+            member.MissionAreaService = new MissionAreaService(() => h.Manager);
+            member.Player.Race = Race.Human;
+            member.Player.Class = (uint)CharacterClass.Recruit;
+            foreach (var (kind, value) in new[]
+            {
+                (Attributes.Body, 10), (Attributes.Mind, 10), (Attributes.Spirit, 10),
+                (Attributes.Health, 100), (Attributes.Chi, 100), (Attributes.Power, 100),
+                (Attributes.Regen, 0), (Attributes.Armor, 0)
+            })
+                member.Player.Attributes[kind] = new ActorAttributes(kind, value, value, value, 0, 0);
+            var ids = new HashSet<uint> { h.Client.Player.Id, member.Player.Id };
+            h.Maps.SquadFor = _ => new MapChannelManager.SquadMembership(h.Client.Player.Id, ids);
+            var richardson = Npc(outside, 820033);
+            PlaceMember(member, outside, richardson.Position);
+            Assert.IsTrue(h.Manager.AcceptOfferedMission(member, richardson.EntityId, 1528));
+            Accept(h, richardson, 1528);
+            var copy = PlateauInstanceMaps.ThroughTheDoor(h, 2163);
+            h.Client.MissionAreaService.RecordArrival(h.Client);
+            var kayle = Npc(copy, 820036);
+            Assert.IsTrue(h.Maps.EnterMap(member, 2163, kayle.Position, 0));
+            h.Maps.MapLoaded(member);
+            Assert.AreSame(copy, member.Player.MapChannel);
+            member.MissionAreaService.RecordArrival(member);
+            Assert.IsTrue(h.Manager.CompleteOfferedObjective(member, kayle.EntityId, 1528, 2, 1));
+            Assert.IsTrue(h.Manager.CompleteOfferedMission(member, kayle.EntityId, 1528, null));
+            Assert.IsTrue(h.Manager.AcceptOfferedMission(member, kayle.EntityId, 1505));
+            Assert.IsFalse(h.Manager.AcceptOfferedMission(h.Client, kayle.EntityId, 1505));
+            Talk(h, kayle, 1528, 2);
+            W.CompleteAndCheckReward(h, kayle, 1528, null, 75000, 4800);
+            CollectionAssert.AreEqual(new uint[] { 12087, 11967, 12033, 12147 },
+                W.Offer(h, kayle, 1505).SelectableReward.Select(r => r.ItemTemplateId).ToArray());
+            Accept(h, kayle, 1505);
+            var previous = SpawnPoolClearedProgress.Missions;
+            try
+            {
+                SpawnPoolClearedProgress.Missions = () => h.Manager;
+                var dockery = Npc(copy, 820037);
+                PlateauCampResistanceTests.Spawn(copy, 820038, 820039);
+                var enemies = PlateauCampResistanceTests.Living(copy)
+                    .Where(c => c.RuntimeMapChannel == copy && c.SpawnPool?.DbId is 820038 or 820039).ToArray();
+                var boss = enemies.Single(c => c.DbId == 820039);
+                var attackers = enemies.Where(c => c.SpawnPool.DbId == 820038).ToArray();
+                Assert.HasCount(3, attackers);
+                void Defeat(Creature target)
+                {
+                    h.MoveTo(target.Position);
+                    AshenScavengerTests.KillForGood(h, copy, target);
+                    SpawnPoolManager.Instance.SpawnPoolWorker(copy, 0);
+                    h.Drain();
+                }
+
+                if (bossFirst)
+                {
+                    Defeat(boss);
+                    Assert.AreEqual(MissionObjectiveState.Completed, Objective(h, 1505, 3));
+                    Assert.IsTrue(h.Manager.TryAbandon(h.Client, 1505));
+                    Accept(h, kayle, 1505);
+                    Assert.AreEqual(MissionObjectiveState.Completed, Objective(h, 1505, 3));
+                }
+                Defeat(attackers[0]);
+                Defeat(attackers[1]);
+                Assert.AreEqual(MissionObjectiveState.Incomplete, Objective(h, 1505, 1));
+                Defeat(attackers[2]);
+                Assert.AreEqual(MissionObjectiveState.Completed, Objective(h, 1505, 1));
+                W.Reload(h);
+                Assert.AreEqual(MissionObjectiveState.Incomplete, Objective(h, 1505, 2));
+                Assert.IsFalse(h.Client.Player.Missions[1505].Completeable);
+                h.MoveTo(dockery.Position);
+                h.Client.MissionAreaService.RecordAcceptedMovement(h.Client, dockery.Position + new Vector3(7, 0, 0), dockery.Position);
+                Assert.AreEqual(MissionObjectiveState.Completed, Objective(h, 1505, 2));
+                Assert.AreEqual(bossFirst, h.Client.Player.Missions[1505].Completeable);
+                if (!bossFirst)
+                    Defeat(boss);
+                Assert.IsTrue(h.Client.Player.Missions[1505].Completeable);
+                var shared = member.Player.Missions[1505];
+                Assert.AreEqual(MissionObjectiveState.Completed, shared.Objectives[1].State);
+                Assert.AreEqual(MissionObjectiveState.Completed, shared.Objectives[3].State);
+                Assert.IsFalse(shared.Completeable);
+                member.SetWorldPosition(dockery.Position, 0);
+                CellManager.Instance.UpdateVisibility(member);
+                member.MissionAreaService.RecordAcceptedMovement(member, dockery.Position + new Vector3(7, 0, 0), dockery.Position);
+                Assert.IsTrue(shared.Completeable);
+                Assert.IsTrue(h.Manager.CompleteOfferedMission(member, dockery.EntityId, 1505, bossFirst ? 1 : 2));
+                int choice = bossFirst ? 0 : 3;
+                FailedTurnInPaysNothing(h, dockery, 1505, choice);
+                W.CompleteAndCheckReward(h, dockery, 1505, choice, 150000, 7200);
+            }
+            finally
+            {
+                SpawnPoolClearedProgress.Missions = previous;
+            }
+        }
+
         [TestMethod]
         public void RichardsonDispatchesToTheSquadCopyAndKaylePaysOnce()
         {
@@ -91,13 +205,7 @@ namespace Rasa.Test.Missions.Descent
             h.Maps.SquadFor = client => ids.Contains(client.Player.Id)
                 ? new MapChannelManager.SquadMembership(leader.Player.Id, ids)
                 : new MapChannelManager.SquadMembership(client.Player.Id, null);
-            CellManager.Instance.RemoveFromWorld(member);
-            member.Player.MapChannel.ClientList.Remove(member);
-            member.Player.MapChannel = member.Player.RuntimeMapChannel = outside;
-            member.Player.MapContextId = 2047;
-            outside.ClientList.Add(member);
-            member.SetWorldPosition(leader.Player.Position, 0);
-            CellManager.Instance.AddToWorld(member);
+            PlaceMember(member, outside, leader.Player.Position);
 
             void Cross(Client client, uint id, uint reverse, Vector3 approach)
             {

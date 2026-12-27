@@ -328,3 +328,19 @@ A private level 50 bot resumed at Richardson from the 1461 save on a new isolate
 The first two-map readiness run put the entrance marker inside the instance. Explicit map metadata corrected it. The status snapshot now shows the door on 2047 and Kayle on 2163. The harness called the arrival service after the map load, as the real transfer does. It checked independent acceptance, abandonment, retry, wrong dialogue, approach in sub-metre steps, reload, failed save and single payout.
 
 82 targeted checks passed without skips. The 25-mission survey covered 94 walk rows on two maps with no failures. The 1461 approach still lacks a verified route. SQLite upgrade, rollback and reapplication matched 29 tables (25 → 24 → 25 missions). The independent check detected a wrong Kayle package and passed on restoration. MySQL execution and the full suite remain open.
+
+## Set 7c · Tenacity
+
+### Normal client
+
+- [ ] 1505. Finish 1528 and take Tenacity from Kayle in a squad. Reach the lower chamber, clear all three attackers, approach Dockery, defeat Sarbuk and return to Dockery. Check the second player's credit, independent report and choice of one weapon. Check an early boss kill in another copy, return to the entrance and confirm reset.
+
+### Assisted play
+
+Pending. Resume from 1528 in an isolated copy. The harness directly positions actors and forces deaths. It cannot verify combat balance or travel.
+
+### Automated verification
+
+The default navigation path stops between regions at the Eloh corridor. The [route table](descent-inferno-route.csv) gives world X,Y,Z from Kayle to the attackers with shared endpoints repeated at leg boundaries. Each of ten legs was checked both ways against client geometry with 0.6 m lateral clearance. Sampling the entire line without stopping at leg boundaries found a floor gap near (661,-232) and knee obstruction near (516,14) in X,Z. Recheck both in play. The chamber walks between the attackers, Dockery and Sarbuk passed independently.
+
+84 targeted checks passed without skips. Two characters took 1528 and 1505 in the same instance. The non-killer received credit for the attackers and Sarbuk and still had to report independently. Both combat orders, partial clear, early boss clear across reacceptance, reload, failed save, payout retry and all four selection indices passed. The two-map survey checked 98 walk rows with zero failures and one unresolved approach (1461). SQLite upgrade, downgrade to 01700 and reapply matched snapshots across 29 tables. MySQL migration generation was checked without executing a MySQL server.

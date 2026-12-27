@@ -1,6 +1,6 @@
 # Valverde Descent missions: sources (cross-reference)
 
-The 25 missions of the Valverde Descent quest branch, taken from the full mission cross-reference of the 1.16.5.0
+The 26 missions of the Valverde Descent quest branch, taken from the full mission cross-reference of the 1.16.5.0
 client. For each mission: the client text and objectives, the sources found (TaRapedia, TR MMO DB, Ellatha,
 Ten Ton Hammer, archived fan and official pages, patch notes) and a rebuild summary with the source of each
 value. Values without a source are marked ESTIMATE. "This PR" rows (where present) show the data this PR adds.
@@ -9,7 +9,7 @@ Playtest status and the deviations from the original game: `docs/descent-playtes
 
 | Zone | Missions |
 | --- | ---: |
-| Descent | 25 |
+| Descent | 26 |
 
 ## Descent
 
@@ -481,6 +481,36 @@ Client conversations 13349, 13406, 13354, 13357 and 13360 locate this mission at
 - **This PR:** revision `descent_1_16_5`, level 46, solo, category 10000050 (Battlefield (Descent))
   - reward: 60000 XP; 3450 credits; choose 1 of: Mech Armor Legs, Graviton Armor Gloves, Stealth Armor Legs, Bio Armor Helmet
 
+### 1505 — Tenacity
+
+
+- **Instance mentioned:** Outpost Inferno — the name appears in the client mission text or the TaRapedia page; not shown to happen there (ESTIMATE)
+- **Rebuild summary:**
+  - level: 45 — source: this PR's World data (`mission_content_definition` / `mission_reward_*`); 45 — source: [TR MMO DB quest list](https://web.archive.org/web/20120731172426/http://tr.mmodb.com/quests/startingzone-descent/)
+  - level ESTIMATE from zone: the Descent zone level range is 46-48 — source: [Ellatha map: Descent](https://www.ellatha.com/tr/mapsview.asp?key=Valverde+Descent) (a zone range, not this mission's own level)
+  - level ESTIMATE from zone: most Descent missions are level 45–47 (median 46, 10th–90th percentile) — derived from 35 missions in this file with a sourced level
+  - reward: 150000 XP; 7200 credits; choose 1 of: Laser Cannon, Incendiary Shotgun, Pulse Chaingun, Cryogenic Injector Gun — source: this PR's World data (`mission_content_definition` / `mission_reward_*`)
+  - reward: 150000 XP; 7200 credits; Animatics Laser Cannon; Shinobi Incendiary Shotgun; ChiTech Pulse Chaingun; AccuMax Cryogenic Injector Gun — source: [TaRapedia](https://tabularasa.fandom.com/wiki/Tenacity)
+  - reward: 7200 (the page gives no unit; probably credits — ESTIMATE) — source: [TR MMO DB quest series list](https://web.archive.org/web/20120731163711/http://tr.mmodb.com/quests/seriesname-inferno_at_the_outpost/)
+  - drops / mission items: not found (not critical, or not a collect mission)
+  - location: zone Descent only
+- **Client:** Outpost Inferno has been overrun by the Bane, and Captain Kayle has asked for your help to take it back. The Outpost has a secret: it was built around an Eloh artifact. Somehow the Bane learned of its secret and attacked the Outpost yesterday. The man in charge here, Major Dockery, and his troops …
+  - objectives (client): Take back the Outpost — Find the holdout near the Eloh artifact, and help Major Dockery's soldiers defeat the Bane and take back control of this area.; Report to Major Dockery — Find and report to Major Dockery.; Defeat Hunter Lord Sarbuk
+- **This PR:** revision `descent_1_16_5`, level 45, solo, category 10000050 (Battlefield (Descent)), giver Captain Marcus Kayle → Major Dockery
+  - reward: 150000 XP; 7200 credits; choose 1 of: Laser Cannon, Incendiary Shotgun, Pulse Chaingun, Cryogenic Injector Gun
+  - prerequisites: Requires completed mission 1528
+- **TaRapedia** [Tenacity](https://tabularasa.fandom.com/wiki/Tenacity) [stub]: giver: Captain Marcus Kayle; at: Outpost Inferno; zone: Descent; requires: Inferno at the Outpost; XP: 150000; credits: 7200; items: Animatics Laser Cannon; Shinobi Incendiary Shotgun; ChiTech Pulse Chaingun; AccuMax Cryogenic Injector Gun
+  - overview: Outpost Inferno has been overrun by the Bane, and Captain Kayle has asked for your help to take it back. The Outpost has a secret: it was built around an Eloh artifact. Somehow the Bane learned of its secret and attacked the Outpost yesterday. The man in charge here, Major Dockery, and his troops …
+  - objectives: • Take back the Outpost • Report to Major Dockery • Defeat Hunter Lord Sarbuk
+- **TaRapedia mission list** [Outpost Inferno mission list](https://tabularasa.fandom.com/wiki/Outpost_Inferno_mission_list): zone Descent, given by Captain Marcus Kayle
+- **TR MMO DB quest series** [Inferno At The Outpost](https://web.archive.org/web/20120731163711/http://tr.mmodb.com/quests/seriesname-inferno_at_the_outpost/): Inferno At The Outpost (level 45, reward 4800) → Tenacity (level 45, reward 7200) (series order as listed on the page; reward unit not stated)
+- **TR MMO DB NPC** [Captain Marcus Kayle](https://web.archive.org/web/20081121082559/http://tr.mmodb.com/bestiary/captain-marcus-kayle-765.php): Quest NPC, location Outpost Inferno, zone Descent (starts this quest)
+
+- **Chain** (explicit prerequisite links): Inferno at the Outpost chain (4 missions), step 2
+  - Requires: Inferno at the Outpost (id 1528) — source: [TaRapedia](https://tabularasa.fandom.com/wiki/Inferno_at_the_Outpost), [TaRapedia](https://tabularasa.fandom.com/wiki/Tenacity), this PR's World data (`mission_content_definition` / `mission_reward_*`)
+- **TR MMO DB quest series:** "Inferno At The Outpost", row 2 of 2 ([list](https://web.archive.org/web/20120731163711/http://tr.mmodb.com/quests/seriesname-inferno_at_the_outpost/)). The row order is an ESTIMATE of the play order. The list does not say which mission unlocks which.
+- **Requires an instance mission:** Inferno at the Outpost (1528) — source: the chain links above
+
 ### 1528 — Inferno at the Outpost [instance]
 
 
@@ -508,7 +538,7 @@ Client conversations 13349, 13406, 13354, 13357 and 13360 locate this mission at
 - **TR MMO DB NPC** [Captain Marcus Kayle](https://web.archive.org/web/20081121082559/http://tr.mmodb.com/bestiary/captain-marcus-kayle-765.php): Quest NPC, location Outpost Inferno, zone Descent (related to this quest)
 
 - **Chain** (explicit prerequisite links): Inferno at the Outpost chain (4 missions), step 1
-  - Leads to: Tenacity (id 1505) — source: [TaRapedia](https://tabularasa.fandom.com/wiki/Inferno_at_the_Outpost), [TaRapedia](https://tabularasa.fandom.com/wiki/Tenacity)
+  - Leads to: Tenacity (id 1505) — source: [TaRapedia](https://tabularasa.fandom.com/wiki/Inferno_at_the_Outpost), [TaRapedia](https://tabularasa.fandom.com/wiki/Tenacity), this PR's World data (`mission_content_definition` / `mission_reward_*`)
   - Leads to: Interception (Descent) — source: [TaRapedia](https://tabularasa.fandom.com/wiki/Interception_%28Descent%29)
 - **TR MMO DB quest series:** "Inferno At The Outpost", row 1 of 2 ([list](https://web.archive.org/web/20120731163711/http://tr.mmodb.com/quests/seriesname-inferno_at_the_outpost/)). The row order is an ESTIMATE of the play order. The list does not say which mission unlocks which.
 
