@@ -116,6 +116,11 @@ namespace Rasa.Test.Missions.Descent
             Assert.AreEqual(1L, Count("mission_trigger WHERE mission_id=1563 AND subject_id=820029 AND counter_id=0 AND target_value=15"));
             Assert.AreEqual(3L, Count("spawnpool WHERE id BETWEEN 820029 AND 820031 AND creature_1_Id=820029"));
             Assert.AreEqual(6L, Count("spawnpool_patrol WHERE pool_id BETWEEN 820029 AND 820031"));
+            Assert.AreEqual(4L, Count("teleporter WHERE id BETWEEN 1000 AND 1003 AND map_context_id=1823 AND type=1 AND class_id=29648"));
+            Assert.AreEqual(4L, Count("local_teleporter_link WHERE (from_teleporter_id IN (1000,1002) AND to_teleporter_id=from_teleporter_id+1) OR (from_teleporter_id IN (1001,1003) AND to_teleporter_id=from_teleporter_id-1)"));
+            migrator.Migrate("20271227003100_Descent_stalkers");
+            Assert.AreEqual(0L, Count("local_teleporter_link WHERE from_teleporter_id BETWEEN 1000 AND 1003 OR to_teleporter_id BETWEEN 1000 AND 1003"));
+            Assert.AreEqual(0L, Count("teleporter WHERE id BETWEEN 1000 AND 1003"));
             Assert.AreEqual(2L, Count("spawnpool WHERE id IN (820048,820049) AND map_context_id=1823 AND mode=2 AND creature_1_Id=820048 AND creature_2_Id=id+1"));
             migrator.Migrate("20271227003000_Descent_ford");
             Assert.AreEqual(0L, Count("spawnpool WHERE id IN (820048,820049)"));

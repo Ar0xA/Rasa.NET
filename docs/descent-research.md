@@ -650,3 +650,11 @@ A 1 m stacked floor survey showed that the nearest navigable surface can be belo
 | 60, 145.00, -87 | 13.27–13.74 | 0.80 |
 
 All 75 vertical rays hit with terrain included. All 75 cleared 50 m with only the object geometry. The last two bytes of each of 15,851 terrain samples in x -30 through 100 and z -160 through -40 were zero, so those bytes do not distinguish a hole here. These are candidate landings only. Check client terrain masking, walkable upper approaches, lower connectivity to the hive and recovery before selecting a transfer. No terrain cuts were applied.
+
+### Set 11e — two excavation passages
+
+Client objective 17709 refers to multiple openings. The archived [Sanctus Grotto walkthrough](https://web.archive.org/web/20080723153725/http://tabularasavault.ign.com/wiki/index.php/Sanctus_Grotto) places the nest offer after dropping into the caves. Further web searches did not locate reliable shaft coordinates or a retail recovery mechanic.
+
+The upper surfaces at x 60, z -87 and -136 connect to the valley machines in region 165. The lower floors both connect to region 311, with a walkable passage between them. The third candidate at (-13, 152.76, -85) belongs to 165 and the surface above it snaps down by 6.7 m. Exclude that site. Region 311 alone does not reach any of the four console candidates. The nearest sampled polygon centres between 311 and 329 are about 2.9 m apart near (43, 138, -17). Check the pond and tunnel there before inferring a connection.
+
+**ESTIMATE 0.3** Use local pads 1000 ↔ 1001 at (60, 158.75, -87) and (60, 145, -87), and 1002 ↔ 1003 at (60, 158.88, -136) and (60, 144.97, -136). These follow the Refuge passage precedent. Keep both return paths available for recovery, including after abandonment. This substitutes a transfer for a fall where extracted terrain covers the tunnel. It does not establish retail jump mechanics. Neither pad grants mission credit by itself.

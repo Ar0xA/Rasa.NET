@@ -58,6 +58,29 @@ namespace Rasa.Test.Missions.Descent
             Assert.AreSame(copy, h.Client.Player.MapChannel);
         }
 
+        [TestMethod]
+        public void BothGrottoShaftsReachTheSameTunnelAndAllowRecoveryBeforeAcceptance()
+        {
+            using var h = WildernessRuntimeTestHarness.Create();
+            DescentFortVirgilTests.Enter(h);
+            PlateauInstanceMaps.LoadMap(h, 1823);
+            var copy = PlateauInstanceMaps.ThroughTheDoor(h, 1823);
+            Assert.IsTrue(copy.IsSquadInstance);
+            var (Walk, Ride) = LoadPassages(h, copy, 1000, 1003);
+            var valley = new Vector3(140, 163.44f, -75);
+            h.MoveTo(valley);
+            Ride(1000, 1001);
+            Ride(1003, 1002);
+            Walk(valley);
+            Ride(1002, 1003);
+            Ride(1001, 1000);
+            Walk(new Vector3(60, 159, -111));
+            Assert.IsNull(h.Client.PendingTransfer);
+            Assert.AreSame(copy, h.Client.Player.MapChannel);
+            Assert.IsFalse(h.Client.Player.Missions.ContainsKey(1771));
+            Assert.IsFalse(copy.StalkersReprogrammed);
+        }
+
         private static (Action<Vector3> Walk, Action<uint, uint> Ride) LoadPassages(
             WildernessRuntimeTestHarness h, MapChannel map, uint first, uint last)
         {

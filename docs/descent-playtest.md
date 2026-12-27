@@ -569,3 +569,13 @@ The 02900 to 03000 SQLite upgrade, rollback and reapply matched 30 tables. Indep
 **Assisted playtest.** Pending. The test simulates claim state and does not issue a reward.
 
 **Normal playtest.** Pending. The three candidate shafts have terrain overhead in the extracted geometry.
+
+## Set 11e — excavation shafts (03200)
+
+**Automated checks.** 102 targeted tests passed plus the ramp probe and five-map readiness. The squad test entered each upper passage in turn, walked the lower tunnel and returned through the opposite shaft. All four transfers stayed in the same copy without immediate bounce or a 1771 assignment. SQLite passed 03100 → 03200 → 03100 → 03200 over 30 tables with quick_check. A deliberately crossed upper link failed verification. The existing 1461 and 1554 undeclared legs and 1504 proximity risk remain. MySQL and full-suite checks are pending.
+
+**Client floor.** All four sites passed 49 samples each with 3 m overhead clearance. The lower tunnel, upper walk between shafts and valley (140, 163.44, -75) to south shaft passed both ways at 0.6 m half-width. The direct north return clipped a knee near (127, 162, -69). Use the south route for now. Navmesh movement alone missed this obstruction. The Bowers approach and valley exit also failed direct floor checks. The x 312 ramp has stacked surfaces at z -47.5 (171.08 and 163.47 m) and a second step near -38. No end-to-end route is verified yet.
+
+**Assisted playtest.** Pending for 1771. The automated test starts in the valley.
+
+**Normal playtest.** Pending for 1771, including combat, recovery and the actual client transfer.
