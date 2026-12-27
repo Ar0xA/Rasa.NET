@@ -28,7 +28,7 @@ namespace Rasa.Test.Missions.Descent
             return PlateauInstanceMaps.ThroughTheDoor(h, 2156);
         }
 
-        private static void CompleteLeadIn(WildernessRuntimeTestHarness h, Client client, uint prior)
+        internal static void CompleteLeadIn(WildernessRuntimeTestHarness h, Client client, uint prior)
         {
             using var unit = h.CreateChar();
             unit.ExecuteTransaction(() => unit.CharacterMissions.Runtime.Add(new CharacterMissionHistoryEntry

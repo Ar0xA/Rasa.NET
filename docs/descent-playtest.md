@@ -511,3 +511,17 @@ The wave harness supplied simulated 1556 journal states on a real squad copy. Wi
 Both exact spawn points passed the client floor and navmesh checks. All 21 and 11 walkable 8 m rays respectively had clear sight at 1.5 m. SQLite upgrade from 02600, rollback and reapply matched 30 tables. The independent check rejected a deliberate change to automatic spawning. The four-map readiness report still covers 34 enabled missions. No assisted or normal 1556 completion is claimed.
 
 All 204 targeted regression checks passed without skips. The five follow-up checks included the expanded leave and re-entry case, Hatch visibility and the six site surveys. MySQL execution and the full suite remain pending.
+
+## Set 10c · Holding Point · World 02800
+
+**Automated checks.** The harness completed 1556 with public Hatch after 1552 and with the escort during 1552. It checked the prerequisite, wrong use argument, early dialogue, sample count, duplicate uses, reloads during both item stages, cover boundary, six final blast states, failed turn-in and retry, and the first and fourth weapon choices. Two squad members shared both soldiers. One could neither open nor get credit from the other's crate. Abandon removed only the owner's items and objects. The last abandonment withdrew the soldiers. Reacceptance restored fresh crates, one reference sample and both soldiers.
+
+The SQLite 02700 to 02800 upgrade, rollback and reapply matched all 30 tracked tables. The independent check rejected a deliberate substitution of package 1940 for 1938. The refreshed cross-reference covers 35 missions.
+
+**Walking checks.** Continuous sampling flagged knee-height obstructions on all six tunnel branches. The four-map readiness rerun checked each surveyed waypoint to the next in both directions with 0.6 m half-width and the ramp-floor checks enabled. All 489 branch segments and both approach segments passed. Adjacent branch endpoints coincide horizontally. The cover approach splits near (-178, 12, -66). This establishes a segmented route. Continuous movement, combat and visibility of the final effects in the game client still need testing. Neither object class supplies an independent client state chain. The earlier 1461 and 1554 route gaps and 1504 proximity risk remain.
+
+**Regression run.** 131 of 132 targeted checks passed on the first run, with no skips. The only failure was the continuous route check described above. The separate readiness rerun passed with the segmented routes. MySQL execution and the full suite are pending.
+
+**Assisted playtest.** In an isolated loopback copy, a post-1552 character took the public Hatch offer and completed 1556 in 3m09s using invisibility, immunity and 16 GM jumps. The bot used argument 1 on six crates and six charges, spoke to Hatch, walked across the cover boundary and claimed choice three. Packet checks confirmed counter slot 0 from one through six in each stage, objective order 1, 3, 2, 4 and single completion and reward calls. The credit change was 9,600. Saved history and inventory showed one reward, a Leech Gun (115842), and no net mission items.
+
+**Normal playtest.** Pending. The assisted run bypassed combat and most travel.

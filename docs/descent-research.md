@@ -582,7 +582,7 @@ The four consecutive World templates 115840–115843 match the [Holding Point we
 
 [Holding Point](https://tabularasa.fandom.com/wiki/Holding_Point) describes repeated Bane waves, returning to the instance entrance, and six detonators. [An archived patch report](https://www.engadget.com/2007-10-27-tabula-rasa-goes-on-the-patch.html) documents a trapped-player bug after leaving cover. Keep the route out of the tunnels traversable during and after the blasts. The client calls for cover on objective 4. No source established the number of enemies, exact locations, refill timer or XP.
 
-**ESTIMATE 0.3** Migration 02700 stages two scripted pools, each with a level 46 Thrax Soldier (820018), at (-269, 12, -112) and (-224, 12.15, -64). The six signs are too close for six separate groups at 60 m spacing. Use the existing Descent 30-second refill. The two junctions are 65.8 m apart. Only a squad copy with a local active 1556 player still needing cover can run the waves. After the last player takes cover or leaves, surviving soldiers withdraw without a kill. The script leaves corpses and earned loot in place. The mission definition is still pending.
+**ESTIMATE 0.3** Migration 02700 stages two scripted pools, each with a level 46 Thrax Soldier (820018), at (-269, 12, -112) and (-224, 12.15, -64). The six signs are too close for six separate groups at 60 m spacing. Use the existing Descent 30-second refill. The two junctions are 65.8 m apart. Only a squad copy with a local active 1556 player still needing cover can run the waves. After the last player takes cover or leaves, surviving soldiers withdraw without a kill. The script leaves corpses and earned loot in place. Migration 02800 binds these pools to the assignment.
 
 **Route exception.** Four branches deliberately cross combat range. The nearest distances for the routes to signs ending 808, 817, 826, 838, 856 and 865 are 2.1, 20.2, 21.1, 1.0, 11.0 and 1.0 m respectively. The common path ends 21.1 m from the nearer junction. These are combat approaches. The surveyed interaction endpoints are at least 40 m from a wave spawn. The walked routes for 1552 and 1557 clear the new pools by over 100 m. Use the flat area around (-182, 12, -64) as a candidate for cover, over 40 m from either pool. Check all six final use positions and real combat before marking a normal pass.
 
@@ -598,3 +598,11 @@ The four consecutive World templates 115840–115843 match the [Holding Point we
 | 838 | -285, 18.96, -19 |
 | 856 | -311, 11, -80 |
 | 865 | -223, 10.96, -23 |
+
+### Set 10c · Holding Point (1556) in 02800
+
+Client 14106–14110 and objective text 14226–14228, 14241–14246 and 14259–14260 give the order 1, 3, 2, 4. Hatch takes the components on package 1938, reply 1. The native item classes are 26465 and 26464. The [archived series index](https://web.archive.org/web/20120731162020/http://tr.mmodb.com/quests/seriesname-into_the_refuge/) lists level 45. The [mission page](https://tabularasa.fandom.com/wiki/Holding_Point) supplies 9,600 credits and four prototype weapon choices but no XP. A further walkthrough search found no stronger payout evidence.
+
+**ESTIMATE 0.3** Use 280,000 XP from nearby Descent mission 1563 with a comparable 9,400-credit payout. Use the consecutive prototype templates 115840–115843. The wiki calls the level 45 sonic weapon an RPG launcher. Client class 27968 calls it a Sonic Grenade Launcher. The damage type, level band, quality and adjacent three matches support this interpretation. Use 111202 for Hatch's sample and six finds, then 111201 for six detonators. Return all seven parts together. This keeps the sample available for comparison without letting it substitute for a site.
+
+**ESTIMATE 0.3** Use the six positions above for personal crates (200 to 201) and then charges (113 to 114 to 115). The waves are shared. Each player takes cover within a 5 m radius and 3 m vertical tolerance at (-182, 12, -64). Trigger all six blasts together and leave the exit open. Both the public Hatch and the escort can offer and receive the mission under the race condition above.

@@ -11,8 +11,8 @@ namespace Rasa.Test.Missions.Descent
     [TestClass]
     public class DescentMissionTests
     {
-        internal static readonly uint[] MissionIds = { 1348, 1351, 1359, 1405, 1406, 1461, 1462, 1463, 1464, 1465, 1466, 1467, 1468, 1470, 1471, 1488, 1489, 1490, 1496, 1502, 1503, 1504, 1505, 1528, 1539, 1542, 1550, 1552, 1553, 1554, 1557, 1558, 1561, 1563 };
-        internal const int Indicators = 85;
+        internal static readonly uint[] MissionIds = { 1348, 1351, 1359, 1405, 1406, 1461, 1462, 1463, 1464, 1465, 1466, 1467, 1468, 1470, 1471, 1488, 1489, 1490, 1496, 1502, 1503, 1504, 1505, 1528, 1539, 1542, 1550, 1552, 1553, 1554, 1556, 1557, 1558, 1561, 1563 };
+        internal const int Indicators = 99;
         private const string Revision = "descent_1_16_5";
 
         [TestMethod]
@@ -29,16 +29,16 @@ namespace Rasa.Test.Missions.Descent
             {
                 Assert.IsTrue(h.Manager.LoadedMissions[d.MissionId].IsOperational);
                 Assert.AreEqual<uint?>(10000050, d.CategoryId);
-                Assert.AreEqual<uint?>(d.MissionId switch { 1405 => 820011U, 1406 => 820001U, 1461 => 820024U, 1552 => 820043U, 1557 => 820045U, 1554 => 820044U, 1553 => 510155U, 1558 => 510156U, 1502 => 820042U, 1503 => 820040U, 1504 => 820041U, 1505 => 820036U, 1528 => 820033U, 1462 => 820013U, 1463 => 820016U, 1464 => 820001U, 1465 => 820017U, 1466 => 510153U, 1467 => 820023U, 1468 => 820024U, 1470 => 820021U, 1471 => 510155U, 1488 or 1550 => 510158U, 1563 => 510158U, 1561 => 510156U, 1489 or 1490 or 1496 => null, 1539 or 1542 => 820002U, _ => 820007U }, d.GiverId);
-                Assert.AreEqual<uint?>(d.MissionId switch { 1405 => 820011U, 1406 => 820001U, 1461 => 820033U, 1552 => 820044U, 1557 => 820045U, 1553 or 1558 => 820043U, 1502 => 820042U, 1503 => 820041U, 1504 or 1505 => 820037U, 1528 => 820036U, 1462 => 820013U, 1463 => 820016U, 1464 or 1554 => null, 1465 => 510156U, 1466 => 510155U, 1467 => 820023U, 1468 => 820024U, 1470 => 510158U, 1471 => 510155U, 1488 or 1550 => null, 1563 => 510158U, 1561 => 510156U, 1489 or 1490 => 820022U, 1496 => 820001U, 1539 or 1542 => 820002U, 1351 => 820010U, _ => 820007U }, d.ReceiverId);
-                Assert.AreEqual<uint?>(d.MissionId switch { 1348 => 10992U, 1351 => 11040U, 1359 => 11178U, 1405 => 12086U, 1406 => 12091U, 1461 => 13010U, 1462 => 13023U, 1463 => 13028U, 1464 => 13033U, 1465 => 13038U, 1466 => 13043U, 1467 => 13048U, 1468 => 13053U, 1470 => 13067U, 1471 => 13072U, 1488 => 13287U, 1489 => 13301U, 1490 => 13306U, 1552 => 14086U, 1557 => 14111U, 1554 => 14096U, 1553 => 14091U, 1558 => 14133U, 1550 => 14034U, 1496 => 13347U, 1502 => 13415U, 1503 => 13423U, 1504 => 13430U, 1505 => 13435U, 1528 => 13635U, 1539 => 13894U, 1561 => 14181U, 1563 => 14261U, _ => 13952U }, d.ClientNameTextId);
+                Assert.AreEqual<uint?>(d.MissionId switch { 1405 => 820011U, 1406 => 820001U, 1461 => 820024U, 1552 or 1556 => 820043U, 1557 => 820045U, 1554 => 820044U, 1553 => 510155U, 1558 => 510156U, 1502 => 820042U, 1503 => 820040U, 1504 => 820041U, 1505 => 820036U, 1528 => 820033U, 1462 => 820013U, 1463 => 820016U, 1464 => 820001U, 1465 => 820017U, 1466 => 510153U, 1467 => 820023U, 1468 => 820024U, 1470 => 820021U, 1471 => 510155U, 1488 or 1550 => 510158U, 1563 => 510158U, 1561 => 510156U, 1489 or 1490 or 1496 => null, 1539 or 1542 => 820002U, _ => 820007U }, d.GiverId);
+                Assert.AreEqual<uint?>(d.MissionId switch { 1405 => 820011U, 1406 => 820001U, 1461 => 820033U, 1552 => 820044U, 1557 => 820045U, 1553 or 1556 or 1558 => 820043U, 1502 => 820042U, 1503 => 820041U, 1504 or 1505 => 820037U, 1528 => 820036U, 1462 => 820013U, 1463 => 820016U, 1464 or 1554 => null, 1465 => 510156U, 1466 => 510155U, 1467 => 820023U, 1468 => 820024U, 1470 => 510158U, 1471 => 510155U, 1488 or 1550 => null, 1563 => 510158U, 1561 => 510156U, 1489 or 1490 => 820022U, 1496 => 820001U, 1539 or 1542 => 820002U, 1351 => 820010U, _ => 820007U }, d.ReceiverId);
+                Assert.AreEqual<uint?>(d.MissionId switch { 1348 => 10992U, 1351 => 11040U, 1359 => 11178U, 1405 => 12086U, 1406 => 12091U, 1461 => 13010U, 1462 => 13023U, 1463 => 13028U, 1464 => 13033U, 1465 => 13038U, 1466 => 13043U, 1467 => 13048U, 1468 => 13053U, 1470 => 13067U, 1471 => 13072U, 1488 => 13287U, 1489 => 13301U, 1490 => 13306U, 1552 => 14086U, 1556 => 14106U, 1557 => 14111U, 1554 => 14096U, 1553 => 14091U, 1558 => 14133U, 1550 => 14034U, 1496 => 13347U, 1502 => 13415U, 1503 => 13423U, 1504 => 13430U, 1505 => 13435U, 1528 => 13635U, 1539 => 13894U, 1561 => 14181U, 1563 => 14261U, _ => 13952U }, d.ClientNameTextId);
             }
             var steps = h.World.MissionObjectiveDefinitionEntries.AsNoTracking().Where(o => o.ContentRevision == Revision)
                 .OrderBy(o => o.MissionId).ThenBy(o => o.ObjectiveId).ToArray();
             CollectionAssert.AreEqual(new uint[] { 11002,11004,11019,11021,11027,11032,11029,
                 11102,11107,11129,13412,11129,11318,11320,11322,12251,13215,13218,13021,13018,17597,17599,13208,13211,13950,13950,
                 14146,14158,14152,14168,13371,13376,13163,13099,13101,13103,13105,13229,14219,13292,13295,13298,14116,14127,
-                13352,13355,13358,13404,13420,13668,13670,13672,13428,13827,13440,13615,13633,13640,13642,13944,13947,14212,14214,14217,14039,14042,14045,14204,14269,14275,14277,14279,14192,14192,14272,14189,14186,14266 },
+                13352,13355,13358,13404,13420,13668,13670,13672,13428,13827,13440,13615,13633,13640,13642,13944,13947,14212,14214,14217,14039,14042,14045,14204,14269,14275,14277,14279,14226,14244,14241,14259,14192,14192,14272,14189,14186,14266 },
                 steps.Select(o => (uint)o.ClientNameTextId).ToArray());
             foreach (var step in steps)
                 Assert.AreEqual(step.ClientNameTextId + 1, step.ClientBodyTextId);
@@ -116,6 +116,10 @@ namespace Rasa.Test.Missions.Descent
             Assert.AreEqual(1L, Count("mission_trigger WHERE mission_id=1563 AND subject_id=820029 AND counter_id=0 AND target_value=15"));
             Assert.AreEqual(3L, Count("spawnpool WHERE id BETWEEN 820029 AND 820031 AND creature_1_Id=820029"));
             Assert.AreEqual(6L, Count("spawnpool_patrol WHERE pool_id BETWEEN 820029 AND 820031"));
+            Assert.AreEqual(12L, Count("mission_trigger WHERE mission_id=1556 AND target_value=6"));
+            Assert.AreEqual(1L, Count("mission_trigger WHERE mission_id=1556 AND npc_package_id=1938 AND player_flag_id=1"));
+            migrator.Migrate("20271227002700_Descent_waves");
+            Assert.AreEqual(0L, Count("mission_content_definition WHERE mission_id=1556"));
             Assert.AreEqual(2L, Count("spawnpool WHERE id IN (820046,820047) AND mode=2 AND creature_1_Id=820018 AND map_context_id=2156 AND respown_time=300"));
             migrator.Migrate("20271227002600_Descent_distraction");
             Assert.AreEqual(0L, Count("spawnpool WHERE id IN (820046,820047)"));
