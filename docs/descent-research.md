@@ -132,14 +132,35 @@ On the scratch World, a test with substitute contacts exercised both transitions
 
 **ESTIMATE** 0.3 use Cannell (-327, 737.24, -619), Sara (-282, 737.2, -655), Bernstein (-351.6, 737.8, -663.6) and Murray (-347.44, 714.60, -694.44). Client-floor probes passed between these points on their respective floors. Reject (-333, 714, -693) for Murray because it has no walkable surface. The two regions connect via hub 384 → 363. If the follower cannot traverse, replace the personal actor at the destination using the AbyssTampeiiV1 escort pattern.
 
-The landing pad sits at about Y 737.66. A one-meter floor grid around 266 shows a drop near (-345, -600) in X/Z. Verify in the real client before fixing the trigger. Prototype a TransferIntent back to the pad as in MarshesRetreadArenaV1. The arrival point in 1359 might mean the dropship or the wormhole. Check both in the client before choosing.
+The landing pad sits at about Y 737.66. The initial floor grid near (-345, -600) stopped at Y 740. A higher probe and client movement found rock blocking the apparent drop. The client stood at Y 737.49 near (-335, -611) and peaked at 739.50 during a jump. The arrival point in 1359 might mean the dropship or the wormhole. Check both in the client before choosing.
 
 ### Set 2 implementation decisions
 
-**ESTIMATE** 0.3 use level 46 and the 1340 armor choices throughout. 1351 pays 90000 XP and 5100 credits for an escort between the two floors. 1348 and 1359 each pay 60000 XP and 3450 credits as in 1496. A third jump adds another 3450 credits. Contact models use the seeded Fort officers. The reconstructed telechute volume is below the walking surface near the measured drop. It returns the player to Cannell's side of the pad. Both early exits qualify for the next initiation. The hidden outcome on 6 prevents claiming a reward while another jump is pending. The 1359 first stop uses the dropship arrival from Cannell's preceding briefing. No Descent-specific named indicators matched the contacts in missionobjectiveindicatorlanguage.
+**ESTIMATE** 0.3 use level 46 and the 1340 armor choices throughout. 1351 pays 90000 XP and 5100 credits for an escort between the two floors. 1348 and 1359 each pay 60000 XP and 3450 credits as in 1496. A third jump adds another 3450 credits. Contact models use the seeded Fort officers. Migration 20271227000300_Descent_club_routes supersedes the first fall trigger. It checks Y 738.25 to 741.75 within 4 m of (-335, -611) and moves the three jump markers to the lip. This detects a jump in place as well as a running leap. It returns the player to Cannell's side of the pad. Both early exits qualify for the next initiation. The hidden outcome on 6 prevents claiming a reward while another jump is pending. The 1359 first stop uses the dropship arrival from Cannell's preceding briefing. No Descent-specific named indicators matched the contacts in missionobjectiveindicatorlanguage.
+
+**ESTIMATE** 0.3 use a personal escort handoff through the Connection Hub. The player reached the tunnel while Sara remained at Y 737. After distraction, hidden step 1001 watches the lower exit near (-328, 714, -653). Sequence 23 removes the upper follower and starts the tunnel follower at (-324, 714, -648). Arrival removes either follower. The client observed Sara descend to Y 710 and climb to Murray at Y 714.5.
+
+**ESTIMATE** 0.3 use a 3 m radius for the first 1359 site and its marker. The telechute returns to (-330, 737.49, -619), only 5.1 m from the landing pad marker. MissionAreaService requires movement from outside to inside. The original 6 m circle missed the first approach after accepting there. Leaving and re-entering gave credit. The other sites retain 6 m.
 
 ## Set 3 leads
 
 - 1406 texts 12092 and 12093 disagree on Lake versus Falls. Daro (9545, package 1656) asks for help in 13217 before returning the find to Montefell. Check the relationship to the other digs. **ESTIMATE** 0.3 the Phi Sensitive Artifact (class 26387, template 111140) matches the Phi resonators in the offer. Check package 25710/97550 too.
 - 1462 report to Albert Corman (9688, package 1772). 13210 describes a woman to escort, name 9689. The destination is Fortuna Village. The seeded Fortuna Corman 510156 is at Mal Dys. Do not equate the NPC and village solely by name.
 - 1463 return ten shards to Yardley (9543). 13030 locates them in abandoned artifact kits. Class 26449 maps to 111192. 1405 instead cites theft by Light Benders near a peripheral dig. **ESTIMATE** 0.3 use ten looted pieces 25791/110826 if the item and zone checks agree. The web searches for the titles and Daro yielded no reliable new attribution.
+
+### Set 3 identity and terrain checks
+
+The internal class names in 1.16.5.0 generated/client/entityclass resolve two uncertainties left by the English labels. World itemtemplate_itemclass supplies the template mapping.
+
+| Mission | Client key | Client name | Template | Interpretation |
+|---|---:|---|---:|---|
+| 1405 | 25791 | MisDescentItemThievesArtifact | 110826 | The theft belongs to Descent. Use the separate stolen pieces for the ten Light Bender pickups. |
+| 1406 | 26387 | MisDescentItemMontefellsArtifact | 111140 | Use Montefell's artifact. The package 25710/97550 has a distinct class. |
+| 1463 | 26449 | MisDescentItemElohArtifactShard | 111192 | Collect ten shards from abandoned kits. |
+| 1348 | 25538 | MisDescentHazingTelechute | 97498 | Confirms the item used in set 2. |
+
+Client static marker 580 places Beatrice Pool at (-348, 490, 394). Map entities 4432, 11249 and 7351 locate the waterfall at X -408 to -431 and Z 383 to 393. Two Eloh obelisks (3873) stand on opposite banks at (-502, 595, 349) and (-502, 595, 426). The upper bridge (11053) is at (-460, 576, 392). These support placing the digs near the falls. The water surface is around Y 475.
+
+**ESTIMATE** 0.3 use the upper bank near (-504.53, 595.30, 431.73) for the main dig and the other obelisk near (-495.73, 598.60, 334.40) for the peripheral site. Both probes walked back to the Fortuna waypoint on region 81. A village contact near (-846.53, 650.2, 439.07) also passed. Avoid the bunker at (-484.2, 599.4, 469) on region 709 and the steep routes from (-509, 595, 427). Probe the actual contacts and kits in both directions before finalizing.
+
+**ESTIMATE** 0.3 use 7112 UsableTreasureDispCormanResearchEquipment for 1463. The model is prop_corman_crate_science_v01.geo. The client's usabledata lookup confirms argument 3, initial 200 and transition to 201. This fits the abandoned kits better than a loose rock (11093) with no listed state transition. Pin the argument in a literal test. For 1405 the Marshes Lightbender 760331 uses class 7120, actions 30 and 54012, health 10406 and armor 340. Check the level and combat time at the Descent band. IDs 820011 through 820023 are free in both creature and spawnpool on the set 2 World.

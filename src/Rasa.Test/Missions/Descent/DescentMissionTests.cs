@@ -36,12 +36,12 @@ namespace Rasa.Test.Missions.Descent
             var steps = h.World.MissionObjectiveDefinitionEntries.AsNoTracking().Where(o => o.ContentRevision == Revision)
                 .OrderBy(o => o.MissionId).ThenBy(o => o.ObjectiveId).ToArray();
             CollectionAssert.AreEqual(new uint[] { 11002,11004,11019,11021,11027,11032,11029,
-                11102,11107,11129,13412,11318,11320,11322,13352,13355,13358,13404,13944,13947,14212,14214,14217 },
+                11102,11107,11129,13412,11129,11318,11320,11322,13352,13355,13358,13404,13944,13947,14212,14214,14217 },
                 steps.Select(o => (uint)o.ClientNameTextId).ToArray());
             foreach (var step in steps)
                 Assert.AreEqual(step.ClientNameTextId + 1, step.ClientBodyTextId);
-            Assert.AreEqual<uint?>(13946, steps[18].ClientCounter0TextId);
-            Assert.AreEqual<uint?>(13949, steps[19].ClientCounter0TextId);
+            Assert.AreEqual<uint?>(13946, steps[19].ClientCounter0TextId);
+            Assert.AreEqual<uint?>(13949, steps[20].ClientCounter0TextId);
             var evidence = h.World.MissionEvidenceEntries.AsNoTracking().Where(e => e.ContentRevision == Revision).ToArray();
             foreach (var missionId in MissionIds)
             {
@@ -70,6 +70,9 @@ namespace Rasa.Test.Missions.Descent
                 Assert.AreEqual(6L, Count("spawnpool WHERE id BETWEEN 820001 AND 820006"));
             }
             Check();
+            migrator.Migrate("20271227000200_Descent_officers_club");
+            Assert.AreEqual(0L, Count("mission_objective_definition WHERE mission_id=1351 AND objective_id=1001"));
+            Assert.AreEqual(1L, Count("mission_area WHERE mission_id=1348 AND pos_y=720"));
             migrator.Migrate("20271227000100_Descent_fort_virgil");
             Check();
             Assert.AreEqual(0L, Count("creature WHERE id BETWEEN 820007 AND 820010"));

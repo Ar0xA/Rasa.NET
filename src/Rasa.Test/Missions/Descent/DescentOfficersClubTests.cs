@@ -70,11 +70,25 @@ namespace Rasa.Test.Missions.Descent
             Talk(h, Npc(map, 820009), 1351, 3);
             Cross(h, new(-366, 737, -664));
             Assert.AreEqual(MissionObjectiveState.Completed, Objective(h, 1351, 3));
+            if (jumps != 1)
+            {
+                Cross(h, new(-325, 737, -649));
+                Assert.AreEqual(MissionObjectiveState.Incomplete, Objective(h, 1351, 1001));
+                Cross(h, new(-325, 714, -649));
+                E.Tick(h, map, 250);
+                E.Tick(h, map, 250);
+                Assert.IsNull(E.SceneCreature(h, map, 1351, "sara"));
+                var tunnel = E.SceneCreature(h, map, 1351, "sara-tunnel");
+                Assert.IsNotNull(tunnel);
+                Assert.AreEqual(h.Client.Player.Id, tunnel.SpawnPool.FollowOwnerCharacterId);
+                Assert.IsLessThan(718f, tunnel.Position.Y);
+            }
             Cross(h, new(-347.44f, 714.6f, -694.44f));
             E.Tick(h, map, 250);
             E.Tick(h, map, 250);
             Assert.IsNull(E.SceneCreature(h, map, 1351, "sara"));
             Assert.IsNotNull(E.SceneCreature(h, map, 1351, "sara-arrived"));
+            Assert.IsNull(E.SceneCreature(h, map, 1351, "sara-tunnel"));
             W.CompleteAndCheckReward(h, Npc(map, 820010), 1351, 0, 90000, 5100);
             Accept(h, cannell, 1348);
             Assert.AreEqual(1U, W.Held(h, 97498));
@@ -87,9 +101,10 @@ namespace Rasa.Test.Missions.Descent
             for (uint jump = 1; jump <= jumps; jump++)
             {
                 var objective = jump * 2 - 1;
-                Cross(h, new(-345, 737, -599));
+                Cross(h, new(-335, 737.49f, -611));
                 Assert.AreEqual(MissionObjectiveState.Incomplete, Objective(h, 1348, objective));
-                Cross(h, new(-345, 732, -599));
+                h.MoveTo(new(-335, 739.16f, -611));
+                h.Client.MissionAreaService.RecordAcceptedMovement(h.Client, new(-335, 737.49f, -611), new(-335, 739.16f, -611));
                 Assert.AreEqual(MissionObjectiveState.Completed, Objective(h, 1348, objective));
                 var transfer = h.Client.PendingTransfer;
                 Assert.IsNotNull(transfer);
@@ -120,7 +135,10 @@ namespace Rasa.Test.Missions.Descent
             Accept(h, cannell, 1359);
             Cross(h, new(-235, 737.8f, -615));
             Assert.AreEqual(MissionObjectiveState.Incomplete, Objective(h, 1359, 1));
-            Cross(h, new(-335, 737.66f, -618));
+            var pad = new Vector3(-335, 737.49f, -618);
+            h.MoveTo(pad);
+            h.Client.MissionAreaService.RecordAcceptedMovement(h.Client, new(-330, 737.49f, -619), pad);
+            Assert.AreEqual(MissionObjectiveState.Completed, Objective(h, 1359, 1));
             W.Reload(h);
             Cross(h, new(-315.5f, 737.77f, -669.5f));
             Cross(h, new(-235, 737.8f, -615));

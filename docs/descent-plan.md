@@ -4,9 +4,9 @@
 
 Branch `descent_quests` starts at `abyss_quests` fa02104c (PR #234), including upstream development 633781a7. The dropship branch is separate. Refresh both refs before integration and check migration ordering with other open content PRs. Keep gameplay work in this branch.
 
-**Status** Sets 1 and 2 implemented on descent_quests. Set 1 (40363933) added 1496, 1539 and 1542 in 20271227000100_Descent_fort_virgil. Set 2 added 1351, 1348 and 1359 in 20271227000200_Descent_officers_club. Of 41 IDs reviewed, 1631 was already enabled and 1913 is deferred. 33 candidates remain, including possible variants. Only isolated SQLite environments have been migrated. No PR or deployment.
+**Status** Sets 1 and 2 implemented on descent_quests. Set 1 (40363933) added 1496, 1539 and 1542 in 20271227000100_Descent_fort_virgil. Set 2 (05859fba) added 1351, 1348 and 1359 in 20271227000200_Descent_officers_club. 20271227000300_Descent_club_routes corrects the tunnel escort and landing pad jumps. Of 41 IDs reviewed, 1631 was already enabled and 1913 is deferred. 33 candidates remain, including possible variants. Only isolated SQLite environments have been migrated. No PR or deployment.
 
-**Next action** Run the Officer's Club bot tests on an isolated migrated World and follow the [client checklist](descent-playtest.md). Retain the three open set 1 normal-play checks. Start set 3 in parallel with that verification. Use the [research ledger](descent-research.md) to resolve Daro's prerequisites, the 1405 dig and Light Bender drops, 1462 escort and 1463 artifact kits. Confirm the Phi artifact before wiring 1406.
+**Next action** Implement set 3 starting with the two Fortuna dig sites and migration 20271227000400 after checking both providers for conflicts. Use the [research ledger](descent-research.md) for the confirmed item classes, candidate contacts and crate state. Resolve prerequisites and escort identity, probe each route both ways, test loot and handoff, then refresh the cross-reference. The six-mission scan passed. Keep the [normal playtests](descent-playtest.md), MySQL execution and full suite open.
 
 ## Before set 1
 
