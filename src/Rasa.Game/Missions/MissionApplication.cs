@@ -888,7 +888,7 @@ namespace Rasa.Managers
                         new(MissionConversationTopicKind.Acceptance, missionId), out conversation, out offeredTopic) ||
                         conversation.Target.Creature is not { } npc)
                         return Reject($"Rejected mission {missionId}: NPC offer was not opened or is no longer available.");
-                    if (npc.Npc == null || npc.DbId != definition.MissionGiver)
+                    if (npc.Npc == null || npc.DbId != OfferGiver(client.Player, definition))
                         return Reject($"Rejected mission {missionId}: NPC {npc.DbId} is not its authoritative giver.");
                 }
                 string prerequisiteFailure = null;
@@ -1122,6 +1122,19 @@ namespace Rasa.Managers
                 RefreshNpcConversationStatuses(client);
                 return true;
             }
+        }
+
+        // Both contacts already participate in the NPC index. Use the same rule for opening
+        // a conversation and for authorizing acceptance, including after a journal reload.
+        private uint? OfferGiver(Manifestation player, Mission mission)
+        {
+            if (mission.MissionReciver.HasValue &&
+                _catalog.SceneBindings.GetValueOrDefault(mission.MissionId)?.RetryAtReceiver == true &&
+                (player.Missions.TryGetValue(mission.MissionId, out var log)
+                    ? log.State == MissionState.Failed
+                    : player.MissionHistory.GetValueOrDefault(mission.MissionId) == MissionState.Failed))
+                return mission.MissionReciver;
+            return mission.MissionGiver;
         }
 
         /// <summary>
@@ -2433,7 +2446,10 @@ namespace Rasa.Managers
                                 out authoredFailurePlan))
                         {
                             authoredFailure = true;
-                            if (_catalog.SceneBindings.GetValueOrDefault(missionId)?.PublicEncounter != null)
+                            // The timed attempt is terminal on abandon too. Release its actors
+                            // before the receiver can start a fresh attempt.
+                            if (_catalog.SceneBindings.GetValueOrDefault(missionId) is
+                                { PublicEncounter: not null } or { RetryAtReceiver: true })
                                 cancelledScenes = Scenes.CancelAssignment(unitOfWork, durableMission);
                             return;
                         }
@@ -3738,7 +3754,7 @@ namespace Rasa.Managers
                 {
                     if (log?.State == MissionState.Failed && IsLeftToItsRetry(mission))
                         continue;
-                    var gives = mission.AcceptanceChannel.HasFlag(MissionChannel.Npc) && mission.MissionGiver == creature.DbId;
+                    var gives = mission.AcceptanceChannel.HasFlag(MissionChannel.Npc) && OfferGiver(player, mission) == creature.DbId;
                     var everSucceeded = log?.State == MissionState.Completed ||
                         player.MissionSuccessHistory.Contains(mission.MissionId) ||
                         player.MissionHistory.TryGetValue(mission.MissionId, out var outcome) &&

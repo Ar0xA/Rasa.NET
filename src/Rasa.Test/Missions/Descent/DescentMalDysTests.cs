@@ -91,17 +91,10 @@ namespace Rasa.Test.Missions.Descent
         private static void ChallengeMerrick(WildernessRuntimeTestHarness h, MapChannel map,
             Creature fortuna, Creature merrick, Client other)
         {
-            void Level(byte level)
-            {
-                using var unit = h.CreateChar();
-                unit.Characters.UpdateCharacterProgression(h.Client.Player.Id, h.Client.Player.Experience, level);
-                h.Client.Player.Level = level;
-            }
-
             Creature Rival() => Living(map).SingleOrDefault(c => c.DbId == 820019);
-            Level(46);
+            Level(h, 46);
             Assert.IsFalse(PlateauRetreadCampTests.Offers(h, fortuna, 1561));
-            Level(47);
+            Level(h, 47);
             Accept(h, fortuna, 1561);
             Assert.IsNull(Rival());
             Assert.IsEmpty(Topics(h, fortuna, 1561));
@@ -225,6 +218,93 @@ namespace Rasa.Test.Missions.Descent
             Assert.AreEqual(20U, W.Held(h, 111208));
             W.CompleteAndCheckReward(h, merrick, 1471, 0, 280000, 9400);
             Assert.AreEqual(0U, W.Held(h, 111208));
+            ChallengeFortuna(h, map, north, fortuna, merrick);
+        }
+
+        private static void Level(WildernessRuntimeTestHarness h, byte level)
+        {
+            using var unit = h.CreateChar();
+            unit.Characters.UpdateCharacterProgression(h.Client.Player.Id, h.Client.Player.Experience, level);
+            h.Client.Player.Level = level;
+        }
+
+        private static void ChallengeFortuna(WildernessRuntimeTestHarness h, MapChannel map,
+            Creature north, Creature fortuna, Creature merrick)
+        {
+            Creature Runner() => Living(map).SingleOrDefault(c => c.DbId == 820020);
+            bool Offered(Creature npc) => PlateauRetreadCampTests.Offers(h, npc, 1466);
+            Level(h, 46);
+            Assert.IsFalse(Offered(north));
+            Level(h, 47);
+            Assert.IsTrue(Offered(north));
+            Assert.IsFalse(Offered(merrick));
+            Assert.IsFalse(h.Manager.AcceptOfferedMission(h.Client, merrick.EntityId, 1466));
+            Accept(h, north, 1466);
+            Assert.IsEmpty(Topics(h, merrick, 1466));
+            Talk(h, fortuna, 1466, 2);
+            Assert.IsNotNull(Runner());
+            Assert.IsTrue(h.Manager.TryAbandon(h.Client, 1466));
+            Assert.IsNull(Runner());
+            Assert.AreEqual(MissionState.Failed, h.Client.Player.Missions[1466].State);
+            Assert.IsFalse(Offered(north));
+            Assert.IsTrue(Offered(merrick));
+            Accept(h, merrick, 1466);
+            h.UtcNow = h.UtcNow.AddSeconds(40);
+            h.Manager.EvaluateDeadlines(h.Client);
+            Assert.IsNull(Runner());
+            Talk(h, fortuna, 1466, 2);
+            var runner = Runner();
+            Assert.IsNotNull(runner);
+            var start = runner.Position;
+            Assert.IsFalse(MissionNpcVisibility.IsShownTo(h.Client, fortuna, h.Manager));
+            Assert.IsGreaterThan(0, ActorManager.Instance.Damage(map, runner, 100, h.Client.Player));
+            for (var i = 0; i < 119; i++)
+            {
+                h.UtcNow = h.UtcNow.AddMilliseconds(250);
+                BehaviorManager.Instance.MapChannelThink(map, 250);
+                h.Manager.Scenes.Tick(map);
+                Assert.AreNotEqual(BehaviorManager.BehaviorActionFighting, runner.Controller.CurrentAction);
+                h.MoveTo(runner.Position);
+                h.Drain();
+            }
+            Assert.IsGreaterThan(50f, System.Numerics.Vector3.Distance(start, runner.Position), $"Fortuna stopped at {runner.Position}");
+            h.UtcNow = h.UtcNow.AddMilliseconds(249);
+            h.Manager.EvaluateDeadlines(h.Client);
+            Assert.AreEqual(MissionState.Active, h.Client.Player.Missions[1466].State);
+            var before = h.Context.ReadRewardTotals();
+            h.UtcNow = h.UtcNow.AddMilliseconds(1);
+            h.Manager.EvaluateDeadlines(h.Client);
+            h.Manager.Scenes.Tick(map);
+            Assert.AreEqual(MissionState.Failed, h.Client.Player.Missions[1466].State);
+            Assert.AreEqual(before, h.Context.ReadRewardTotals());
+            Assert.IsNull(Runner());
+            Assert.IsTrue(MissionNpcVisibility.IsShownTo(h.Client, fortuna, h.Manager));
+            W.Reload(h);
+            Assert.IsFalse(Offered(north));
+            Assert.IsTrue(Offered(merrick));
+            Assert.IsFalse(h.Manager.AcceptOfferedMission(h.Client, north.EntityId, 1466));
+            Accept(h, merrick, 1466);
+            Talk(h, fortuna, 1466, 2);
+            runner = Runner();
+            Assert.IsNotNull(runner);
+            h.UtcNow = h.UtcNow.AddSeconds(12);
+            h.Manager.Scenes.Detach(h.Client, map);
+            W.Reload(h);
+            h.Manager.Scenes.Resume(h.Client);
+            runner = Runner();
+            Assert.IsNotNull(runner);
+            using (var unit = h.CreateChar())
+                Assert.AreEqual(h.UtcNow.AddSeconds(18), unit.CharacterMissionDeadlines.Get(h.Client.Player.Id, 1466).DueAtUtc);
+            h.MoveTo(runner.Position);
+            ActorManager.Instance.Damage(map, runner, 1000000, h.Client.Player);
+            h.UtcNow = h.UtcNow.AddSeconds(31);
+            h.Manager.EvaluateDeadlines(h.Client);
+            Assert.IsTrue(h.Client.Player.Missions[1466].Completeable);
+            Assert.IsTrue(MissionNpcVisibility.IsShownTo(h.Client, fortuna, h.Manager));
+            FailedTurnInPaysNothing(h, merrick, 1466, 0);
+            W.CompleteAndCheckReward(h, merrick, 1466, 0, 130000, 9400);
+            Assert.IsFalse(Offered(north));
+            Assert.IsFalse(Offered(merrick));
         }
     }
 }

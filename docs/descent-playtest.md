@@ -126,3 +126,20 @@ No assisted bot or client pass recorded. The automated test sets character level
 ### Set 4b · Automated verification, 1561
 
 All 184 targeted tests passed, including combat regressions and provider operation parity. The two-character test follows opposite deliveries. It checks the 46/47 gate, the public conversation for the second character, the personal hostile for the first, damage in both directions, abandon, detach and resume, one kill, failed save and single payout. All 59 zone walks passed with the documented waypoint routes. The farm scanner expects automatic pools. Its single accepted exception is 1561 objective 1, whose opponent appears once from the conversation. SQLite upgrade, rollback and reapply matched 27 tables. Substituting package 1460 for 1457 failed the independent check. The scan found all 14 implemented missions. MySQL execution and the full suite remain open.
+
+### Set 4b · Normal play, Betrayal of Fortuna
+
+- [ ] 1466. Finish Eloh Down and Dirty on North's delivery path. Verify the level 47 offer at North and no initial offer at Merrick. Decline and reopen. Check that the trip to Block AA-23 consumes none of the chase time.
+- [ ] Speak with Fortuna. Check the message objective completes first, the 30-second timer appears and the opponent runs down the ramp without firing back. Keep a second character on the other path beside the public Fortuna. Confirm they can speak to her and cannot hit the runner.
+- [ ] Let time run out. Verify the runner disappears, the public contact returns and there is no reward. Check retry at Merrick after relogging. Also abandon during the chase and check the same cleanup. Reconnect during another attempt and inspect the time remaining.
+- [ ] Eliminate Fortuna before the deadline. Confirm one counter update, no later timeout, a single turn-in at Merrick, all four armor choices, full inventory handling and no repeated payout. Record weapon, time to kill and where the runner stopped.
+
+### Set 4b · Assisted play, 1466
+
+No bot or real-client result yet. Harness tests inject level, time, movement and damage. Normal checks remain open.
+
+### Set 4b · Automated verification, 1466
+
+160 targeted tests passed. The existing concurrent deadline test was skipped under [upstream issue 132](https://github.com/InfiniteRasa/Rasa.NET/issues/132). All 62 waypoint-assisted floor walks passed. The cross-reference found 15 missions. SQLite upgrade, rollback and reapplication matched 27 tables. Changing the timer to 31 seconds failed the independent check as intended. Provider operation parity passed. MySQL execution and the full suite remain open.
+
+The first timeout and abandonment tests left the runner alive. The corrected scene removes her when the deadline fires and the mission service cancels the scene on abandonment. The test verifies a chase of over 50 m without retaliation after taking damage, an active mission at 29.999 seconds, failure at 30 seconds, cleanup and retry at Merrick after reload. Detaching and resuming 12 seconds into the next chase leaves 18 seconds. A kill then survives expiry of the old deadline. Failed turn-in and single payout passed.

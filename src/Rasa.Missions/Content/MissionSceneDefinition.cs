@@ -18,6 +18,9 @@ namespace Rasa.Missions.Content
         /// <summary>Objective id -> indicator id -> map id, for markers outside the mission's default map.</summary>
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
         public Dictionary<uint, Dictionary<uint, uint>> IndicatorMaps { get; set; }
+        /// <summary>After failure, the turn-in NPC offers the next attempt in place of the original giver.</summary>
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+        public bool RetryAtReceiver { get; set; }
         public MissionAudioDefinition Audio { get; set; }
         public Dictionary<string, SceneActorDefinition> Actors { get; set; } = new(StringComparer.Ordinal);
         public Dictionary<string, SceneRoute> Routes { get; set; } = new(StringComparer.Ordinal);
