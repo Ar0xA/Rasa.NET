@@ -128,9 +128,11 @@ namespace Rasa.Test.Missions.Descent
             Active(4);
             Use("targeting");
             Use("field", 3);
+            Assert.IsNull(copy.Temple);
             Active(4);
             Assert.IsFalse(copy.StalkersReprogrammed);
             Use("field");
+            Assert.IsNotNull(copy.Temple);
             Active(5);
             Assert.IsFalse(h.Manager.TryCompleteRadioMission(h.Client, mission, 0, null));
             var before = h.Context.ReadRewardTotals();

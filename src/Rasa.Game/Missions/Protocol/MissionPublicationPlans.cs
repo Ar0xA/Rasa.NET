@@ -66,6 +66,7 @@ namespace Rasa.Managers
                 {
                     current.State = snapshot.State;
                     current.Completeable = snapshot.Completeable;
+                    GrottoTemple.ApplyShutdown(client.Player.MapChannel, current);
                     GrottoStalkers.OnJournalApplied(client.Player.MapChannel, current);
                 }
             }

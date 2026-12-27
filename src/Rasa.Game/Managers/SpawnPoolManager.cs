@@ -358,7 +358,10 @@ namespace Rasa.Managers
             if (mapChannel.MapInfo.MapContextId == MapUsables.TheRefuge && mapChannel.IsSquadInstance)
                 UpdateRefugeWaves(mapChannel);
             if (mapChannel.MapInfo.MapContextId == 1823 && mapChannel.IsSquadInstance)
+            {
+                GrottoTemple.CatchUp(mapChannel);
                 GrottoStalkers.Update(mapChannel);
+            }
 
             // The pools of a squad's instance that died since the last pass, for the missions
             // of the players in it (SpawnPoolClearedProgress).

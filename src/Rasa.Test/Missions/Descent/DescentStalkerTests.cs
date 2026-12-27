@@ -25,6 +25,60 @@ namespace Rasa.Test.Missions.Descent
                 }, "excavation", generation, "test");
 
         [TestMethod]
+        public void ReturningSquadMemberRestoresAccessButDoesNotSolveThePuzzle()
+        {
+            using var h = WildernessRuntimeTestHarness.Create();
+            DescentFortVirgilTests.Enter(h);
+            PlateauInstanceMaps.LoadMap(h, 1823);
+            var copy = PlateauInstanceMaps.ThroughTheDoor(h, 1823);
+            SpawnPoolManager.Instance.SpawnPoolWorker(copy, 1000);
+            Assert.IsNull(copy.Temple);
+            using var mate = new Mate(h, copy, h.Client.Player.Position);
+            mate.Client.Player.MissionHistory[1771] = MissionState.Completed;
+            SpawnPoolManager.Instance.SpawnPoolWorker(copy, 1000);
+            Assert.IsNotNull(copy.Temple);
+            Assert.IsFalse(copy.StalkersReprogrammed);
+            Assert.IsFalse(copy.Temple.Solved);
+            Assert.AreEqual(GrottoTemple.Input.Correct, copy.Temple.Press(28419));
+            SpawnPoolManager.Instance.SpawnPoolWorker(copy, 1000);
+            Assert.AreEqual(1, copy.Temple.Progress);
+        }
+
+        [TestMethod]
+        public void ShutdownAndPuzzleProgressBelongToOneSquadCopy()
+        {
+            using var h = WildernessRuntimeTestHarness.Create();
+            DescentFortVirgilTests.Enter(h);
+            var template = PlateauInstanceMaps.LoadMap(h, 1823);
+            var copy = PlateauInstanceMaps.ThroughTheDoor(h, 1823);
+            var log = Excavation(MissionObjectiveState.Incomplete);
+            h.Client.Player.Missions[1771] = log;
+            Assert.IsNull(copy.Temple);
+            GrottoTemple.ApplyShutdown(template, log);
+            Assert.IsNull(template.Temple);
+            SpawnPoolManager.Instance.SpawnPoolWorker(copy, 1000);
+            var puzzle = copy.Temple;
+            Assert.IsNotNull(puzzle);
+            Assert.IsFalse(copy.StalkersReprogrammed);
+            Assert.AreEqual(GrottoTemple.Input.Ignored, puzzle.Press(10202));
+            Assert.AreEqual(GrottoTemple.Input.Correct, puzzle.Press(28419));
+            Assert.AreEqual(GrottoTemple.Input.Ignored, puzzle.Press(28419));
+            Assert.AreEqual(GrottoTemple.Input.Wrong, puzzle.Press(28422));
+            Assert.AreEqual(0, puzzle.Progress);
+            foreach (uint sign in new uint[] { 28419, 28420, 28421, 28422, 28423 })
+            {
+                Assert.AreEqual(GrottoTemple.Input.Correct, puzzle.Press(sign));
+                GrottoTemple.ApplyShutdown(copy, log);
+                Assert.AreSame(puzzle, copy.Temple);
+                Assert.IsFalse(puzzle.Solved);
+            }
+            h.Client.Player.Missions.Remove(1771);
+            Assert.AreEqual(GrottoTemple.Input.Solved, copy.Temple.Press(28424));
+            Assert.AreEqual(GrottoTemple.Input.Ignored, copy.Temple.Press(28424));
+            Assert.IsTrue(puzzle.Solved);
+        }
+
+        [TestMethod]
         public void CommittedConsoleSurvivesClaimBeforeFirstSpawnTick()
         {
             using var h = WildernessRuntimeTestHarness.Create();

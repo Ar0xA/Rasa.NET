@@ -643,3 +643,11 @@ The 02900 to 03000 SQLite upgrade, rollback and reapply matched 30 tables. Indep
 **Normal playtest.** Pending separately. Include overlap between hive pulls, the lair approach and recovery after a wipe or a late offer.
 
 **Readiness.** The 38-mission scan initially missed the queen's region. Using the Grotto arrival and the verified upper walk from Bowers to the shaft connected the lower legs to the entrance. All eleven queen pool polygons passed floor and route checks. Two exceptions remain documented. The queen is an expected hostile on 1771's walk. The 1773 radio has no NPC or map-arrival fallback, but the alternate landing test verified a repeat offer after local transfers.
+
+### Set 11m · Joint 1771 and 1773 run on 03500
+
+**Assisted only.** Isolated SQLite, invisible and immune, 18 GM jumps. The first run finished 1771 but mistook an ammunition change at hive four for objective progress. Nine hives and the queen did not pay 1773. Switching to the mission counter fixed that. A shortened retry paid 1773 but skipped the valley trigger, leaving 1771 objective 1 active. Neither control advanced it.
+
+The corrected route accepted both radio offers via the south shaft. Twelve weapon hits took the first hive from 600 HP to zero. GM commands finished nine more hives and killed the queen. All ten increments arrived in order. 1773 completed 3 → 1 → 2. 1771 completed 1 → 3 → 2 → 6 → 4 → 5 with use argument 1 at both controls. Each radio claim rejected an empty selection before accepting index zero. Packet and persisted character checks confirmed one completion and reward each, two 10,000 credit payments and one each of 120575 and 120571 with no alternative choices added.
+
+**Normal playtest.** Both remain pending. Verify hostile pulls, hive and queen combat, field approach and both claims without jumps or GM help.

@@ -25,6 +25,33 @@ namespace Rasa.Test.Missions.Descent
         private const string Map = "adv_foreas_valverde_plateau_sanctusgrotto";
 
         [TestMethod]
+        public void TemplePedestalsAreReachableUnderTheirOwnSigns()
+        {
+            using var meshes = new MeshLibrary(F.ClientData(), F.MeshCsv());
+            var directory = Path.Combine(F.ClientData(), "maps", Map);
+            var geometry = MapGeometry.Load(directory, meshes, 1);
+            var signs = MapFile.Load(Path.Combine(directory, Map + ".map")).Entities;
+            var files = NavMeshManager.LoadFiles(Path.Combine(F.RepositoryRoot(), "navmesh"), Map);
+            var previous = new Vector3(110, 166.43f, -286);
+            foreach (var pedestal in GrottoTemple.Solution)
+            {
+                var sign = signs.Single(e => e.ClassId == pedestal.SignClass);
+                var at = pedestal.Position;
+                Assert.IsLessThan(.02f, Vector3.Distance(at, sign.Position with { Y = at.Y }));
+                Assert.IsTrue(sign.Position.Y - at.Y is > 6 and < 6.3f);
+                var stand = at + Vector3.UnitZ * (at.Z < -286 ? 5 : -5);
+                var near = F.Near(geometry, new() { at }, 8)[0];
+                Assert.IsTrue(F.FloorAt(near, at, at.Y - .05f, at.Y + .05f).HasValue);
+                Assert.IsTrue(F.FloorAt(near, stand, stand.Y - .05f, stand.Y + .05f).HasValue);
+                Assert.IsTrue(F.Clear(near, stand + Vector3.UnitY * .1f, stand + Vector3.UnitY * 2.2f));
+                Assert.IsFalse(files.Cover.GeometryBlocks(stand + Vector3.UnitY * 1.5f, at + Vector3.UnitY));
+                files.NavMesh.FindPath(previous, stand, out var complete);
+                Assert.IsTrue(complete, $"No walk from {previous} to {stand}");
+                previous = stand;
+            }
+        }
+
+        [TestMethod]
         public void LowerTunnelAllowsCreatureSightUnderTheSurface()
         {
             var files = NavMeshManager.LoadFiles(Path.Combine(F.RepositoryRoot(), "navmesh"), Map);
