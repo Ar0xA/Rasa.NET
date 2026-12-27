@@ -25,6 +25,39 @@ namespace Rasa.Test.Missions.Descent
         private const string Map = "adv_foreas_valverde_plateau_sanctusgrotto";
 
         [TestMethod]
+        public void StatueAndTempleApproachesCrossTheirOwnGates()
+        {
+            using var meshes = new MeshLibrary(F.ClientData(), F.MeshCsv());
+            var directory = Path.Combine(F.ClientData(), "maps", Map);
+            var jamb = MapFile.Load(Path.Combine(directory, Map + ".map")).Entities.Single(e => e.ClassId == 10641);
+            Assert.IsLessThan(.001f, Vector3.Distance(jamb.Position, GrottoTemple.DoorAt));
+            var yaw = Quaternion.CreateFromYawPitchRoll(GrottoTemple.GateYaw, 0, 0);
+            Assert.IsLessThan(.001f, Vector3.Distance(Vector3.Transform(Vector3.UnitX, jamb.Rotation),
+                Vector3.Transform(Vector3.UnitX, yaw)));
+            var door = ForceFields.ClassOf("grotto");
+            Assert.AreEqual(10640U, door.ClassId);
+            var vertices = meshes.GetForClass(10640).Vertices;
+            Assert.IsLessThan(.001f, Vector3.Distance(vertices.Aggregate(Vector3.Min), door.Min));
+            Assert.IsLessThan(.001f, Vector3.Distance(vertices.Aggregate(Vector3.Max), door.Max));
+
+            var files = NavMeshManager.LoadFiles(Path.Combine(F.RepositoryRoot(), "navmesh"), Map);
+            void Approach(Vector3 from, Vector3 to, ForceFields.FieldClass gate, Vector3 at)
+            {
+                var path = files.NavMesh.FindPath(from, to, out var complete);
+                Assert.IsTrue(complete);
+                var crossed = false;
+                foreach (var next in path)
+                {
+                    crossed |= ForceFields.Crosses(gate, at, GrottoTemple.GateYaw, from, next);
+                    from = next;
+                }
+                Assert.IsTrue(crossed);
+            }
+            Approach(new(80, 161, -70), new(-15, 175, -55), ForceFields.ClassOf("banemajor"), GrottoTemple.FieldAt);
+            Approach(new(110, 166, -286), new(201, 172, -286), door, GrottoTemple.DoorAt);
+        }
+
+        [TestMethod]
         public void TemplePedestalsAreReachableUnderTheirOwnSigns()
         {
             using var meshes = new MeshLibrary(F.ClientData(), F.MeshCsv());

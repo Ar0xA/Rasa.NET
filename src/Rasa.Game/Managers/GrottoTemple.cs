@@ -27,7 +27,38 @@ namespace Rasa.Managers
                 new(28424, new(125.3f, 166.43f, -294.6f)), // Choice
             });
 
-        private GrottoTemple() { }
+        internal static readonly Vector3 FieldAt = new(-6, 173, -48);
+        internal static readonly Vector3 DoorAt = new(184.3f, 177.1f, -286.1f);
+        internal const float GateYaw = -MathF.PI / 2;
+
+        internal static void PlaceGates(MapChannel map)
+        {
+            if (!map.IsSquadInstance || map.MapInfo.MapContextId != 1823)
+                return;
+            map.StatueField ??= Place("banemajor", FieldAt);
+            map.CavernDoor ??= Place("grotto", DoorAt);
+
+            ForceFields.Field Place(string key, Vector3 position)
+            {
+                var field = ForceFields.Place(map, ForceFields.ClassOf(key), ForceFields.Side.B, position, GateYaw, 1);
+                field.Sealed = true;
+                return field;
+            }
+        }
+
+        private readonly MapChannel _map;
+
+        private GrottoTemple(MapChannel map)
+        {
+            _map = map;
+            Open(map.StatueField);
+        }
+
+        private static void Open(ForceFields.Field gate)
+        {
+            if (gate is { IsDestroyed: false })
+                ForceFields.Damage(gate, gate.Health, 0);
+        }
 
         // A member who has already turned in 1771 cannot repeat the controls
         // in a new copy. Restore access without changing its Stalker allegiance.
@@ -43,7 +74,7 @@ namespace Rasa.Managers
                 if (player.MissionHistory.TryGetValue(1771, out var state) &&
                     state is MissionState.Completed or MissionState.Success)
                 {
-                    map.Temple = new GrottoTemple();
+                    map.Temple = new GrottoTemple(map);
                     return;
                 }
                 if (player.Missions.TryGetValue(1771, out var log))
@@ -58,7 +89,7 @@ namespace Rasa.Managers
             if (map?.MapInfo?.MapContextId == 1823 && map.IsSquadInstance &&
                 mission.MissionId == 1771 && mission.State == MissionState.Active &&
                 mission.Objectives.TryGetValue(4, out var field) && field.State == MissionObjectiveState.Completed)
-                map.Temple ??= new GrottoTemple();
+                map.Temple ??= new GrottoTemple(map);
         }
 
         internal int Progress { get; private set; }
@@ -80,7 +111,10 @@ namespace Rasa.Managers
                     return Input.Wrong;
                 }
                 Progress++;
-                return Solved ? Input.Solved : Input.Correct;
+                if (!Solved)
+                    return Input.Correct;
+                Open(_map.CavernDoor);
+                return Input.Solved;
             }
             return Input.Ignored;
         }

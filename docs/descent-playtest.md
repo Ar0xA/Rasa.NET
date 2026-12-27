@@ -651,3 +651,11 @@ The 02900 to 03000 SQLite upgrade, rollback and reapply matched 30 tables. Indep
 The corrected route accepted both radio offers via the south shaft. Twelve weapon hits took the first hive from 600 HP to zero. GM commands finished nine more hives and killed the queen. All ten increments arrived in order. 1773 completed 3 → 1 → 2. 1771 completed 1 → 3 → 2 → 6 → 4 → 5 with use argument 1 at both controls. Each radio claim rejected an empty selection before accepting index zero. Packet and persisted character checks confirmed one completion and reward each, two 10,000 credit payments and one each of 120575 and 120571 with no alternative choices added.
 
 **Normal playtest.** Both remain pending. Verify hostile pulls, hive and queen combat, field approach and both claims without jumps or GM help.
+
+### Set 11n · Grotto barriers
+
+**Automated checks.** 58 passed including the local navigation probe. The excavation walk toward the fallen statue crossed the Bane sheet. The bridge walk toward the temple crossed the cavern door. In a separate polygon traversal, splitting connected walkable polygons at each closed sheet prevented reaching the destination in region 165 (statue) and 131 (door). Restoring the connections reached both destinations. This checks local walking routes, excluding jumps and transfers between disconnected regions.
+
+The squad tests checked placement only on the copy, repeated initialization, movement and shots in both gate states, sealed targets, shutdown before targeting, returning-member history and opening the door only on the sixth correct word. Puzzle input came directly from the test. Actual pedestal interactions remain pending.
+
+**Assisted and normal playtests.** Neither run for the new barriers. Check collision and visual alignment from both sides, a squad member already in view at shutdown, late arrivals, and the complete hidden path. A half-metre floor survey found a possible climb over the broken colossus toward the western cave. The candidate crosses surfaces outside the navigation mesh and needs body clearance and slope checks before use.

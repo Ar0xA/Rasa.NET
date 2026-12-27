@@ -38,6 +38,8 @@ namespace Rasa.Structures
 
         // The console in Sanctus Grotto changes the targeting of this copy only.
         internal bool StalkersReprogrammed { get; set; }
+        internal Managers.ForceFields.Field StatueField { get; set; }
+        internal Managers.ForceFields.Field CavernDoor { get; set; }
         internal Managers.GrottoTemple Temple { get; set; }
 
         /// <summary>Whether this is a copy of a map - somebody's, a squad's, or shared - rather than the map's own channel.</summary>

@@ -126,7 +126,10 @@ namespace Rasa.Managers
 
             // vfx_arch_eloh_door_v01.geo's collision box (mesh06.glm), in the opening of an Eloh door jamb
             // (ArchElohDoorJamb): Guardian Prominence's Chamber of Eternity (GuardianProminence).
-            new FieldClass("elohdoor", 10605, Kind.Door, new Vector3(-3.21f, 0f, -0.1f), new Vector3(3.19f, 4.8f, 0.07f), "Eloh door (UsableDoorElohV01)")
+            new FieldClass("elohdoor", 10605, Kind.Door, new Vector3(-3.21f, 0f, -0.1f), new Vector3(3.19f, 4.8f, 0.07f), "Eloh door (UsableDoorElohV01)"),
+
+            // Sanctus Grotto. The cavern door shares its origin with jamb 10641.
+            new FieldClass("grotto", 10640, Kind.Door, new Vector3(-4, -5.1f, -5), new Vector3(4, 2.9f, -3), "Forean Eloh cavern door (UsableDoorForeanElohCavernV01)")
         };
 
         /// <summary>The ownable field's hue for each side, 0-255 red, green, blue, alpha: ours.</summary>

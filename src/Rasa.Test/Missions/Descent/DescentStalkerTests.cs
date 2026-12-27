@@ -34,11 +34,13 @@ namespace Rasa.Test.Missions.Descent
             SpawnPoolManager.Instance.SpawnPoolWorker(copy, 1000);
             Assert.IsNull(copy.Temple);
             using var mate = new Mate(h, copy, h.Client.Player.Position);
+            Assert.IsFalse(copy.StatueField.IsDestroyed);
             mate.Client.Player.MissionHistory[1771] = MissionState.Completed;
             SpawnPoolManager.Instance.SpawnPoolWorker(copy, 1000);
             Assert.IsNotNull(copy.Temple);
             Assert.IsFalse(copy.StalkersReprogrammed);
             Assert.IsFalse(copy.Temple.Solved);
+            Assert.IsTrue(copy.StatueField.IsDestroyed);
             Assert.AreEqual(GrottoTemple.Input.Correct, copy.Temple.Press(28419));
             SpawnPoolManager.Instance.SpawnPoolWorker(copy, 1000);
             Assert.AreEqual(1, copy.Temple.Progress);
@@ -54,10 +56,28 @@ namespace Rasa.Test.Missions.Descent
             var log = Excavation(MissionObjectiveState.Incomplete);
             h.Client.Player.Missions[1771] = log;
             Assert.IsNull(copy.Temple);
+            Assert.IsNull(template.StatueField);
+            Assert.IsNull(template.CavernDoor);
+            GrottoTemple.PlaceGates(copy);
+            Assert.AreEqual(2, ForceFields.OnMap(copy).Count);
+            void Check(ForceFields.Field gate, Vector3 from, Vector3 to, bool closed)
+            {
+                Assert.IsFalse(ForceFields.MayShoot(gate, h.Client.Player));
+                Assert.AreEqual(closed, ForceFields.StopsPlayer(copy, from, to));
+                Assert.AreEqual(closed, ForceFields.StopsPlayer(copy, to, from));
+                Assert.AreSame(closed ? gate : null, ForceFields.Between(copy, from, to));
+                Assert.IsFalse(ForceFields.StopsPlayer(template, from, to));
+            }
+            void Field(bool closed) => Check(copy.StatueField, new(-4, 176, -56), new(-8, 177, -54), closed);
+            void Door(bool closed) => Check(copy.CavernDoor, new(186, 173, -286), new(191, 173, -286), closed);
+            Field(true);
+            Door(true);
             GrottoTemple.ApplyShutdown(template, log);
             Assert.IsNull(template.Temple);
             SpawnPoolManager.Instance.SpawnPoolWorker(copy, 1000);
             var puzzle = copy.Temple;
+            Field(false);
+            Door(true);
             Assert.IsNotNull(puzzle);
             Assert.IsFalse(copy.StalkersReprogrammed);
             Assert.AreEqual(GrottoTemple.Input.Ignored, puzzle.Press(10202));
@@ -71,11 +91,14 @@ namespace Rasa.Test.Missions.Descent
                 GrottoTemple.ApplyShutdown(copy, log);
                 Assert.AreSame(puzzle, copy.Temple);
                 Assert.IsFalse(puzzle.Solved);
+                Door(true);
             }
             h.Client.Player.Missions.Remove(1771);
             Assert.AreEqual(GrottoTemple.Input.Solved, copy.Temple.Press(28424));
             Assert.AreEqual(GrottoTemple.Input.Ignored, copy.Temple.Press(28424));
             Assert.IsTrue(puzzle.Solved);
+            Door(false);
+            Assert.AreEqual(UseObjectState.DoorStateOpen, ForceFields.StateOf(copy.CavernDoor));
         }
 
         [TestMethod]

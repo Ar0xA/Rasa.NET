@@ -1805,6 +1805,7 @@ namespace Rasa.Managers
 
             // Nor the destructible objects the server puts down: rows by map (world_destructible).
             PlacedDestructibles.Place(map);
+            GrottoTemple.PlaceGates(map);
 
             // And the usable ones (world_usable).
             PlacedUsables.Place(map);

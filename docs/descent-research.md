@@ -722,3 +722,11 @@ Use placement IDs 820051–820062 as distinct scenario events 1–12. The class 
 **ESTIMATE 0.3** Project the sign origins onto the surveyed bridge floor at y=166.43. Reset on a wrong unused word, ignore repeated clicks on lit signs and keep a solved puzzle for that squad copy. A completed field switch (1771 objective 4) lets the squad attempt the puzzle even before changing Stalker targeting (objective 5). Restore shutdown from a returning member's completed 1771 because the controls cannot be repeated after turn-in. Keep the new copy's targeting and puzzle progress independent.
 
 The burned statue 20000067 near (−25,187,−46) has a downward tilted up vector alongside broken colossus pieces. Both valley 7524s stand upright. Survey the route past the wreck before placing the first barrier. Check 10641 near (184,177,−286) separately as a possible temple doorway beyond the bridge.
+
+### Set 11n · Two separate gates in Sanctus Grotto
+
+Client 17661 directs the player to the fallen statue after shutdown. The map has a navigable uphill approach to the shattered colossus from the excavation. Neither the [archived walkthrough](https://web.archive.org/web/20080723153725/http://tabularasavault.ign.com/wiki/index.php/Sanctus_Grotto) nor a further search for the Grotto force field gave a placement. A 2 m floor scan found routes around candidate sheets at x=−10 and x=0. Near x=−6 the upper approach narrows between rocks, well west of the diagonal walls.
+
+**ESTIMATE 0.3** Use a sealed Bane major field 9572 at (−6,173,−48), yaw −π/2. Its 32.96 m span covers the upper path. The lower caves remain accessible. Apply the existing per-copy shutdown rule and leave the field down once opened. This covers the excavation approach. A disconnected ledge or jump still needs a playtest.
+
+Client 17705 links solving the puzzle to the temple door. Class 10640 (Cavern Door) matches the sole 10641 jamb and has transitions between closed 31 and open 91. **ESTIMATE 0.3** Align the door with the jamb origin (184.3,177.1,−286.1) and yaw −π/2. Its local collision bounds (−4,−5.1,−5) to (4,2.9,−3) put the slab at x=187.3–189.3 over the measured y≈172 floor. Keep the door sealed until the six words are complete. Verify appearance and animation in the client.
