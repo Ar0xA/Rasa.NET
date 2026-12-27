@@ -1,6 +1,6 @@
 # Valverde Descent missions: sources (cross-reference)
 
-The 35 missions of the Valverde Descent quest branch, taken from the full mission cross-reference of the 1.16.5.0
+The 36 missions of the Valverde Descent quest branch, taken from the full mission cross-reference of the 1.16.5.0
 client. For each mission: the client text and objectives, the sources found (TaRapedia, TR MMO DB, Ellatha,
 Ten Ton Hammer, archived fan and official pages, patch notes) and a rebuild summary with the source of each
 value. Values without a source are marked ESTIMATE. "This PR" rows (where present) show the data this PR adds.
@@ -9,7 +9,7 @@ Playtest status and the deviations from the original game: `docs/descent-playtes
 
 | Zone | Missions |
 | --- | ---: |
-| Descent | 35 |
+| Descent | 36 |
 
 ## Descent
 
@@ -939,3 +939,28 @@ Client conversations 13349, 13406, 13354, 13357 and 13360 locate this mission at
   - objectives (client): Eliminate members of the Mal Dys Elite Guard
 - **This PR:** revision `descent_1_16_5`, level 46, solo, category 10000050 (Battlefield (Descent)), giver Specialist Crowley
   - reward: 280000 XP; 9400 credits; choose 1 of: Reflective Armor Boots, Hazmat Armor Boots, Stealth Armor Legs, Motor Assist Armor Boots
+
+### 1770 — Il Spiritu Sanctus Grotto [instance]
+
+
+- **Instance:** Sanctus Grotto — client objective/log text: "Head into Sanctus Grotto"
+- **Rebuild summary:**
+  - level: 50 — source: this PR's World data (`mission_content_definition` / `mission_reward_*`); 50 — source: [TaRapedia](https://tabularasa.fandom.com/wiki/Il_Spiritu_Sanctus_Grotto); 50 — source: [TR MMO DB quest list](https://web.archive.org/web/20120731172426/http://tr.mmodb.com/quests/startingzone-descent/)
+  - level ESTIMATE from zone: the Descent zone level range is 46-48 — source: [Ellatha map: Descent](https://www.ellatha.com/tr/mapsview.asp?key=Valverde+Descent) (a zone range, not this mission's own level)
+  - level ESTIMATE from zone: most Descent missions are level 45–47 (median 46, 10th–90th percentile) — derived from 39 missions in this file with a sourced level
+  - reward: 150000 XP; 7500 credits; Class X EMP Bomb, Class X Standard Med Pack ×3, Class X Concussion Grenade ×3, Class X EMP Grenade ×3 — source: this PR's World data (`mission_content_definition` / `mission_reward_*`)
+  - reward: 7,500 credits; Class X EMP Bomb; Class X Standard Med Pack x3; Class X Concussion Grenade x3; Class X EMP Grenade x3 — source: [TaRapedia](https://tabularasa.fandom.com/wiki/Il_Spiritu_Sanctus_Grotto)
+  - drops / mission items: not found (not critical, or not a collect mission)
+  - location: zone Descent only
+- **Client:** Sanctus Grotto was a spiritual retreat for the local Foreans, until the Bane came along and took control of the area. The AFS sent in Captain Danny Bowers to gather intel. Bowers sent word that the Bane are there searching for a hidden Eloh artifact located somewhere inside the Grotto. The AFS …
+  - objectives (client): Head into Sanctus Grotto; Find Captain Bowers — Find Captain Bowers in Sanctus Grotto and speak with him for more information.
+- **This PR:** revision `descent_1_16_5`, level 50, solo, category 10000050 (Battlefield (Descent)), giver Archeologist Ford → Captain Danny Bowers
+  - reward: 150000 XP; 7500 credits; items: Class X EMP Bomb, Class X Standard Med Pack ×3, Class X Concussion Grenade ×3, Class X EMP Grenade ×3
+- **TaRapedia** [Il Spiritu Sanctus Grotto](https://tabularasa.fandom.com/wiki/Il_Spiritu_Sanctus_Grotto) [stub]: giver: Archeologist Ford; at: Village of Fortuna; zone: Descent; level: 50; credits: 7,500; items: Class X EMP Bomb; Class X Standard Med Pack x3; Class X Concussion Grenade x3; Class X EMP Grenade x3; reward from: Captain Danny Bowers
+  - overview: •; Sanctus Grotto was a spiritual retreat for the local Foreans, until the Bane came along and took control of the area. The AFS sent in Captain Danny Bowers to gather intel. Bowers sent word that the Bane are there searching for a hidden Eloh artifact located somewhere inside the Grotto. The AFS …
+  - objectives: • Head into Sanctus Grotto • Find Captain Bowers • Find Captain Bowers in Sanctus Grotto and speak with him for more information.
+  - walkthrough: Il Spiritu Sanctus Grotto is a mission Sanctus Grotto instance. It involves finding Captain Bowers within the instance.
+- **TaRapedia mission list** [Sanctus Grotto mission list](https://tabularasa.fandom.com/wiki/Sanctus_Grotto_mission_list): zone Descent, given by Archeologist Ford
+- **TR MMO DB NPC** [Archeologist Ford](https://web.archive.org/web/20080905082152/http://tr.mmodb.com/bestiary/archeologist-ford-770.php): Quest NPC, zone Descent (starts this quest)
+- **TR MMO DB NPC** [Captain Danny Bowers](https://web.archive.org/web/20081121082541/http://tr.mmodb.com/bestiary/captain-danny-bowers-771.php): Quest NPC, zone Sanctus Grotto (related to this quest)
+- **IGN TR Vault** [tabularasavault.ign.com/wiki/index.php/Sanctus_Grotto](https://web.archive.org/web/20080723153725/http://tabularasavault.ign.com/wiki/index.php/Sanctus_Grotto): “d it lead into three missions inside the instance. / The mission that sends you to Sanctus Grotto can be found from a researcher in Village Fortuna. / Il Spiritu Sanctus Grotto / Head Into Sanctus Grotto / Find Captain Bowers”

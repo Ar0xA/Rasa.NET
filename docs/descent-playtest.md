@@ -539,3 +539,15 @@ SQLite upgrade from 02800, rollback and reapply matched 30 tracked tables and re
 **Normal playtest.** Pending. No normal route or mission pass claimed.
 
 The five-map readiness and regression run passed 122 checks. Three focused migration and squad checks passed after the fixture fix. Existing route gaps for 1461 and 1554 and the proximity risk for 1504 remain. A separate grid survey reached (290, 201.56, -183) from the medic using individually checked segments in both directions. Check the interaction spot and sight lines before choosing a new Bowers location. MySQL execution and the full suite remain pending.
+
+## Set 11b · Il Spiritu Sanctus Grotto · World 03000
+
+**Automated checks.** All 58 final targeted checks passed without skips, including five-map readiness. An earlier build saved the deadline but failed to expire the search and projected the exterior marker inside the Grotto. Giving the mission a scene on 1823 with an explicit exterior marker on 2047 corrected both. The tests pin the marker change, an untimed eleven-minute wait before entry, an active search at 599.999 seconds and failure at 600 seconds with no rewards. Death, revival, exit, re-entry and reload preserve the original deadline. A squadmate without the assignment gets no credit. Finding Bowers stops the clock. A failed debrief and retry pay once.
+
+The 02900 to 03000 SQLite upgrade, rollback and reapply matched 30 tables. Independent checks rejected a 601-second deadline and incorrect stack sizes. The refreshed cross-reference has all 36 enabled missions. MySQL execution and the full suite remain pending.
+
+**Route checks.** The direct exterior navmesh route failed knee clearance in both directions. All 391 surveyed exterior segments and 59 segments from the medic to Bowers passed client floor and ramp checks in both directions with 0.6 m half-width. The nearest exterior hostile pool centre was 31.9 m away with 4 m spawn radius. The earlier 1461 and 1554 gaps and 1504 proximity risk remain.
+
+**Assisted playtest.** A level 50 character in isolated loopback used GM travel to Ford and one jump to the entrance approach, with invisibility and immunity. The bot took Ford's offer, walked into the instance and followed the full interior route through the medic to Bowers without movement corrections. The first objective completed on arrival, the second about 40 seconds later. Bowers paid once. A separate check of the packets, saved history and inventory confirmed 7,500 credits and the four expected stacks.
+
+**Normal playtest.** Pending. The assisted run skipped most exterior travel and combat.
