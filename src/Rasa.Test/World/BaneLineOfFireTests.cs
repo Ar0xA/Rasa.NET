@@ -24,6 +24,33 @@ namespace Rasa.Test.World
     {
         private const long Tick = 250;
 
+        [TestMethod]
+        public void UndergroundSightRequiresAnUnbrokenSurfaceAndCeilingsAtBothEnds()
+        {
+            // A roof ends at x=7. The height grid extends past it.
+            var cover = CoverMesh.Build(new float[] { 0, 4, -1, 7, 4, -1, 7, 4, 1, 0, 4, 1 },
+                new[] { 0, 1, 2, 0, 2, 3 });
+            var ground = Enumerable.Repeat(10f, 10).ToArray();
+            cover.SetTerrain(0, 0, 1, 10, 1, ground);
+            var from = new Vector3(1, 1, 0);
+            var to = new Vector3(6, 1, 0);
+            Assert.IsTrue(cover.Blocked(from, to));
+            cover.HasUndergroundPassages = true;
+            Assert.IsFalse(cover.Blocked(from, to));
+            var outside = new Vector3(8, 1, 0);
+            Assert.IsTrue(cover.Blocked(from, outside));
+            Assert.IsTrue(cover.Blocked(outside, from));
+
+            ground[3] = 0;
+            cover.SetTerrain(0, 0, 1, 10, 1, ground);
+            Assert.IsTrue(cover.Blocked(from, to));
+            Assert.IsTrue(cover.Blocked(to, from));
+
+            var ridge = Ridge();
+            ridge.HasUndergroundPassages = true;
+            Assert.IsTrue(ridge.Blocked(new Vector3(0, 1, 0), new Vector3(30, 1, 30)));
+        }
+
         private static readonly FieldInfo Actions = typeof(AbilityManager).GetField("_actions", BindingFlags.Instance | BindingFlags.NonPublic);
 
         [TestMethod]

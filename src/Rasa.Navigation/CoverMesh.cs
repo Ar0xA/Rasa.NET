@@ -53,6 +53,9 @@ namespace Rasa.Navigation
         public int NodeCount => _nodes.Length;
         public bool HasTerrain => _terrain.Length > 0;
 
+        /// <summary>For maps with collision tunnels beneath an unbroken surface grid.</summary>
+        public bool HasUndergroundPassages { get; set; }
+
         /// <summary>Terrain heights held: one per grid point.</summary>
         public int TerrainCells => _terrain.Length;
 
@@ -252,16 +255,32 @@ namespace Rasa.Navigation
             var length = new Vector2(to.X - from.X, to.Z - from.Z).Length();
             var steps = Math.Max(1, (int)(length / (_terrainSpacing * 0.5f)));
 
+            var belowSurface = false;
             for (var i = 1; i < steps; i++)
             {
                 var p = Vector3.Lerp(from, to, i / (float)steps);
                 var ground = TerrainHeight(p.X, p.Z);
 
                 if (ground.HasValue && ground.Value > p.Y + TerrainSlack)
+                {
+                    if (!HasUndergroundPassages || (i > 1 && !belowSurface))
+                        return true;
+
+                    belowSurface = true;
+                }
+                else if (belowSurface)
                     return true;
             }
 
-            return false;
+            // Only a ray wholly under the grid can be inside a tunnel. Require a solid
+            // ceiling at both ends. Blocked still checks walls and floors along the ray.
+            return belowSurface && !(UnderCeiling(from) && UnderCeiling(to));
+        }
+
+        private bool UnderCeiling(Vector3 point)
+        {
+            return TerrainHeight(point.X, point.Z) is float ground && ground > point.Y + TerrainSlack &&
+                GeometryBlocks(point, new Vector3(point.X, ground, point.Z));
         }
 
         /// <summary>Whether a collision triangle crosses the segment.</summary>

@@ -182,6 +182,8 @@ namespace Rasa.Managers
                 try
                 {
                     files.Cover = CoverMesh.Read(files.CoverPath);
+                    files.Cover.HasUndergroundPassages = string.Equals(mapName,
+                        "adv_foreas_valverde_plateau_sanctusgrotto", StringComparison.OrdinalIgnoreCase);
                 }
                 catch (Exception e)
                 {

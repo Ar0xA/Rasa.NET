@@ -25,6 +25,29 @@ namespace Rasa.Test.Missions.Descent
         private const string Map = "adv_foreas_valverde_plateau_sanctusgrotto";
 
         [TestMethod]
+        public void LowerTunnelAllowsCreatureSightUnderTheSurface()
+        {
+            var files = NavMeshManager.LoadFiles(Path.Combine(F.RepositoryRoot(), "navmesh"), Map);
+            Assert.IsNotNull(files.Cover, files.CoverError);
+            var soldier = new Creature { Position = new(57.82024f, 143.09506f, -69.0666f) };
+            var player = new Manifestation { Position = new(57.90951f, 140.94328f, -64.06739f) };
+            Assert.IsFalse(files.Cover.GeometryBlocks(Cover.EyeOf(soldier), Cover.Middle(player)));
+            Assert.IsTrue(BehaviorManager.Sees(files.Cover, soldier, player));
+
+            // The route turns around a rock here. Both actors are under the grid.
+            soldier.Position = new(-26.6407f, 139.2625f, -14.9844f);
+            player.Position = new(-35.9791f, 138.7406f, -22.1669f);
+            Assert.IsFalse(files.Cover.TerrainBlocks(Cover.EyeOf(soldier), Cover.Middle(player)));
+            Assert.IsTrue(files.Cover.GeometryBlocks(Cover.EyeOf(soldier), Cover.Middle(player)));
+            Assert.IsFalse(BehaviorManager.Sees(files.Cover, soldier, player));
+
+            // A player directly above the soldier on the surface is on a different deck.
+            var at = soldier.Position;
+            player.Position = at with { Y = files.Cover.TerrainSurface(at.X, at.Z).Value };
+            Assert.IsFalse(BehaviorManager.Sees(files.Cover, soldier, player));
+        }
+
+        [TestMethod]
         public void BowersToSouthExcavationHasAWalkableRampInBothDirections()
         {
             using var meshes = new MeshLibrary(F.ClientData(), F.MeshCsv());
@@ -195,7 +218,7 @@ namespace Rasa.Test.Missions.Descent
             CheckRoute(geometry, copy, pads, 1001, new[] { north, caves[1] }, new[] { 1 });
             var walk = CheckRoute(geometry, copy, pads, 1003, caves, new[] { 25, 33, 34, 37, 46, 47, 48, 50, 60, 61 });
 
-            CheckHives(geometry, meshes, copy.Cover, walk);
+            CheckHives(geometry, meshes, copy, walk);
 
             // The three 10424 monitors lead up to the 10422 console.
             var climb = new Vector3[]
@@ -266,7 +289,7 @@ namespace Rasa.Test.Missions.Descent
             CheckRoute(geometry, copy, pads, null, climb, new[] { 1, 2, 7, 11, 16, 18, 20, 22, 23, 40, 41, 45, 46, 47, 51, 52, 59 });
         }
 
-        private static void CheckHives(MapGeometry geometry, MeshLibrary meshes, CoverMesh cover, List<Vector3> walk)
+        private static void CheckHives(MapGeometry geometry, MeshLibrary meshes, MapChannel copy, List<Vector3> walk)
         {
             // 1773 requires ten. ESTIMATE 0.3 for two spare hives and these ceiling mounts.
             var mounts = new Vector3[]
@@ -296,15 +319,21 @@ namespace Rasa.Test.Missions.Descent
                 Assert.IsTrue(F.FloorAt(near, mount, bottom - 1.1f, bottom - .25f).HasValue, $"Floor under {mount}");
                 Assert.IsTrue(F.Clear(near, mount with { Y = bottom }, mount with { Y = top }), $"Obstruction at {mount}");
                 Assert.IsFalse(F.Clear(near, mount with { Y = top }, mount + Vector3.UnitY * 1.1f), $"Missing ceiling at {mount}");
-                // Compare the two collision meshes. TerrainBlocks sees the surface above the cave.
-                // Direct hits on placed objects use PracticeTargetManager.CanHit, not actor cover.
                 Assert.IsTrue(walk.Any(p => Vector3.Distance(p, mount) < 11 &&
                     F.Clear(near, p + Vector3.UnitY * 1.2f, mount) &&
-                    !cover.GeometryBlocks(p + Vector3.UnitY * 1.2f, mount)), $"No shot from tunnel at {mount}");
+                    !copy.Cover.Blocked(p + Vector3.UnitY * 1.2f, mount)), $"No shot from tunnel at {mount}");
                 Assert.IsTrue(mounts.Take(i).All(p => Vector3.Distance(p, mount) >= 19), $"Crowded at {mount}");
+                var player = new Manifestation { Position = walk.MinBy(p => Vector3.DistanceSquared(p, mount)) };
+                var hiveObject = new DynamicObject { MapContextId = 1823, EntityClassId = (Rasa.Data.EntityClasses)21805, Position = mount };
                 for (var j = 0; j < 8; j++)
                 {
                     var angle = j * MathF.PI / 4;
+                    var spawn = FithikEggClusters.BirthSpot(copy, hiveObject, angle);
+                    Assert.IsTrue(copy.NavMesh.Nearest(spawn) is Vector3 ground && Vector3.Distance(spawn, ground) < .1f &&
+                        F.FloorAt(near, spawn, spawn.Y - 1, spawn.Y + 1).HasValue && mount.Y - spawn.Y is > 5 and < 9,
+                        $"Brood off the lower floor at {spawn} below {mount}");
+                    Assert.IsTrue(BehaviorManager.Sees(copy.Cover, new Creature { Position = spawn }, player),
+                        $"No sight from {spawn} to {player.Position}");
                     var edge = mount + new Vector3(MathF.Cos(angle), 0, MathF.Sin(angle)) * 1.5f;
                     Assert.IsTrue(F.Clear(near, edge with { Y = bottom + .9f }, edge - Vector3.UnitY * .7f),
                         $"Hive edge obstructed at {edge}");
@@ -315,7 +344,14 @@ namespace Rasa.Test.Missions.Descent
         private static List<Vector3> CheckRoute(MapGeometry geometry, MapChannel copy, TeleporterEntry[] pads,
             uint? allowedPad, Vector3[] route, int[] stops)
         {
-            copy.Cover ??= CoverMesh.Read(CoverMesh.PathFor(Path.Combine(F.RepositoryRoot(), "navmesh"), Map));
+            if (copy.Cover == null || copy.NavMesh == null)
+            {
+                var files = NavMeshManager.LoadFiles(Path.Combine(F.RepositoryRoot(), "navmesh"), Map);
+                Assert.IsNotNull(files.Cover, files.CoverError);
+                Assert.IsNotNull(files.NavMesh, files.NavMeshError);
+                copy.Cover = files.Cover;
+                copy.NavMesh = files.NavMesh;
+            }
             var start = 0;
             var samples = new List<Vector3>();
             foreach (var end in stops)

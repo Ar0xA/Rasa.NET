@@ -617,3 +617,11 @@ The 02900 to 03000 SQLite upgrade, rollback and reapply matched 30 tables. Indep
 **Assisted playtest.** Pending world rows and mission wiring.
 
 **Normal playtest.** Pending separately.
+
+### Set 11j — Underground combat preparation
+
+**Automated checks.** Reproduced the actor sight failure before the fix. Verified clear tunnel sight and blocked rock, separate decks, surface ridge and missing ceiling controls. The isolated survey checked 64 angles at each of twelve proposed hive positions. All 768 samples landed on the lower deck with sight to a player on the nearby path. These checks use actor positions and the hatch placement function. Actual hatch, chase, damage and rearm still need verification.
+
+**Assisted playtest.** No new run. Repeat the 1771 route with 1773 after seeding the hives.
+
+**Normal playtest.** Still pending, including pulls from both approaches and combat balance.

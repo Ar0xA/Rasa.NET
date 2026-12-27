@@ -239,6 +239,31 @@ namespace Rasa.Managers
         public static Creature Hatch(MapChannel map, DynamicObject from, uint creatureDbId, Manifestation target) =>
             map == null || from == null ? null : Birth(map, from, creatureDbId, target, Now());
 
+        internal static Vector3 BirthSpot(MapChannel map, DynamicObject egg, double angle)
+        {
+            var offset = new Vector3((float)Math.Cos(angle) * 1.5f, 0, (float)Math.Sin(angle) * 1.5f);
+            if (egg.MapContextId == 1823 && (uint)egg.EntityClassId == 21805)
+            {
+                // ESTIMATE 0.3. The Grotto mounts are 6.85–7.60 m above the surveyed floor,
+                // beyond SnapTolerance. Search beside the foot of the hive on the lower deck.
+                var foot = egg.Position - Vector3.UnitY * 7.2f;
+                var beside = foot + offset;
+                return map.NavMesh?.Nearest(beside) is Vector3 floor && Vector3.Distance(floor, beside) <= 1.5f
+                    ? floor : NavMeshManager.SnapToGround(map, foot);
+            }
+
+            // Out of the cluster, on the ground beside it, facing whoever set it off.
+            // The navmesh's random point is from a polygon the circle touches, which can be a long
+            // way off across a big one: one further than that is not beside the cluster.
+            var spot = egg.Position + offset;
+
+            if (NavMeshManager.RandomPointAround(map, egg.Position, 1.5f) is Vector3 walkable
+                && Vector2.Distance(new Vector2(walkable.X, walkable.Z), new Vector2(egg.Position.X, egg.Position.Z)) <= 2.5f)
+                spot = walkable;
+
+            return NavMeshManager.SnapToGround(map, spot);
+        }
+
         private static Creature Birth(MapChannel map, DynamicObject egg, uint creatureDbId, Manifestation target, long now)
         {
             var hatchling = CreatureManager.Instance.CreateCreature(creatureDbId, null);
@@ -246,20 +271,13 @@ namespace Rasa.Managers
             if (hatchling == null)
                 return null;
 
-            // Out of the cluster, on the ground beside it, facing whoever set it off.
-            // The navmesh's random point is from a polygon the circle touches, which can be a long
-            // way off across a big one: one further than that is not beside the cluster.
             var angle = Random.NextDouble() * Math.PI * 2;
-            var spot = egg.Position + new Vector3((float)Math.Cos(angle) * 1.5f, 0, (float)Math.Sin(angle) * 1.5f);
-
-            if (NavMeshManager.RandomPointAround(map, egg.Position, 1.5f) is Vector3 walkable
-                && Vector2.Distance(new Vector2(walkable.X, walkable.Z), new Vector2(egg.Position.X, egg.Position.Z)) <= 2.5f)
-                spot = walkable;
+            var spot = BirthSpot(map, egg, angle);
             var facing = target != null && Vector3.DistanceSquared(target.Position, spot) > 0.01f
                 ? Math.Atan2(spot.X - target.Position.X, spot.Z - target.Position.Z)
                 : angle;
 
-            CreatureManager.Instance.SetLocation(hatchling, NavMeshManager.SnapToGround(map, spot), facing, egg.MapContextId);
+            CreatureManager.Instance.SetLocation(hatchling, spot, facing, egg.MapContextId);
             hatchling.LastYaw = (float)facing;
 
             CellManager.Instance.AddToWorld(map, hatchling);
