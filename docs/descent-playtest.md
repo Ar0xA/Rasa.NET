@@ -232,3 +232,20 @@ The initial counter text in slot 1 failed content validation. The first client c
 The revised 21-mission scan passed 77 route checks using waypoints. The scanner visits all markers in sequence, so the probe specified the local waypoint for each alternative. Independent two-way client-floor walks from 299, 301, 303 and 305 measured 156, 50, 74 and 99 m respectively. Each use point had a stand within 0.6 m. Direct walks from Tick to each beacon failed to find a connected route without waypoints. Check waypoint discovery and travel while contested.
 
 The final Virgil's position passed after the intermediate position failed the return walk to 299 at (-550, 70). The approach from 299 still passes within 5.6 m of a possible 531162 spawn and 15.2 m of 531157. Expect combat near (-482, 717, 131). No hostile draw came within 40 m of the other three local approaches in the 30-pool survey with 1500 draws per pool requested.
+
+## Set 6b · Normal play, Drill Instructors
+
+- [ ] Find Captain Maddox near Crowley at (132,382.6,588.1). Check offer and decline at levels 45 and 46. Verify all four module previews and kill markers.
+- [ ] Find Vaasti northwest of Drill, Maalev at Upper, Kai Zul south of Lower and Gissa on the approach to Virgil's. Compare the [estimated positions](descent-research.md#1468-implementation--20271227001400_descent_drill) with the compass, actual paths and marker radii. Watch Maalev complete a loop.
+- [ ] Approach each from the associated waypoint under AFS and Bane ownership. Check access from the Lower hospital and whether nearby garrisons interfere. Expect additional combat near (-505,715,162) on the way from 299 to Gissa.
+- [ ] Kill a regular Hunter, a technician and a summoned pet. Check no named credit. Repeat a named kill and relog halfway. Check all four names independently, abandon and retry, then verify one payout and the selected module with room and with a full bag.
+
+### Set 6b · Assisted play
+
+No bot or real-client run yet. Record positioning, immunity and combat intervention here.
+
+### Set 6b · Automated verification
+
+The client order and reverse order both passed. The cases start with opposite owners, repeat the first kill, reload and change ownership after two distinct kills. They check all four module previews, full inventory and inbox, failed save and single payout. The public pools use normal one-second worker ticks in the isolated harness.
+
+74 final targeted tests passed with no skips, including provider parity and global coverage. Both ownership orders verified each preceptor was absent for 49 seconds and returned at 50. Adjusted Maalev's three patrol heights to the sampled client floor. All three straight legs passed both directions with 0.4 m half-width. The zone scan passed all 82 walk rows with waypoints, including 211 → 305 → 301 → 303 → 299 → 211. The approach from 299 came within 2.3 m of a possible 531157 spawn and 17.9 m of 531162. SQLite upgrade, rollback and reapplication matched 29 tables (22 → 21 → 22 missions). Giving Gissa Vaasti's trigger subject failed the independent check, and restoring it passed. MySQL execution and the full suite remain open.

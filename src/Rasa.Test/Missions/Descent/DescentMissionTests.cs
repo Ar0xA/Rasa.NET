@@ -11,8 +11,8 @@ namespace Rasa.Test.Missions.Descent
     [TestClass]
     public class DescentMissionTests
     {
-        internal static readonly uint[] MissionIds = { 1348, 1351, 1359, 1405, 1406, 1462, 1463, 1464, 1465, 1466, 1467, 1470, 1471, 1488, 1489, 1490, 1496, 1539, 1542, 1550, 1561 };
-        internal const int Indicators = 55;
+        internal static readonly uint[] MissionIds = { 1348, 1351, 1359, 1405, 1406, 1462, 1463, 1464, 1465, 1466, 1467, 1468, 1470, 1471, 1488, 1489, 1490, 1496, 1539, 1542, 1550, 1561 };
+        internal const int Indicators = 59;
         private const string Revision = "descent_1_16_5";
 
         [TestMethod]
@@ -29,15 +29,15 @@ namespace Rasa.Test.Missions.Descent
             {
                 Assert.IsTrue(h.Manager.LoadedMissions[d.MissionId].IsOperational);
                 Assert.AreEqual<uint?>(10000050, d.CategoryId);
-                Assert.AreEqual<uint?>(d.MissionId switch { 1405 => 820011U, 1406 => 820001U, 1462 => 820013U, 1463 => 820016U, 1464 => 820001U, 1465 => 820017U, 1466 => 510153U, 1467 => 820023U, 1470 => 820021U, 1471 => 510155U, 1488 or 1550 => 510158U, 1561 => 510156U, 1489 or 1490 or 1496 => null, 1539 or 1542 => 820002U, _ => 820007U }, d.GiverId);
-                Assert.AreEqual<uint?>(d.MissionId switch { 1405 => 820011U, 1406 => 820001U, 1462 => 820013U, 1463 => 820016U, 1464 => null, 1465 => 510156U, 1466 => 510155U, 1467 => 820023U, 1470 => 510158U, 1471 => 510155U, 1488 or 1550 => null, 1561 => 510156U, 1489 or 1490 => 820022U, 1496 => 820001U, 1539 or 1542 => 820002U, 1351 => 820010U, _ => 820007U }, d.ReceiverId);
-                Assert.AreEqual<uint?>(d.MissionId switch { 1348 => 10992U, 1351 => 11040U, 1359 => 11178U, 1405 => 12086U, 1406 => 12091U, 1462 => 13023U, 1463 => 13028U, 1464 => 13033U, 1465 => 13038U, 1466 => 13043U, 1467 => 13048U, 1470 => 13067U, 1471 => 13072U, 1488 => 13287U, 1489 => 13301U, 1490 => 13306U, 1550 => 14034U, 1496 => 13347U, 1539 => 13894U, 1561 => 14181U, _ => 13952U }, d.ClientNameTextId);
+                Assert.AreEqual<uint?>(d.MissionId switch { 1405 => 820011U, 1406 => 820001U, 1462 => 820013U, 1463 => 820016U, 1464 => 820001U, 1465 => 820017U, 1466 => 510153U, 1467 => 820023U, 1468 => 820024U, 1470 => 820021U, 1471 => 510155U, 1488 or 1550 => 510158U, 1561 => 510156U, 1489 or 1490 or 1496 => null, 1539 or 1542 => 820002U, _ => 820007U }, d.GiverId);
+                Assert.AreEqual<uint?>(d.MissionId switch { 1405 => 820011U, 1406 => 820001U, 1462 => 820013U, 1463 => 820016U, 1464 => null, 1465 => 510156U, 1466 => 510155U, 1467 => 820023U, 1468 => 820024U, 1470 => 510158U, 1471 => 510155U, 1488 or 1550 => null, 1561 => 510156U, 1489 or 1490 => 820022U, 1496 => 820001U, 1539 or 1542 => 820002U, 1351 => 820010U, _ => 820007U }, d.ReceiverId);
+                Assert.AreEqual<uint?>(d.MissionId switch { 1348 => 10992U, 1351 => 11040U, 1359 => 11178U, 1405 => 12086U, 1406 => 12091U, 1462 => 13023U, 1463 => 13028U, 1464 => 13033U, 1465 => 13038U, 1466 => 13043U, 1467 => 13048U, 1468 => 13053U, 1470 => 13067U, 1471 => 13072U, 1488 => 13287U, 1489 => 13301U, 1490 => 13306U, 1550 => 14034U, 1496 => 13347U, 1539 => 13894U, 1561 => 14181U, _ => 13952U }, d.ClientNameTextId);
             }
             var steps = h.World.MissionObjectiveDefinitionEntries.AsNoTracking().Where(o => o.ContentRevision == Revision)
                 .OrderBy(o => o.MissionId).ThenBy(o => o.ObjectiveId).ToArray();
             CollectionAssert.AreEqual(new uint[] { 11002,11004,11019,11021,11027,11032,11029,
                 11102,11107,11129,13412,11129,11318,11320,11322,12251,13215,13218,13208,13211,13950,13950,
-                14146,14158,14152,14168,13371,13376,13163,13229,14219,13292,13295,13298,14116,14127,
+                14146,14158,14152,14168,13371,13376,13163,13099,13101,13103,13105,13229,14219,13292,13295,13298,14116,14127,
                 13352,13355,13358,13404,13944,13947,14212,14214,14217,14039,14042,14045,14189,14186 },
                 steps.Select(o => (uint)o.ClientNameTextId).ToArray());
             foreach (var step in steps)
@@ -108,6 +108,13 @@ namespace Rasa.Test.Missions.Descent
             Assert.AreEqual(2L, Count("mission_trigger WHERE mission_id IN (1489,1490) AND objective_id=1 AND duration_seconds=600"));
             Assert.AreEqual(1L, Count("creature WHERE id=820023 AND name_id=9705"));
             Assert.AreEqual(4L, Count("mission_indicator WHERE mission_id=1467"));
+            Assert.AreEqual(4L, Count("mission_trigger WHERE mission_id=1468 AND subject_id=820024+objective_id AND counter_id=0 AND target_value=1"));
+            Assert.AreEqual(4L, Count("mission_indicator WHERE mission_id=1468"));
+            Assert.AreEqual(5L, Count("spawnpool WHERE id BETWEEN 820024 AND 820028"));
+            migrator.Migrate("20271227001300_Descent_beacon");
+            Assert.AreEqual(0L, Count("spawnpool_patrol WHERE pool_id=820026"));
+            Assert.AreEqual(0L, Count("creature WHERE id BETWEEN 820024 AND 820028"));
+            Assert.AreEqual(0L, Count("mission_content_definition WHERE mission_id=1468"));
             migrator.Migrate("20271227001200_Descent_wolves");
             Assert.AreEqual(0L, Count("creature WHERE id=820023"));
             Assert.AreEqual(0L, Count("mission_content_definition WHERE mission_id=1467"));

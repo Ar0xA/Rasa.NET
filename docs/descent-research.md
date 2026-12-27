@@ -361,3 +361,24 @@ Rechecked the cached mission and bestiary records and searched online for Field 
 - **ESTIMATE 0.3** One private switch per named resonator, independent of control. Use 7468 with argument 1 and states 55 → 56 as in the survey. All four sequences share scenario 1 result 1. The first flip disables the others. The display counter 13165 belongs to the first client text slot, separate from the scenario key. Four unnamed markers avoid reusing 237 as the same indicator primary key.
 - **ESTIMATE 0.3** Use the surveyed Upper, Lower and Drill samples. Replace the first Virgil's candidate after a hostile draw from 531163 came within 10.1 m. All 15 walkable candidates in that initial sample were within 19 m of hostile draws. The next stand at (-572.60, 716.05, 58.20) had 41.0 m clearance but failed the reverse floor check to 299. The final stand (-573.07, 715.13, 83.07) is 46.4 m from the resonator and 42.4 m from the nearest sampled hostile. Check sight lines to the resonator in the client.
 - **ESTIMATE 0.3** Four prototype templates map the wiki's choices to client physical classes. 11964 shotgun 28333, 12064 virulent leech gun 28032, 12004 cryogenic grenade launcher 27952 and 48374 incendiary net gun 28090. Each weapon's class range includes 46. No matching cryogenic rocket launcher surfaced in the class search. The grenade launcher preserves the damage type and launcher role. Manufacturers remain unverified. Keep the documented 140000 XP and 7050 credits.
+
+### 1468 implementation · 20271227001400_Descent_drill
+
+The client order and archived enemy types are in the [Set 6 preflight](#set-6-preflight--27-december-2026). A fresh search for Maddox, Drill Instructors, Vaasti and Gissa yielded no additional coordinate, XP or patrol evidence. The client map labels on 1654 resolve the compass convention. Northeast AFS at (115,418), Northwest AFS at (-385,431) and Southeast Bane at (92,-133) put north along positive Z and east along positive X. Objective 1 starts at 13099 and counters descend from 13110 to 13107. Each kill uses its own creature ID and counter 0. No forced order.
+
+- **ESTIMATE 0.3** Use MMO DB level 45, no minimum level gate or prerequisite, as for 1467. Captain Maddox 820024 uses Captain North's appearance at (132,382.6,588.1) near Crowley. The archived bestiary places Maddox at Antaeus Hollow. 9400 credits are documented. Use 280000 XP from the comparable three-site Seismic Situation with the same credit reward.
+- **ESTIMATE 0.3** The four named modifications map to grade 5, the highest grade found in itemtemplatelanguage. Use armor modules 122967 body, 122977 mind, 122992 spirit and weapon module 123162 critical hit. Marshes Rest and Recreation provides the same family at grade 4.
+- **ESTIMATE 0.3** Use the local 820015 Light Bender, 531027 Caretaker, 531028 Hunter and 531026 Technician attacks and classes in the order above. Use 820015's level 46, 10406 health and 340 armor. Single public spawns 820025–820028 respawn in 50 seconds like Maximillian. Keep them independent of capture garrisons. The exact coordinates, 12 m markers and Maalev's three patrol steps with two-second pauses are estimates.
+
+The first Gissa survey capped distance from the point at 78 m and found at most 31.2 m clearance on the approach. Expanding the search and checking both directions from each local waypoint yielded these candidates. Distances are to the closest sampled pre-existing hostile from the 01300 survey, which does not guarantee clearance from a changing garrison.
+
+| Preceptor | X, Y, Z | Waypoint | Sampled clearance |
+|---|---|---|---|
+| Vaasti | 86, 240.27, 293.47 | 305 | 72.8 m |
+| Maalev | 556.56, 475.62, 240.16 | 301 | 82 m approximately |
+| Kai Zul | 217.47, 332, 52.8 | 303 | 106 m |
+| Gissa | -600, 712.27, 106.8 | 299 | 74.3 m |
+
+### 1563 follow-up
+
+A fresh search for Destroying Dystopia and Mal Dys Elite Guard and a check of cached archives found no independent mission record. The client class table distinguishes Bane_Kael_Armored 3901 from Standard 4046, boss forms 25413/25414 and CP boss 29052. The name 9753 alone does not determine the class. Compare World 567031 (3901) and 531088 (4046) and their different actions before choosing. Check the client floor on each patrol segment and time natural respawns for fifteen kills.

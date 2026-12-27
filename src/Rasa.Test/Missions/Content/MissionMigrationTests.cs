@@ -201,6 +201,7 @@ namespace Rasa.Test.Missions.Content
         [DataRow(typeof(Rasa.Migrations.SqliteWorld.Descent_fortuna), typeof(Rasa.Migrations.MySqlWorld.Descent_fortuna))]
         [DataRow(typeof(Rasa.Migrations.SqliteWorld.Descent_dobeck), typeof(Rasa.Migrations.MySqlWorld.Descent_dobeck))]
         [DataRow(typeof(Rasa.Migrations.SqliteWorld.Descent_seismic), typeof(Rasa.Migrations.MySqlWorld.Descent_seismic))]
+        [DataRow(typeof(Rasa.Migrations.SqliteWorld.Descent_drill), typeof(Rasa.Migrations.MySqlWorld.Descent_drill))]
         [DataRow(typeof(Rasa.Migrations.SqliteWorld.Descent_beacon), typeof(Rasa.Migrations.MySqlWorld.Descent_beacon))]
         [DataRow(typeof(Rasa.Migrations.SqliteWorld.Descent_wolves), typeof(Rasa.Migrations.MySqlWorld.Descent_wolves))]
         public void PairedWorldDataUsesTheSameOperationsForSqliteAndMySql(Type sqliteType, Type mySqlType)

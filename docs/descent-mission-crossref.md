@@ -1,6 +1,6 @@
 # Valverde Descent missions: sources (cross-reference)
 
-The 21 missions of the Valverde Descent quest branch, taken from the full mission cross-reference of the 1.16.5.0
+The 22 missions of the Valverde Descent quest branch, taken from the full mission cross-reference of the 1.16.5.0
 client. For each mission: the client text and objectives, the sources found (TaRapedia, TR MMO DB, Ellatha,
 Ten Ton Hammer, archived fan and official pages, patch notes) and a rebuild summary with the source of each
 value. Values without a source are marked ESTIMATE. "This PR" rows (where present) show the data this PR adds.
@@ -9,7 +9,7 @@ Playtest status and the deviations from the original game: `docs/descent-playtes
 
 | Zone | Missions |
 | --- | ---: |
-| Descent | 21 |
+| Descent | 22 |
 
 ## Descent
 
@@ -279,6 +279,33 @@ Playtest status and the deviations from the original game: `docs/descent-playtes
 - **TR MMO DB** [Beacon in the Night](https://web.archive.org/web/20080829155557/http://tr.mmodb.com/quests/beacon-in-the-night-340.php): level: 45; starts at npc: Field Sergeant Tick; starts in zone: Descent; objectives: Activate any of the Predator Radio-Controlled Beacons, Return to Field Sergeant Tick; reward: 7050
 
 - **Requires (name not matched to a mission):** Level 46 — source: [TaRapedia](https://tabularasa.fandom.com/wiki/Beacon_in_the_Night)
+
+### 1468 — Drill Instructors
+
+
+- **Rebuild summary:**
+  - level: 45 — source: this PR's World data (`mission_content_definition` / `mission_reward_*`); 45 — source: [TR MMO DB](https://web.archive.org/web/20081202022625/http://tr.mmodb.com/quests/drill-instructors-338.php)
+  - level ESTIMATE from zone: the Descent zone level range is 46-48 — source: [Ellatha map: Descent](https://www.ellatha.com/tr/mapsview.asp?key=Valverde+Descent) (a zone range, not this mission's own level)
+  - level ESTIMATE from zone: most Descent missions are level 45–47 (median 46, 10th–90th percentile) — derived from 34 missions in this file with a sourced level
+  - reward: 280000 XP; 9400 credits; choose 1 of: Armor Module: Body Bonus [5], Armor Module: Mind Bonus [5], Armor Module: Spirit Bonus [5], Weapon Module: Crit Hit Bonus [5] — source: this PR's World data (`mission_content_definition` / `mission_reward_*`)
+  - reward: 9400 credits; Modification: Body Bonus; Modification: Mind Bonus; Modification: Spirit Bonus; Modification: Crit Hit Increase — source: [TaRapedia](https://tabularasa.fandom.com/wiki/Drill_Instructors)
+  - reward: 9400 (the page gives no unit; probably credits — ESTIMATE) — source: [TR MMO DB](https://web.archive.org/web/20081202022625/http://tr.mmodb.com/quests/drill-instructors-338.php)
+  - drops / mission items: not found (not critical, or not a collect mission)
+  - location: zone Descent only
+- **Client:** Eliminate the Bane drill technician located at each of the phi resonators.
+  - objectives (client): Eliminate Preceptor Vaasti; Eliminate Preceptor Maalev; Eliminate Preceptor Kai Zul; Eliminate Preceptor Gissa
+- **This PR:** revision `descent_1_16_5`, level 45, solo, category 10000050 (Battlefield (Descent)), giver Captain Maddox
+  - reward: 280000 XP; 9400 credits; choose 1 of: Armor Module: Body Bonus [5], Armor Module: Mind Bonus [5], Armor Module: Spirit Bonus [5], Weapon Module: Crit Hit Bonus [5]
+- **TaRapedia** [Drill Instructors](https://tabularasa.fandom.com/wiki/Drill_Instructors) [stub]: giver: Captain Maddox; at: Antaeus Hollow; zone: Descent; requires: Level 46 ???; credits: 9400; items: Modification: Body Bonus; Modification: Mind Bonus; Modification: Spirit Bonus; Modification: Crit Hit Increase; reward from: Captain Maddox
+  - overview: Eliminate the Bane drill technician located at each of the phi resonators.
+  - objectives: • Eliminate Preceptor Gissa • Eliminate Preceptor Kai Zul • Eliminate Preceptor Maalev • Eliminate Preceptor Vaasti
+  - walkthrough: Gissa is on the path leading to entrance of Control Point Virgil's Resonator. Kai Zul is a hunter. He patrols a path between the south end of southern bridge to Control Point Mal Dys Lower Resonator and a point somewhere east from there. One possible fast way to get there: East from north entrance of Camp Cato. Jump down. Follow northern edge of Camp Inferno as far east as possible. Jump down, and you land close to the bridge. The area is full of fast respawning patrols so it takes some work to create a spot to fight him. Maalev is as caretaker to be found just outside southern entrance to …
+- **TaRapedia mission list** [Antaeus Hollow mission list](https://tabularasa.fandom.com/wiki/Antaeus_Hollow_mission_list): zone Descent, area Antaeus Hollow, given by Captain Maddox
+- **TR MMO DB** [Drill Instructors](https://web.archive.org/web/20081202022625/http://tr.mmodb.com/quests/drill-instructors-338.php): level: 45; starts at npc: Captain Maddox; starts in zone: Descent; objectives: Eliminate Preceptor Gissa, Eliminate Preceptor Kai Zul, Eliminate Preceptor Maalev, Eliminate Preceptor Vaasti, Return to Captain Maddox; reward: 9400
+  - related mob Preceptor Gissa (not in the archived bestiary pages)
+- **TR MMO DB NPC** [Captain Maddox](https://web.archive.org/web/20081121161255/http://tr.mmodb.com/bestiary/captain-maddox-746.php): Quest NPC, location Antaeus Hollow, zone Descent (starts this quest)
+
+- **Requires (name not matched to a mission):** Level 46 ??? — source: [TaRapedia](https://tabularasa.fandom.com/wiki/Drill_Instructors)
 
 ### 1470 — Take it or Leave it
 
