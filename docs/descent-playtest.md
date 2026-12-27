@@ -58,3 +58,13 @@ All three missions had one completion each in the test character's history. Trav
 **Assisted client** The test character used GM travel to Fort Virgil, invisibility and scripted controls. After distracting Bernstein, the player used the hub and walked with Sara through the tunnel to Murray. Three client jumps at the pad returned the player to Cannell. Both continue choices worked. The final report enabled the reward. In 1359 the direct walk after accepting inside the first marker missed credit. Re-entering from Cannell worked, followed by the armor shop, hospital and turn-in. The character database recorded one completion per mission and zero remaining telechutes.
 
 **Regression checks** 48 checks passed before the final 1359 radius change. The final focused run passed 38 checks including the crossing from the telechute return to the 3 m marker, SQLite rollback, paired migration operations and 29 readiness walks with no flagged risks. Repeat the direct approach with the final marker in a fresh client. All normal checks, two-player visibility, MySQL execution and the full suite remain open.
+
+## Set 3a · Dig sites and Fortuna
+
+- [ ] 1405 Thieves in the Night. Accept from Daro. Check the Light Benders at the peripheral site, ranged sight lines, personal corpse loot and natural refill. Count ten pickups, time the hunt, check no eleventh drop and return to Daro. Try abandon and retry with pieces held.
+- [ ] 1406 Just the Artifacts, Man. Accept at Montefell. Use the village waypoint and speak to Daro while 1405 is also available. Check one artifact, full inventory, abandon cleanup, relog and one turn-in at Montefell.
+- [ ] 1462 Defender of the Weak. Accept from Ford, reach Albert at the dig, walk the worker back to Fortuna and turn in. Watch for stuck or missing followers, including after relog, abandon and retry, waypoint travel and two players on the same step. Record any arrival credit without the worker.
+
+### Automated verification on 27 December 2026
+
+All 45 focused checks passed after a deliberate wrong Daro package pin failed and was restored. Generated SQLite scripts reproduced the upgrade and restored all 25 compared tables on rollback. The harness exercised the stolen-item cap, wrong source, actual loot pickup, retained items on retry, Daro's issue and cleanup, failed turn-ins, owner follow, abandon cleanup, escort retry and single rewards. Readiness checked 37 walk rows and four pools. The dig missions have no assisted or normal client passes yet.
