@@ -68,3 +68,21 @@ All three missions had one completion each in the test character's history. Trav
 ### Automated verification on 27 December 2026
 
 All 45 focused checks passed after a deliberate wrong Daro package pin failed and was restored. Generated SQLite scripts reproduced the upgrade and restored all 25 compared tables on rollback. The harness exercised the stolen-item cap, wrong source, actual loot pickup, retained items on retry, Daro's issue and cleanup, failed turn-ins, owner follow, abandon cleanup, escort retry and single rewards. Readiness checked 37 walk rows and four pools. The dig missions have no assisted or normal client passes yet.
+
+## Set 3b · Pieces of History
+
+- [ ] 1463 Accept from Curator Yardley at Beatrice Falls. Check that the ten personal Artifact Storage Kits are visible and reachable. Try a full mission bag, repeat an opened kit, relog midway and meet a second owner at the same kit. Confirm ten distinct shards in any order, no credit for the 1405 pieces, cleanup on abandon, fresh kits on retry and one reward from Yardley. Verify the final route across the bridge and back via the east bank without GM travel.
+
+### Automated verification on 27 December 2026
+
+49 focused checks passed on the updated layout. Readiness covered 49 walk rows, ten interactions and ten object states without a flagged risk. The harness rejected use argument 1, opened with 3, preserved state 201 after detach and reload, isolated two owners, retried a full bag and a failed reward, and cleaned up on abandon and payout. Deliberately changing the expected name to 175 failed against the actual 176. Restoring it passed all three kit tests. Generated SQLite upgrade, rollback and reapply matched 25 tables. Migration operations matched between providers. MySQL execution remains open.
+
+### Assisted dig runs on 27 December 2026
+
+These runs used the private SQLite upgrade from 20271227000400 before replacing the northern kit. Normal checks are still open.
+
+- Bot 1463 finished in 3m47s. The bot initially lacked its client lookup file and tried 1 before succeeding with 3. Restored the tester's use-arguments file, which explicitly lists 7112 as 3. The real client independently sent 3.
+- Bot 1405 finished in 3m02s with GM kills and natural refills. The bot printed zero new items on some pickups that increased an existing stack. The private inventory reached ten before payout. Combat time and visibility still need a normal run.
+- Bot 1462 finished in 3m14s. The private worker followed from the dig toward Fortuna. Bot 1406 finished in 19 seconds with three assisted moves.
+- Real client 1463 showed “Artifact Storage Kit” and used action 80 with argument 3. GM travel to Yardley and the old northern kit, invisibility, immunity and scripted movement were used. The return from the bridge needed a detour via (-478, 590, 419) and the open kit near (-474.5, 458) in X/Z needed a sidestep west. Ten shards enabled the handoff and payout removed all ten.
+- Real client 1406 used GM travel between the contacts. Daro offered both the 1406 continuation and 1405. Choosing 1406 gave one artifact and enabled the handoff. Montefell removed it. Database history showed one completion per tested character and mission, with no remaining dig items. Real client 1405 and 1462, a repeat on the final 1463 layout and all normal passes remain open.

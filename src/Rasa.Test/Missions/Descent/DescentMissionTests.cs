@@ -11,8 +11,8 @@ namespace Rasa.Test.Missions.Descent
     [TestClass]
     public class DescentMissionTests
     {
-        internal static readonly uint[] MissionIds = { 1348, 1351, 1359, 1405, 1406, 1462, 1496, 1539, 1542 };
-        internal const int Indicators = 24;
+        internal static readonly uint[] MissionIds = { 1348, 1351, 1359, 1405, 1406, 1462, 1463, 1496, 1539, 1542 };
+        internal const int Indicators = 34;
         private const string Revision = "descent_1_16_5";
 
         [TestMethod]
@@ -29,20 +29,20 @@ namespace Rasa.Test.Missions.Descent
             {
                 Assert.IsTrue(h.Manager.LoadedMissions[d.MissionId].IsOperational);
                 Assert.AreEqual<uint?>(10000050, d.CategoryId);
-                Assert.AreEqual<uint?>(d.MissionId switch { 1405 => 820011U, 1406 => 820001U, 1462 => 820013U, 1496 => null, 1539 or 1542 => 820002U, _ => 820007U }, d.GiverId);
-                Assert.AreEqual<uint?>(d.MissionId switch { 1405 => 820011U, 1406 => 820001U, 1462 => 820013U, 1496 => 820001U, 1539 or 1542 => 820002U, 1351 => 820010U, _ => 820007U }, d.ReceiverId);
-                Assert.AreEqual<uint?>(d.MissionId switch { 1348 => 10992U, 1351 => 11040U, 1359 => 11178U, 1405 => 12086U, 1406 => 12091U, 1462 => 13023U, 1496 => 13347U, 1539 => 13894U, _ => 13952U }, d.ClientNameTextId);
+                Assert.AreEqual<uint?>(d.MissionId switch { 1405 => 820011U, 1406 => 820001U, 1462 => 820013U, 1463 => 820016U, 1496 => null, 1539 or 1542 => 820002U, _ => 820007U }, d.GiverId);
+                Assert.AreEqual<uint?>(d.MissionId switch { 1405 => 820011U, 1406 => 820001U, 1462 => 820013U, 1463 => 820016U, 1496 => 820001U, 1539 or 1542 => 820002U, 1351 => 820010U, _ => 820007U }, d.ReceiverId);
+                Assert.AreEqual<uint?>(d.MissionId switch { 1348 => 10992U, 1351 => 11040U, 1359 => 11178U, 1405 => 12086U, 1406 => 12091U, 1462 => 13023U, 1463 => 13028U, 1496 => 13347U, 1539 => 13894U, _ => 13952U }, d.ClientNameTextId);
             }
             var steps = h.World.MissionObjectiveDefinitionEntries.AsNoTracking().Where(o => o.ContentRevision == Revision)
                 .OrderBy(o => o.MissionId).ThenBy(o => o.ObjectiveId).ToArray();
             CollectionAssert.AreEqual(new uint[] { 11002,11004,11019,11021,11027,11032,11029,
-                11102,11107,11129,13412,11129,11318,11320,11322,12251,13215,13218,13208,13211,
+                11102,11107,11129,13412,11129,11318,11320,11322,12251,13215,13218,13208,13211,13950,13950,
                 13352,13355,13358,13404,13944,13947,14212,14214,14217 },
                 steps.Select(o => (uint)o.ClientNameTextId).ToArray());
             foreach (var step in steps)
                 Assert.AreEqual(step.ClientNameTextId + 1, step.ClientBodyTextId);
-            Assert.AreEqual<uint?>(13946, steps[24].ClientCounter0TextId);
-            Assert.AreEqual<uint?>(13949, steps[25].ClientCounter0TextId);
+            Assert.AreEqual<uint?>(13946, steps[26].ClientCounter0TextId);
+            Assert.AreEqual<uint?>(13949, steps[27].ClientCounter0TextId);
             long Count(string sql) => h.World.Database.SqlQueryRaw<long>("SELECT COUNT(*) AS Value FROM " + sql).Single();
             Assert.AreEqual(1L, Count("creature c JOIN npc_package p ON p.id=c.id WHERE c.id=820011 AND c.name_id=9545 AND p.package_id=1656"));
             Assert.AreEqual(1L, Count("creature c JOIN npc_package p ON p.id=c.id WHERE c.id=820012 AND c.name_id=9688 AND p.package_id=1772"));
@@ -77,6 +77,10 @@ namespace Rasa.Test.Missions.Descent
             }
             Check();
             Assert.AreEqual(5L, Count("spawnpool WHERE id BETWEEN 820011 AND 820015"));
+            Assert.AreEqual(1L, Count("creature WHERE id=820016 AND name_id=9543"));
+            migrator.Migrate("20271227000400_Descent_digs");
+            Assert.AreEqual(0L, Count("creature WHERE id=820016"));
+            Assert.AreEqual(9L, Count("mission_content_definition WHERE content_revision='descent_1_16_5'"));
             migrator.Migrate("20271227000300_Descent_club_routes");
             Assert.AreEqual(0L, Count("creature WHERE id BETWEEN 820011 AND 820015"));
             Assert.AreEqual(0L, Count("npc_package WHERE id IN (820011,820012)"));
