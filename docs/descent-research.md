@@ -402,3 +402,26 @@ The first patrol design passed spacing against other spawns but came within 14.2
 Searches for the mission titles with Shaw, Richardson, Kayle and Sarbuk yielded no corroborating walkthrough. In the 01500 SQLite copy none of the five named creatures exists and 2163 has no spawn pools. Enabled links 107 and 129 use each other's landing points and a 6 m radius. Check arrival protection and squad return before relying on them.
 
 The client floor probe found two-way approaches from the exterior link to (26.93,443.14,-299.12) and (26.93,440.32,-287.12), and from the interior link to (188.17,32.69,43.98). Several nearby exterior points including (46,444.2,-316.4) failed in both directions. These are geometry samples only. Test the full escort, proximity triggers and both transfers separately before selecting positions.
+
+### Inferno route and abandonment checks
+
+The [March 2008 patch 1.6 notes](https://www.engadget.com/2008-03-26-tabula-rasa-patch-1-6-going-live-soon.html) record a fix for the number of spawns removed on abandoning Raging Inferno. This supports cleaning up mission spawns on abandon (secondary source, 0.5). The note does not identify which actors or how many. Test two players at Shaw, abandon one escort, and check that the other party, shared contacts and fresh retry remain available.
+
+A client floor survey from the outpost toward Camp Cato found four possible starting points. Both directions passed at 0.6 m half-width between each point and the exterior approach (26.9251,443.13852,-299.1158). These are measured samples from the 01500 World, with no NPCs placed.
+
+| Candidate XYZ | Approximate walk to approach | Forward floor samples |
+| --- | ---: | ---: |
+| -304, 505.6, 20 | 479.7 m | 924 |
+| -280, 497, 0 | 445.9 m | 860 |
+| -170, 441.2, -113.2 | 275.5 m | 545 |
+| -74.4, 441.2, -214.8 | 135.2 m | 266 |
+
+The closest existing spawn pool centre to any of these forward samples was 531166 at 205.89 m in 3D. Recheck patrols, visibility, actor following and aggro after placement. The final 18 m from the approach to link 107 passed in both directions. Keep Richardson clear of its 6 m trigger. A direct navmesh query from waypoint 186 stopped near (-247.6,688.6,-399.2). The reverse stopped near (-285.6,673.2,-395.2). This leaves a gap in the tested route from Fort Virgil.
+
+**Camp Cato to Inferno.** The combined walk from 361 to 107 passed the client floor and 0.6 m half-width checks in both directions. Follow these X/Z bends in order from Camp Cato, reversing them on return.
+
+1. From (-248.4, -323.4) go through (-301.5, -270.9), (-294.25, -237.95) and (-335, -205). The direct path clipped a knee-high obstruction.
+2. Use (-398.48, -183.93), (-410, -177) and (-380, -171). At the next turn use (-254, -161) downhill and (-253.4, -161) uphill. Using the downhill bend in reverse produced a 1.11 m step where the floor check allows 1.10 m.
+3. Continue via (-278, -125), (-304, 20) and (26.9251, -299.1158) to the entrance.
+
+The outbound walk covered 1,172 m in 2,227 floor samples and the return covered 1,163 m in 2,210 samples. The nearest pool with a faction 0 first creature was mortar 592293 at 170.33 m outbound and 174.09 m returning. This checks static centres only. Check actual movement around the narrow uphill turn in normal play.

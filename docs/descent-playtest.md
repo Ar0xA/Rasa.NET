@@ -276,3 +276,18 @@ The final 23-mission survey passed 86 waypoint walk rows. All six endpoints pass
 ### Set 6 · Concurrent missions
 
 On e4796b33 with the new regression, the harness accepted all three offers together. Killing Vaasti left Crowley's count at zero. After one Guard kill, abandoning and retaking 1468 across a reload reset all four preceptors, retained one Guard credit and left the beacon objective incomplete. Neither dead enemy respawned on reacceptance. All 76 targeted checks and three additional Guard and migration probes passed.
+
+## Set 7 · Normal play, Outpost Inferno access
+
+- [ ] Walk the route from Fort Virgil past Camp Cato to Inferno without GM movement. Record stops and which paths were open.
+- [ ] Enter together, check that the squad sees the same occupants and a separate group has its own copy. Step away from the door and back through it. Return to the squad, then have the leader leave first.
+
+### Set 7 · Assisted play
+
+No assisted run yet.
+
+### Set 7 · Automated verification
+
+DescentInfernoTests loads links 107 and 129 from the migrated World. It moves a leader and member toward each door in steps of at most one metre and processes the live link worker and map load. The member leaves and rejoins before the leader leaves. All six crossings used the expected maps and protected the arrival from an immediate return. The outsider lookup created a separate squad instance. The harness supplies squad membership directly. It does not exercise party invitations.
+
+See the [floor survey](descent-research.md#inferno-route-and-abandonment-checks) for the candidate approaches. Escort behavior and full normal travel remain unverified.
