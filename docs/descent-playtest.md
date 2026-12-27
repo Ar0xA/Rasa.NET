@@ -32,3 +32,11 @@ Migration 20271227000100_Descent_fort_virgil ran against a fresh private SQLite 
 | 1542 | Rewarded in 2m37s | Two jumps, GM kills, corpse pickups 1–10, one Lerch interaction, control 111194 and Burr turn-in |
 
 In the muted real client, 1496 appeared on map arrival. Declining, walking out and returning triggered a second call. Accepted, walked to Arvis and used hub 363 to reach 384. Reverse travel also worked. Repeating the ascent from the west stalled near the crafting stations at (-322.36, 714, -646.90). Retest the direct approach from Arvis and the western route manually. Used GM travel to resume upstairs, walked to Chen, Reynolds, North and Montefell and took reward choice 1. Verified completion in character history. Both hunts appeared at Burr and accepted with separate counters.
+
+### Real client follow-up on 40363933
+
+All three missions had one completion each in the test character's history. Travel and protection were assisted. Keep the boxes open.
+
+- 1496 repeated the ascent successfully from beside Arvis via (-323.43, 714.12, -648.16). Allow time for the transfer to register. Starting inside Arvis or trying to walk directly through the crafting stations can stall the helper.
+- 1539 the first ability from about 11 m did no damage. Closer primary fire defeated Maximillian, leaving ordinary Mox at zero. Primary fire and natural refills brought the second counter to ten. Burr paid reward choice 1.
+- 1542 three primary-fire kills left the item count at zero. Looting the corpses incremented it. Used GM kills for the remainder and looted each corpse. Verified ten 111193 before Lerch, ten 111193 plus one 111194 after one conversation, and neither item after Burr paid reward choice 1. Abandon and reaccept covered in harness only.

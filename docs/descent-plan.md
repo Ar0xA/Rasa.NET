@@ -4,9 +4,9 @@
 
 Branch `descent_quests` starts at `abyss_quests` fa02104c (PR #234), including upstream development 633781a7. The dropship branch is separate. Refresh both refs before integration and check migration ordering with other open content PRs. Keep gameplay work in this branch.
 
-**Status** Set 1 implemented on the planning commit ddfc0e1b. Migration 20271227000100_Descent_fort_virgil covers 1496, 1539 and 1542. The four-map scan, local readiness and 41 focused checks passed. See the [playtest log](descent-playtest.md) for assisted runs and open checks. Only the private test environment has been migrated. No PR or deployment. Of 41 IDs reviewed, 1631 was already enabled and 1913 is deferred. 36 candidates remain after this batch, including possible variants.
+**Status** Set 1 implemented in 40363933 following planning commit ddfc0e1b. Migration 20271227000100_Descent_fort_virgil covers 1496, 1539 and 1542. The four-map scan, local readiness and 41 focused checks passed. See the [playtest log](descent-playtest.md) for assisted runs and open checks. Only the private test environment has been migrated. No PR or deployment. Of 41 IDs reviewed, 1631 was already enabled and 1913 is deferred. 36 candidates remain after this batch, including possible variants.
 
-**Next action** Start set 2 with 1351. Use the [research ledger](descent-research.md) to trace Bernstein's distraction, verify the hidden escort acquisition and plot a safe escort to Murray. Prototype detection, loss and restart before adding 1348 and 1359. Keep the three set 1 normal-play checks open.
+**Next action** Continue set 2 with 1351. Both prototype guard transitions passed with substitute NPCs. Use the [research ledger](descent-research.md) for tested floor coordinates and the hub crossing. Bind the real contacts and personal escort, then test loss, restart and simultaneous players before adding 1348 and 1359. Keep the three set 1 normal-play checks open.
 
 ## Before set 1
 
