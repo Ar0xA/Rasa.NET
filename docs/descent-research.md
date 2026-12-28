@@ -834,3 +834,16 @@ The western run started at X/Z (−63.75, −57), camera yaw 180° with about 3.
 The rear run began at (353, 212.438, −176), yaw 0° with about 3.6° error. Space after 0.43 s and 1.71 s forward reached (353.699, 199.013, −165.031). The targeting ledge required no jump. From (113, 173.623, −73), 0.55 s forward at the same yaw reached (113.234, 161.285, −69.322).
 
 RecordedGrottoLandingsJoinTheSurveyedWalks checks chest clearance between the rounded samples, server collision and the short two-way walk from each landing to the existing survey. It rejects the walk up from the missed western landing. Keep airborne segments separate from the walking graph. No estimate, mission data or server physics changed.
+
+### Set 12b · Armor, Sprint and local shaft IDs · 28 December 2026
+
+The private World joins itemtemplate_requirement_skill to itemtemplate_itemclass, equipableclass and entityclass. All ten templates below match the five equipment slots, level 50 armor class names and skill rank 1. The test character used a fresh copy of the same saved state for each set. Skill 165 and the drawer entry for ability 401 used the same rank.
+
+| Armor skill | Helmet, boots, gloves, vest, legs | Sprint rank | Off | On |
+| --- | --- | ---: | ---: | ---: |
+| Motor Assist 19 | 15687, 11562, 13740, 12201, 12167 | 1 | 7.17 m/s | 8.59 m/s |
+| Hazmat 30 | 15933, 15932, 15931, 12280, 12447 | 5 | 6.50 m/s | 10.37 m/s |
+
+Horizontal speeds use displacement between the second and fifth helper samples divided by elapsed sample time on each western run. The server applies 2% per Motor Assist piece at rank 1 (ArmorSkills.MovementPercent) and multiplies movement effects. The measured ratios match the 120% and 160% Sprint modifiers within sampling precision. The client also reported adrenaline dropping from 400 to 340 and 400 to 364 respectively. These two configurations leave the minimum required speed unknown. Both crossed with Sprint off.
+
+The full suite on 4b0a8608 found the personal waypoint test compared **all** placed teleporter IDs to the entity allocation floor of 1000. Shaft IDs 1000–1003 are local passages (type 1). DynamicObjectManager.CreateListOfWaypoints checks both discovery type and destination type. Only type 2 windows include temporary return points. The corrected test keeps the 1000 bound for waypoints and deliberately gives a local pad the same ID as a deployed return point, including a stale waypoint discovery. The packet must still list only the two actual waypoints plus the return point, and the return must work. No changes to server behavior, IDs or migrations.

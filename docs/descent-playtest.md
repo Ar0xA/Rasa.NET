@@ -795,3 +795,18 @@ No damage message appeared for the successful trials. The tester had accelerated
 **Build and verification.** The private 03900 kit used a scratch Game DLL (SHA-256 prefix 8dd74582bcbd) with an extra ApplyShutdown call in GrottoStalkers. The movement trials did not exercise mission progression. The first 32 checks passed. After synchronizing the scratch source with the branch, 30 overlapping checks passed including the recorded landings, Stalker, Secret and fall damage tests. The private kit now contains the rebuilt DLL. The client, servers and display have stopped.
 
 - [ ] Repeat on the synchronized build with Hazmat and Motor Assist armor and different Sprint ranks. Check normal health and recovery, then test the continuous mission route. Leave all three global readiness findings open until the route is verified.
+
+### Set 12b · Assisted armor trials · 28 December 2026
+
+**Assisted real client.** Two muted, loopback-only sessions on 03900 with the synchronized Game DLL (SHA-256 prefix 167ec6d390bc) used the same level 50 GM character from separate copies. Both entered through link 820103. GM positioning, invisibility, modified equipment and skills, and a spawned hologram killed by GM command to fill adrenaline make these assisted trials. The client confirmed immunity off before the crossings. Both sessions stopped.
+
+| Configuration | Western jump without Sprint | Western jump with Sprint | Rear jump without Sprint | Targeting drop |
+| --- | --- | --- | --- | --- |
+| Motor Assist, Sprint 1 | −62.82, 200.84, −71.93 | −62.70, 200.55, −73.86 | 353.72, 199.01, −164.63 | 113.21, 161.37, −69.67 |
+| Hazmat, Sprint 5 | −62.88, 200.90, −71.07 | −62.76, 200.69, −72.93 | 353.72, 199.01, −164.66 | 113.23, 161.28, −69.32 |
+
+Landings are X, Y, Z. The western starts were (−63.75, 204.21, −57). With Sprint active, jump after 0.32 s and hold forward for 1.94 s total in Motor Assist, or 0.26 s and 1.55 s in Hazmat. These are recorded inputs. Timing can vary. Each crossing showed 20,000 health in the sampled readings with accelerated recovery. An unrelated GM setup teleport to (12, 227, −113) caused a fall and a 20,000 environmental damage message. Avoid that setup point.
+
+**Automated checks.** 48 focused checks passed for personal waypoints, shafts, movement and Sprint. Five overlapping checks passed with the new landing traces, including the corrected waypoint ID check. The original full suite is running on an earlier revision and has reported the old ID assertion.
+
+- [ ] Walk the complete route with 1772 active and record the actual jumps, damage, puzzle, encounter, shrine and return in the same copy. Verify normal play separately. None of the eight individual crossings counts as a mission completion.

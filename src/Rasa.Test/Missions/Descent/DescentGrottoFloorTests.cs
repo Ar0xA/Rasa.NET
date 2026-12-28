@@ -62,6 +62,33 @@ namespace Rasa.Test.Missions.Descent
                 new(113.234f, 165.933f, -69.322f), new(113.234f, 162.648f, -69.322f), new(113.234f, 161.285f, -69.322f),
             ]);
 
+            // Set 12b. The same run-up with different armor and Sprint ranks lands
+            // at different points along the western cave floor.
+            // Motor Assist, Sprint rank 1
+            Check(new(-63.75f, 200.293f, -69.5f),
+            [
+                new(-63.75f, 204.206f, -57.0f), new(-63.701f, 204.267f, -57.796f), new(-63.553f, 204.016f, -60.177f),
+                new(-63.41f, 205.213f, -62.472f), new(-63.276f, 205.7f, -64.63f), new(-63.14f, 205.559f, -66.814f),
+                new(-63.003f, 204.767f, -69.023f), new(-62.852f, 203.137f, -71.464f), new(-62.703f, 200.761f, -73.862f),
+                new(-62.703f, 200.554f, -73.862f),
+            ]);
+            // Hazmat, Sprint rank 5
+            Check(new(-63.75f, 200.293f, -69.5f),
+            [
+                new(-63.75f, 204.206f, -57.0f), new(-63.595f, 203.811f, -59.491f), new(-63.433f, 205.069f, -62.097f),
+                new(-63.25f, 205.752f, -65.045f), new(-63.077f, 205.674f, -67.837f), new(-62.904f, 204.891f, -70.619f),
+                new(-62.76f, 203.404f, -72.933f), new(-62.76f, 201.037f, -72.933f), new(-62.76f, 200.695f, -72.933f),
+            ]);
+
+            // Sprint off. Connect the observed Motor Assist and Hazmat landings to
+            // the same walking legs as the Mech run, in both directions.
+            CheckRoute(geometry, copy, pads, null,
+                [new(-62.823f, 200.839f, -71.927f), new(-63.75f, 200.293f, -69.5f), new(-62.876f, 200.897f, -71.071f)], [1, 2]);
+            CheckRoute(geometry, copy, pads, null,
+                [new(353.725f, 199.013f, -164.626f), new(352, 199, -164), new(353.723f, 199.012f, -164.661f)], [1, 2]);
+            CheckRoute(geometry, copy, pads, null,
+                [new(113.212f, 161.371f, -69.675f), new(113, 161.432f, -70), new(113.235f, 161.284f, -69.315f)], [1, 2]);
+
             // Releasing forward early landed on the floor below the western route.
             Vector3[] shortJump = [new(-63.094f, 188.945f, -67.568f), new(-63.75f, 200.293f, -69.5f)];
             Assert.IsNotNull(AshenFixBTests.ClientFloorLine(geometry, shortJump, shortJump[^1],

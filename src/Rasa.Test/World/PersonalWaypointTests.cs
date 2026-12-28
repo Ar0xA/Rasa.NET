@@ -230,6 +230,13 @@ namespace Rasa.Test.World
 
             var obj = f.Deploy(owner, TwoWay);
 
+            // The Grotto shafts use local ids in the entity id range. Even a stale
+            // discovery of one as a waypoint must not hide a matching return point.
+            var localId = checked((uint)obj.EntityId);
+            WaypointTravelTests.AddWaypoint(f.Manager, f.World.Map, localId, new Vector3(80, 0, 80),
+                type: WaypointType.LocalTeleporter);
+            f.Gain(owner, localId);
+
             // At the waypoint at the origin: its window lists the way back.
             f.Move(owner, f.Near.Position);
             Drain(owner);
@@ -240,7 +247,8 @@ namespace Rasa.Test.World
             Assert.AreEqual(obj.EntityId, listed.Id);
             Assert.AreEqual(obj.Position, listed.Position);
             Assert.AreEqual("Player1 Fixture", listed.OwnerName);
-            Assert.IsFalse(f.Manager.Teleporters.ContainsKey((uint)listed.Id), "the window keeps waypoints and wormholes in one list by id");
+            CollectionAssert.AreEquivalent(new uint[] { 10, 20 },
+                window.MapWaypointInfoList[1220].Waypoints.Select(w => w.WaypointId).ToArray());
 
             f.Manager.ReturnToWormhole(owner, obj.EntityId);
 
@@ -1025,9 +1033,10 @@ namespace Rasa.Test.World
             Assert.AreEqual("Portable Waypoint", row.Description);
             Assert.AreEqual(0u, row.MapContextId, "a name with no place");
 
-            // And keeps waypoints and wormholes in one list by id: a wormhole's is its entity id,
-            // and those begin where the waypoints' have long ended.
-            Assert.IsLessThan(1000u, teleporters.Where(teleporter => teleporter.MapContextId != 0).Max(teleporter => teleporter.Id));
+            // Only the waypoint window combines destinations and temporary wormhole
+            // entity ids. Local passages such as the Sanctus shafts have no window.
+            var waypoints = teleporters.Where(t => t.MapContextId != 0 && t.Type == (byte)WaypointType.Waypoint);
+            Assert.IsLessThan(1000u, waypoints.Max(t => t.Id));
             Assert.IsGreaterThanOrEqualTo(1000UL, EntityManager.Instance.GetEntityId);
         }
 
