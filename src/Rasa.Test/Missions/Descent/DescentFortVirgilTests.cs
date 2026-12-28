@@ -319,11 +319,25 @@ namespace Rasa.Test.Missions.Descent
                 Assert.AreEqual(i, W.Held(h, 111193));
                 PickUp(h, loot);
                 if (i == 4) W.Reload(h);
+                if (i == 8)
+                {
+                    W.Reload(h);
+                    Assert.AreEqual(9U, W.Held(h, 111193));
+                    Assert.IsEmpty(Topics(h, lerch, 1542));
+                    Assert.IsFalse(h.Manager.CompleteOfferedObjective(h.Client, lerch.EntityId, 1542, 2, 1));
+                    Assert.AreEqual(0U, W.Held(h, 111194));
+                }
             }
             Assert.IsFalse(Holds(AshenScavengerTests.Kill(h, map, 820006, pools), 111193));
+            W.Reload(h);
+            CollectionAssert.AreEqual(new uint[] { 2 }, Topics(h, lerch, 1542));
             Talk(h, lerch, 1542, 2);
+            W.Reload(h);
+            Assert.IsFalse(h.Manager.CompleteOfferedObjective(h.Client, lerch.EntityId, 1542, 2, 1));
+            Assert.AreEqual(10U, W.Held(h, 111193));
             Assert.AreEqual(1U, W.Held(h, 111194));
             Assert.IsTrue(h.Manager.TryAbandon(h.Client, 1542));
+            W.Reload(h);
             Assert.AreEqual(0U, W.Held(h, 111194));
             Assert.AreEqual(10U, W.Held(h, 111193));
             Accept(h, burr, 1542);
@@ -332,6 +346,7 @@ namespace Rasa.Test.Missions.Descent
             FailedTurnInPaysNothing(h, burr, 1542, 0);
             Assert.AreEqual(1U, W.Held(h, 111194));
             W.CompleteAndCheckReward(h, burr, 1542, 0, 130000, 6900);
+            W.Reload(h);
             Assert.AreEqual(0U, W.Held(h, 111193));
             Assert.AreEqual(0U, W.Held(h, 111194));
         }

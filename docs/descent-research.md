@@ -1174,3 +1174,7 @@ The level 8 and 9 enemies visible to the level 2 recruit match the route group d
 The character’s only saved hospital was 598, matching the Refugee Base Medic entry in HospitalGraveyards and the World teleporter at (357.90, 120.33, 156.52). The other Bootcamp hospital, 99, lies near extraction at (−225.35, 99.60, −70.52). The green marker inside the base did not give this recruit a closer respawn.
 
 The shipped navigation mesh turns from (256, 124, 69) toward (240, 110, 94), then runs west at Z 95 to the second bridge. The client crossed the bridge and entered through the eastern gate with all three recruits. At the gate the crates to the right of the ramp blocked forward movement. Moving left cleared them. The level 12 infantry near the northern building killed Corin before a confirmed hit on Tizzik Gi.
+
+### Set 13t · Treebacteria persistence · 28 December 2026
+
+The approved single Lerch conversation matches package 1942 on objective 2. Reloading the saved inventory and journal at nine and ten pickups confirmed the threshold. After the exchange, another objective 2 request could not duplicate control 111194. The player still carried ten samples 111193 until turn-in. This verifies the server implementation of the earlier decision. No new estimates or changes to mission data.

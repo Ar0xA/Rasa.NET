@@ -1231,3 +1231,9 @@ After another fight, Corin logged out to character selection on the first bridge
 **Normal prerequisite play** Resumed the 13r save. Crossed the second bridge into Denzil’s Caldera with all three recruits and entered the AFS base. Tizzik Gi remains active. After three deaths across the attempts, each followed by a normal medic return, logged out at the tent. Verified 3,760 XP, 326 credits, 17 rounds loaded, no fallen escort records, and unchanged objectives and reward history. No helper, GM commands, assisted play or progress edits. The preserved 13r bridge save is closer for another attempt. All 39 normal Descent checks remain open.
 
 **Automated** All 19 targeted recovery and navigation tests passed. The recovery cases now use World hospital 598 and check for a complete navigation path from each restored escort to the living boss. Combat survival and actual following still require playtesting. The older clean suite remains in progress.
+
+### Set 13t · Treebacteria reload checks and two bridge attempts · 28 December 2026
+
+**Automated** All six DescentFortVirgilTests passed on SDK 10.0.404. After reloading at nine samples Lerch offered no topic and rejected a direct completion request. At ten he offered only objective 2. A repeat request after reload failed and left exactly one control item. Abandonment preserved the samples and removed the control. After reacceptance and another exchange, a failed turn-in preserved the control and a successful turn-in cleared both items across reload. The older clean suite is still running.
+
+**Normal prerequisite play** Two independent copies of the 13r save reached the second bridge. Corin died there both times and returned to the medic with the squad on the second attempt. Neither attempt tested the south side of the base. Resume 1994 objective 1 from 13r. No assisted run, helper, GM commands or progression edits. All 39 normal Descent checks remain open.
