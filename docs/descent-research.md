@@ -1150,3 +1150,11 @@ For stacked markers use LootInfo template 111208, GotLoot class 26470 and Update
 ### Set 13o · Equipment and range checks · 28 December 2026
 
 The 1992 tracker asks the recruit to equip gear. In the real client the first right-click on boots 13066 completed objective 2 while the other four items remained in the backpack. This agrees with CompleteGearingUp in BootcampEndToEndTests. The crate gave 20 cartridges. After loading and hitting a dummy once, the saved rifle 13713 held 19 rounds. Lightning used the first ability slot after Hartmann’s second briefing. The XP delta matched BootcampGearingUpTests and the client chat. No tuning change or new estimate.
+
+### Set 13p · Bootcamp death during the approach to Tizzik Gi · 28 December 2026
+
+The private server recorded death, disconnect, then hospital arrival. The client exit cause remains unknown. The real client returned to the medical tent with objective 1 active. That establishes preserved progression. It does not establish how many escorts returned.
+
+MapChannelManager.RemovePlayer detached the mission scenes before RemovePlayerCharacter called PlayerDeath.PlayerLeaving. At that point RecoverBootcampEscorts could no longer find the running experience to clear defeat records. Reproducing that order with one fallen escort brought back only two. Recover dead Bootcamp players before detach when no transfer is pending. The existing later call checks for death and skips players who already revived. Other maps retain their removal order.
+
+The regression case runs removal while dead and uses the fixture character store to save the resulting position. ReconnectFresh does not populate the new player's coordinates, so the position assertion reads the stored character. The test checks the restored squad and objectives on a fresh instance. No quest data or estimates changed.

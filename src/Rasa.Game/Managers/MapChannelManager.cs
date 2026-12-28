@@ -1429,6 +1429,13 @@ namespace Rasa.Managers
         /// </summary>
         public void RemovePlayer(Client client, bool logout)
         {
+            // Bootcamp hospital recovery needs the active scene to clear fallen escort records.
+            // After detachment the player would revive alone on the next login.
+            if (client.Player.State == CharacterState.Dead && client.PendingTransfer == null &&
+                client.Player.MapChannel?.MapInfo.MapContextId ==
+                    global::Rasa.Missions.Content.Bootcamp.BootcampEntryDefinition.BootcampPrivateMapContextId)
+                RemovalStep(client, "recovering at the Bootcamp hospital", () => PlayerDeath.PlayerLeaving(client));
+
             // Out of the mission scenes, and back to where a transfer still under way started,
             // before anything reads which map the player is on.
             RemovalStep(client, "leaving mission scenes", () => DetachMissionScenes(client, client.Player.MapChannel));

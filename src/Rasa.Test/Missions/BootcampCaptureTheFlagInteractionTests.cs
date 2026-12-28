@@ -321,11 +321,12 @@ namespace Rasa.Test.Missions
         }
 
         [TestMethod]
-        [DataRow(0, false)]
-        [DataRow(1, false)]
-        [DataRow(3, false)]
-        [DataRow(3, true)]
-        public void MedicalTentRestoresAllThreeEscortsIncludingTheFallenWithoutResettingObjectives(int killedEscorts, bool bossKilled)
+        [DataRow(0, false, false)]
+        [DataRow(1, false, false)]
+        [DataRow(3, false, false)]
+        [DataRow(3, true, false)]
+        [DataRow(1, false, true)]
+        public void MedicalTentRestoresAllThreeEscortsIncludingTheFallenWithoutResettingObjectives(int killedEscorts, bool bossKilled, bool disconnectWhileDead)
         {
             using var harness = BootcampRuntimeTestHarness.Create(useWorldContent: true);
             ReachTizzik(harness);
@@ -350,32 +351,42 @@ namespace Rasa.Test.Missions
                 harness.Client.Player.State = CharacterState.Dead;
                 harness.Client.Player.Attributes[Attributes.Health].Current = 0;
 
-                PlayerDeath.ReviveMe(harness.Client, null);
-
-                Assert.IsTrue(Vector3.Distance(harness.Client.Player.Position, tent) < 2);
-                var escorts = Actors(harness).Where(actor => EscortIds.Contains(actor.DbId) && actor.State != CharacterState.Dead).ToArray();
-                CollectionAssert.AreEquivalent(EscortIds, escorts.Select(actor => actor.DbId).ToArray());
-                foreach (var escort in escorts)
+                if (!disconnectWhileDead)
                 {
-                    Assert.IsTrue(Vector3.Distance(escort.Position, tent) < 8, $"Escort {escort.DbId} was left at {escort.Position}");
-                    Assert.AreEqual(harness.Client.Player.Id, escort.SpawnPool.FollowOwnerCharacterId);
-                    AssertGrounded(harness, escort);
-                }
-                foreach (var objective in objectives)
-                    Assert.AreEqual(objective.Value, harness.Client.Player.Missions[1994].Objectives[objective.Key].State);
-                if (bossKilled)
-                    Assert.IsFalse(Actors(harness).Any(actor => actor.DbId == BootcampRuntimeTestHarness.TizzikGiCreatureId && actor.State != CharacterState.Dead));
+                    PlayerDeath.ReviveMe(harness.Client, null);
 
-                // A new death must be recorded after recovery, then cleared by the next recovery.
-                KillWithPlayerMissile(harness, escorts[0]);
-                harness.Client.Player.State = CharacterState.Dead;
-                harness.Client.Player.Attributes[Attributes.Health].Current = 0;
-                PlayerDeath.ReviveMe(harness.Client, null);
-                Assert.AreEqual(3, Actors(harness).Count(actor => EscortIds.Contains(actor.DbId) && actor.State != CharacterState.Dead));
+                    Assert.IsTrue(Vector3.Distance(harness.Client.Player.Position, tent) < 2);
+                    var escorts = Actors(harness).Where(actor => EscortIds.Contains(actor.DbId) && actor.State != CharacterState.Dead).ToArray();
+                    CollectionAssert.AreEquivalent(EscortIds, escorts.Select(actor => actor.DbId).ToArray());
+                    foreach (var escort in escorts)
+                    {
+                        Assert.IsTrue(Vector3.Distance(escort.Position, tent) < 8, $"Escort {escort.DbId} was left at {escort.Position}");
+                        Assert.AreEqual(harness.Client.Player.Id, escort.SpawnPool.FollowOwnerCharacterId);
+                        AssertGrounded(harness, escort);
+                    }
+                    foreach (var objective in objectives)
+                        Assert.AreEqual(objective.Value, harness.Client.Player.Missions[1994].Objectives[objective.Key].State);
+                    if (bossKilled)
+                        Assert.IsFalse(Actors(harness).Any(actor => actor.DbId == BootcampRuntimeTestHarness.TizzikGiCreatureId && actor.State != CharacterState.Dead));
+
+                    // A new death must be recorded after recovery, then cleared by the next recovery.
+                    KillWithPlayerMissile(harness, escorts[0]);
+                    harness.Client.Player.State = CharacterState.Dead;
+                    harness.Client.Player.Attributes[Attributes.Health].Current = 0;
+                    PlayerDeath.ReviveMe(harness.Client, null);
+                    Assert.AreEqual(3, Actors(harness).Count(actor => EscortIds.Contains(actor.DbId) && actor.State != CharacterState.Dead));
+                }
+                harness.Maps.RemovePlayer(harness.Client, false);
+                // The fixture uses its own character store instead of the server singleton.
                 using (var unit = harness.Context.CreateChar())
                     unit.ExecuteTransaction(() => unit.Characters.SaveCharacter(harness.Client.Player));
-                harness.Maps.RemovePlayer(harness.Client, false);
                 harness.ReconnectFresh();
+                Assert.AreNotEqual(CharacterState.Dead, harness.Client.Player.State);
+                using (var unit = harness.Context.CreateChar())
+                {
+                    var saved = unit.Characters.Get(harness.Client.Player.Id).GetPositionVector();
+                    Assert.IsTrue(Vector3.Distance(saved, tent) < 2, $"Expected recovery at {tent}, saved {saved}.");
+                }
                 var restored = Actors(harness).Where(actor => EscortIds.Contains(actor.DbId)).ToArray();
                 Assert.AreEqual(3, restored.Length, "recovery must survive the next logout");
                 Assert.IsTrue(restored.All(actor => actor.State != CharacterState.Dead &&

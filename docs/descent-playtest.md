@@ -1201,3 +1201,11 @@ The client reached Merrick with 20 markers after the 108-sample final walk. The 
 **Save verification** The stopped save had one reward each for 1990 and 1992, 1,350 XP, 300 credits, four armor pieces equipped, 19 rounds loaded and only objective 4 active for 1994. Both account levels remained zero. No GM commands, helper, save edits or assisted client run. All 39 normal Descent checks remain open.
 
 **Automated** All 34 targeted Gearing Up and Bootcamp end-to-end tests passed on SDK 10.0.404. The separate clean suite was still running.
+
+### Set 13p · Capture the Flag through the breach · 28 December 2026
+
+**Normal prerequisite play** DeSimone awarded 1,750 XP and level 2. The bridge approach triggered the blast and the tunnel advanced the objective to Tizzik Gi. Corin died beyond the second bridge. The client window closed unexpectedly and the server logged a disconnect followed by hospital recovery. On reconnect the tracker still targeted Tizzik Gi and the doorway remained open. An escort was visible at the tent. The full squad count was unverified.
+
+After another fight, Corin logged out to character selection on the first bridge. The stopped save had 3,282 XP, 309 credits, 20 rounds loaded, 1994 objectives 4 and 2 complete, 1 active and 3 pending. Only 1990 and 1992 were rewarded. No GM commands, helper, save edits or assisted client session. All 39 normal Descent checks remain open.
+
+**Automated** Before the fix, 32 Capture the Flag and Bootcamp chain tests passed. The existing escort timing quarantine skipped one. The new disconnect regression restored two escorts on the original client kit’s server binary. The other four recovery cases passed. All five passed on the fixed binary, as did 42 related death, logout and reconnect checks. The separate clean suite was still running against earlier code. The new recovery order still needs a real client check.
