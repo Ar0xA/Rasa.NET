@@ -1024,3 +1024,9 @@ In a local scan of 69 faction-zero pools across all six creature slots, the shar
 **ESTIMATE (0.3)** Include 531024 at pools 531137, 531143, 531151, 531152, 531161 and 531168 using the existing personal drop rules. This treats the Upper Resonator defenders as one group. Lower Resonator and road patrols such as 531166 stay outside the selection. Keep the four soldiers in 820018 available under either owner. No change to rates, quantities or rewards.
 
 **Implementation** Paired migration 20271227004000_Descent_encodings updates the current 1471 binding and adds evidence 4. Downgrade restores the original creature list and removes that evidence. The optional pool list is omitted for older definitions. The loader checks pool map and creature slots. Spawn selection and loot creation check the list, and the loot dispenser retains the pool for pickup and commit checks.
+
+### Set 12y · Marker identity and reconnect · 28 December 2026
+
+The assisted client saw class 20757 with name ID 238 on the road and at the Upper Resonator. The original mission soldiers had the same class and no name ID. Both returned the same internal soldier name to the GM kill command. The packet fields distinguish the original group from the other soldiers, but cannot distinguish road and garrison pools on their own. Keep the server pool check and the Set 12x confidence of 0.3. No new historical assumptions.
+
+For stacked markers use LootInfo template 111208, GotLoot class 26470 and UpdateObjectiveItemCounter for mission 1471 objective 1. The second pickup increased the stack and counter while the bot reported zero new inventory entries. The saved stack and counter both read two after shutdown. The next login restored two without a new grant.

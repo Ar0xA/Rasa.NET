@@ -57,6 +57,14 @@ namespace Rasa.Test.Missions.Descent
                 var soldiers = map.SpawnPools.Single(pool => pool.DbId == 820018);
                 uint[] guards = [531137, 531143, 531151, 531152, 531161, 531168];
                 uint held = 0;
+                void CheckProgress()
+                {
+                    Assert.AreEqual(held, W.Held(h, 111208));
+                    var mission = h.Client.Player.Missions[1471];
+                    Assert.AreEqual(held, mission.Objectives[1].ItemCounters[26470]);
+                    Assert.AreEqual(held == 20, mission.Completeable);
+                }
+
                 void Collect(uint creature, uint pool)
                 {
                     var loot = AshenScavengerTests.Kill(h, map, creature, [pool]);
@@ -100,14 +108,25 @@ namespace Rasa.Test.Missions.Descent
                         Accept(h, Npc(map, 510155), 1471);
                     }
                     W.Reload(h);
-                    Assert.AreEqual(held, W.Held(h, 111208));
-                    Assert.IsFalse(h.Client.Player.Missions[1471].Completeable);
+                    CheckProgress();
                 }
 
-                foreach (var pool in guards.Take(5))
+                foreach (var pool in guards.Take(4))
                     Collect(531024, pool);
-                Assert.AreEqual(20U, W.Held(h, 111208));
-                Assert.IsTrue(h.Client.Player.Missions[1471].Completeable);
+                Assert.AreEqual(19U, held);
+                CheckProgress();
+
+                // Both corpses can roll the last marker. Only one pickup can count.
+                var pending = AshenScavengerTests.Kill(h, map, 820018, [820018]);
+                Assert.IsFalse(pending.LootItems.Single(item => item.ItemTemplateId == 111208).Taken);
+                Collect(531024, guards[4]);
+                h.MoveTo(pending.Corpse.Position);
+                PickUp(h, pending);
+                Assert.IsFalse(pending.LootItems.Single(item => item.ItemTemplateId == 111208).Taken);
+                Assert.AreEqual(20U, held);
+                CheckProgress();
+                W.Reload(h);
+                CheckProgress();
                 Assert.IsFalse(Holds(AshenScavengerTests.Kill(h, map, 531024, [531168]), 111208));
                 Assert.IsFalse(Holds(AshenScavengerTests.Kill(h, map, 820018, [820018]), 111208));
                 W.CompleteAndCheckReward(h, Npc(map, 510155), 1471, 0, 280000, 9400);

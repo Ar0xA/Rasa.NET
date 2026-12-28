@@ -1048,3 +1048,13 @@ Neither client received a movement correction after the wormhole. Each recorded 
 **Assisted** Pending on 04000. Check a road kill and city kills in the protocol client under both ownership states, reconnect with partial progress and verify the collection cap.
 
 **Normal** Pending. Travel to Mal Dys, engage the soldiers during ordinary control changes, collect 20 and return to Merrick without assistance.
+
+### Set 12y · Marker collection through reconnect · 28 December 2026
+
+**Automated** The mixed-source test now checks the saved stack, objective 1 counter 26470 and turn-in state after reload. At 19 markers two corpses rolled the last item. Taking the garrison drop first left the other marker untaken and the count at 20. Reload retained eligibility for Merrick. Substituting 26471 in a scratch build failed the test as expected. Restoring 26470 passed.
+
+**Assisted protocol** Two isolated runs on 04000 used a level 50 character, GM assignment, protection, movement, kills and forced control changes. Run 121624-A found no marker on the road near 531166. A soldier with name ID 238 at the Bane Upper Resonator gave one. After AFS takeover an original soldier gave another. The server stopped with two in inventory and two in the objective.
+
+Run 121755-A resumed at 2/20. After Bane takeover the client collected 15 more around the six garrisons and three from the original group. One further original soldier gave no marker. Across both runs, 20 marker loot packets matched 20 pickups and counter values 1 through 20 in order. The saved stack and counter reached 20 and the mission was ready to turn in. Merrick (package 1457) paid 9,400 credits and choice 1 of 4 (template 36359). The saved stack was gone and one completion was recorded. XP stayed at the level 50 threshold of 103,410,000. The 280,000 XP reward is covered by the automated test.
+
+**Normal** Pending. These runs bypassed the offer, travel, combat and natural ownership changes. Check the return to Merrick and whether players can identify qualifying soldiers in the game client.
