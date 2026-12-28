@@ -1012,3 +1012,11 @@ Neither client received a movement correction after the wormhole. Each recorded 
 **Assisted movement only** 113530-A used GM invisibility and script entry 1528 without accepting a mission. Transfers were 2051 → 1763 → 2051 via 108 and 71. The client walked all 5,775 revised samples to Sherk with no further transfer or correction. All 58 logged checkpoints matched the track. After shutdown the saved 2051 position was within 5 mm of the endpoint. Elapsed 8 min 32 s.
 
 **Normal** Pending. Verify the Refuge exit and travel to 406, marker display in the game client, combat, contested ownership and unassisted survival separately.
+
+### Set 12v · Mal Dys overland route · 28 December 2026
+
+**Automated** Nine Mal Dys route and mission tests passed. The new test checked the client floor at 0.6 m half-width, server support and collision in both directions. Kath to 936 measured about 2,244 m with 4,271 samples each way. Pad 936 to the mission soldier pool measured about 3,249 m with 6,283 samples each way. The routes share the road through Lower Resonator and require no waypoint travel. Pad proximity and the passage handshake are separate from these floor checks.
+
+**Assisted** Full replay pending. The Set 12p client run only covered the lower detour. Check the first crossing of 936, the return through 937 and movement corrections before the soldier hunt.
+
+**Normal** Pending. Walk from Kath without waypoint travel. Check 531166 on the shared road, both control-point states and whether nearby garrison soldiers can be distinguished from 1471 targets. Verify twenty markers and Merrick's turn-in on the North branch.

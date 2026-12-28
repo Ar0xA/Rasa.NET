@@ -998,3 +998,13 @@ A player arriving via wormhole 346 can walk to Welling without unlocking waypoin
 Checked all six creature slots in the isolated world copy. Of 85 pools with faction-zero creatures on 2051, pool 531185 was closest to this walk. Its centre was 148.31 m away in 3D, leaving 135.11 m after subtracting the radius. The alternate Pools to Sherk line crossed the radius of 531174 by 11.19 m. These are geometric measurements. Patrols, control-point ownership and actual pulls need separate checks. Keep 406 → 346 primary for both officers.
 
 Wormhole 346 stores Y 199.80078 and the navmesh corner uses 199.8. The route assertion allows 1 cm between these coordinates. The transfer still checks the exact stored destination plus the server's 1 m arrival offset.
+
+### Set 12v · Overland Mal Dys without waypoint travel · 28 December 2026
+
+Used Kath's current Camp Cato spawn 820017 at (−256.2, 672.2, −296.6), entrance pad 936 and soldier pool 820018. The original descent failed on a 56° slope near X/Z (101.3, −102.7). The direct path from 936 to the soldiers lost the floor at (326, −109). The reverse route clipped a knee-height obstacle near (548, 430). Testing the northern section separately reproduced the floor break at (256.4, 859.4).
+
+- From Kath follow the road through (−268.4, −167), (−254.8, −161), (−278, −125) and (−277, 108) to the fork at (−221.2, 74.4). Moving the first bend back to Z −166 made the continuous return exceed the 1.1 m climb limit.
+- From the fork use (−132, −4) and (101, −107) toward Lower Resonator. Walk past 303 and use the Set 12p ridge near (510, 130) to 936. No waypoint selection is needed.
+- From 936 retrace the shared road to the fork. For the 1471 hunt turn north through (−267, 150), (−179, 506) and (252.4, 864.8). Pass (449, 595) on the way to the soldiers. The regression test records all intermediate corners in both continuous walks.
+
+In a local scan of 69 faction-zero pools across all six creature slots, the shared road came 1.86 m inside the radius of automatic pool 531166 near (84, −97). The hunt came within 15.36 m of the edge of automatic pool 531169. Control-point pool 531168 came within 0.11 m of the hunt after subtracting its radius. Its 531024 soldiers are distinct from mission soldiers 820018. Control-point pools 592305 and 592307 also came within 16 m on the shared road. These distances use 3D centre distance minus radius. They do not measure actual spawn draws or aggro. No spawn or loot changes.

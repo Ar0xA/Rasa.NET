@@ -23,6 +23,96 @@ namespace Rasa.Test.Missions.Descent
     public class DescentMalRoutesTests
     {
         [TestMethod]
+        public void KathAndThe1471SoldiersHaveOverlandWalksToMalDysWithoutWaypointTravel()
+        {
+            using var h = WildernessRuntimeTestHarness.Create();
+            var map = DescentFortVirgilTests.Enter(h);
+            var pad = h.World.TeleporterEntries.AsNoTracking().Single(t => t.Id == 936 && t.MapContextId == 2047);
+            var soldiers = map.SpawnPools.Single(pool => pool.DbId == 820018);
+
+            // The roads meet west of Mal Dys. Traverse the entire shared section
+            // through Lower Resonator on foot, including the ridge near 936.
+            Vector3[] cato =
+            [
+                new(-256.2f, 672.2f, -296.6f), new(-253.59996f, 672.2f, -297.99997f),
+                new(-247.99997f, 671.2f, -299.99997f), new(-246.39996f, 670.60004f, -300.39996f),
+                new(-245.99997f, 670.2f, -299.59998f), new(-245.99997f, 670.2f, -298.8f),
+                new(-246.79996f, 670.2f, -291.99997f), new(-247.19997f, 670f, -290.8f),
+                new(-267.19995f, 668.2f, -273.59998f), new(-282.8f, 668.2f, -267.99997f),
+                new(-321.59998f, 655f, -213.20001f), new(-323.59998f, 653.2f, -211.20001f),
+                new(-327.19998f, 651.2f, -209.20001f), new(-335.19998f, 648f, -205.20001f),
+                new(-395.2f, 623.2f, -188.40001f), new(-414.8f, 613.8f, -172.4f),
+                new(-418f, 611.60004f, -168.8f), new(-420f, 610.2f, -166.4f),
+                new(-419.6f, 609f, -165.2f), new(-412.8f, 606.4f, -150.8f),
+                new(-411.6f, 606.4f, -150.4f), new(-406.4f, 606.4f, -152.8f),
+                new(-398.4f, 607.60004f, -161.2f), new(-390.8f, 606.8f, -168.8f),
+                new(-386.8f, 606.8f, -170.8f), new(-380.8f, 607.2f, -171.2f),
+                new(-373.59998f, 607.4f, -171.2f), new(-353.59998f, 607.4f, -170f),
+                new(-300.8f, 600.8f, -163.2f), new(-299.59998f, 600.60004f, -163.2f),
+                new(-268.4f, 596.8f, -167f), new(-254.8f, 587.86f, -161f),
+                new(-278f, 579.465f, -125f), new(-306.8f, 518.8f, -10.000024f),
+                new(-307.99997f, 515.60004f, -2.4000244f), new(-308.39996f, 514.2f, 2.3999767f),
+                new(-308.39996f, 511.2f, 9.599976f), new(-306.8f, 489.80002f, 64.400055f),
+                new(-305.99997f, 485f, 72.80005f), new(-277f, 452.3595f, 108f),
+            ];
+            Vector3[] lower =
+            [
+                new(-221.20001f, 416.6f, 74.400055f), new(-132f, 371.16537f, -4f),
+                new(8.399977f, 351.80002f, -50.399975f), new(101f, 353.86972f, -107f),
+                new(182.40007f, 356f, -124.79993f), new(251.59998f, 344.4f, -145.6f),
+                new(252.79997f, 343.4f, -145.2f), new(254.79997f, 342f, -144f),
+                new(256.8f, 338.6f, -137.2f), new(261.19998f, 329.6f, -93.99992f),
+                new(266.8f, 331.2f, 2.3999767f), new(266.8f, 331.2f, 7.5999756f),
+                new(263.99997f, 330.6f, 13.999977f), new(233.59998f, 333f, 80.000046f),
+                new(224.54297f, 332.23483f, 119.734375f), new(340f, 331.40222f, 60f),
+                new(450f, 329.34613f, 60f), new(507.19998f, 351.80002f, 103.2f),
+                new(507.59998f, 352.6f, 104f), new(510f, 356.483f, 130f),
+                new(540.8f, 356.6f, 131.20007f), new(593.2f, 357.80002f, 71.20005f),
+                new(597.6f, 358.80002f, 70.80005f), new(619.2f, 358.6f, 70.400055f),
+                new(631.6f, 357.4f, 70.400055f), new(633.2f, 357.4f, 71.20005f),
+                new(643.2f, 357.4f, 76.80005f), new(644.80005f, 357.4f, 78.000046f),
+                new(647.2001f, 358f, 82.8f), new(646.00006f, 359f, 86.4f),
+                new(636.8f, 362f, 88.8f), new(634f, 364f, 94f),
+                new(634f, 365f, 96.8f), new(635.2f, 366.2f, 98.8f),
+                new(647.3f, 366.72424f, 104f),
+            ];
+            Vector3[] hunt =
+            [
+                new(-227.20001f, 420.2f, 80.000046f), new(-267f, 449.47687f, 150f),
+                new(-299.19998f, 470.4f, 233.60002f), new(-300.39996f, 471f, 239.59998f),
+                new(-299.59998f, 469.4f, 250.79997f), new(-266.79996f, 468.4f, 351.6f),
+                new(-265.59998f, 469.4f, 354f), new(-264.79996f, 470.2f, 357.6f),
+                new(-240.79996f, 480.80002f, 398.00006f), new(-237.99997f, 481.2f, 402.00006f),
+                new(-228.39996f, 480.2f, 415.60007f), new(-191.20001f, 481.80002f, 461.60004f),
+                new(-188.80002f, 483f, 465.60004f), new(-186.00002f, 484.80002f, 472.00003f),
+                new(-184.40001f, 485.2f, 476.00003f), new(-184.00002f, 485f, 476.80002f),
+                new(-179f, 487.0505f, 506f), new(-91.59993f, 472.6f, 578.4f),
+                new(-89.19992f, 472.6f, 582.4f), new(-85.99992f, 472.4f, 592.00006f),
+                new(-84.399925f, 472.6f, 598.4f), new(-77.99992f, 471.4f, 638f),
+                new(-74.79993f, 473.4f, 676.4001f), new(-74.79993f, 473.4f, 681.2001f),
+                new(-76.79993f, 477.2f, 716f), new(-76.79993f, 479f, 728.4f),
+                new(-74.79993f, 478.4f, 734f), new(-58.399975f, 473f, 774.39996f),
+                new(-56.399975f, 473.4f, 776.8f), new(-8.800024f, 480.2f, 828.4f),
+                new(9.599976f, 485f, 844.80005f), new(55.60005f, 494.6f, 863.6f),
+                new(142.40007f, 479.4f, 895.2f), new(152.40007f, 475.80002f, 896f),
+                new(177.20007f, 473.6f, 894.8f), new(186.80002f, 471f, 892.8f),
+                new(224.80002f, 471.6f, 880.8f), new(252.39998f, 468.6f, 864.8f),
+                new(259.19998f, 468f, 860.4f), new(368f, 470.6f, 747.19995f),
+                new(426.00006f, 469.6f, 666.4001f), new(449f, 486.50836f, 595f),
+                new(528f, 487.4f, 488.00003f), new(530.8f, 489.2f, 481.60004f),
+                new(530.8f, 489.2f, 476.40002f), new(491.59998f, 470.4f, 342.8f),
+                new(491.59998f, 470.4f, 340.8f), new(491.73f, 470.3334f, 332.67f),
+            ];
+
+            var fromKath = cato.Concat(lower).ToArray();
+            var toSoldiers = lower.Reverse().Concat(hunt).ToArray();
+            Assert.IsLessThan(1f, Vector3.Distance(Npc(map, 820017).Position, fromKath[0]));
+            Assert.IsLessThan(.1f, Vector3.Distance(pad.Position, fromKath[^1]));
+            Assert.IsLessThan(1f, Vector3.Distance(SpawnPoolManager.SpreadCentre(map, soldiers), toSoldiers[^1]));
+            DescentWalk.CheckBothWays(map, fromKath, toSoldiers);
+        }
+
+        [TestMethod]
         public void LowerResonatorDetourClearsBothSoldierCirclesOnTheWayInAndOut()
         {
             using var h = WildernessRuntimeTestHarness.Create();
