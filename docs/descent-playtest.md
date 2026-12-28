@@ -779,3 +779,19 @@ The MySQL test creates and drops its own unique world database. Without the vari
 **Isolated client preparation.** The tester launcher passed its shell syntax check and all 35 offline controller tests passed. A private authenticated Xvfb display ran at 1280 × 800 with TCP disabled and was stopped. The loopback-only network namespace check passed separately. For the next session follow the tester repository's tools/real-client.md with the muted test profile and private server copies on that same isolated network. No game or server started in this check. No assisted or normal completion.
 
 - [ ] Verify both jumps and the targeting drop on the client. Record armor, Sprint rank, landing, health change and every assisted reposition. Repeat the full route without assistance before marking normal play complete.
+
+### Set 12a · Assisted real-client movement · 28 December 2026
+
+**Assisted only.** A muted private client entered Grotto through 820103 on a loopback-only network. The level 50 GM wore Mech armor, had Sprint rank 1 and did not activate Sprint. Each trial used a teleport to the run-up and GM invisibility. The isolated test character also had unrelated quarantined Ashen assignments. No quest completion was tested.
+
+| Section | Result | Health observation |
+| --- | --- | --- |
+| Western gap | One short landing below the route, then three crossings | The miss logged 6,793 environmental damage despite GM immunity. For the last crossing immunity was off and sampled health remained 20,000. |
+| Rear jump | Reached the lower passage. Repeated after an interrupted recording. | Immunity off. The final run showed 20,000 before, during and after the jump. |
+| Targeting drop | Walked off the ledge to the lower floor | Immunity off. Health was 20,000 before and after. |
+
+No damage message appeared for the successful trials. The tester had accelerated health recovery. Sampled readings do not establish that a normal character takes zero damage. See the [movement notes](descent-research.md#set-12a--real-client-movement-samples--28-december-2026).
+
+**Build and verification.** The private 03900 kit used a scratch Game DLL (SHA-256 prefix 8dd74582bcbd) with an extra ApplyShutdown call in GrottoStalkers. The movement trials did not exercise mission progression. The first 32 checks passed. After synchronizing the scratch source with the branch, 30 overlapping checks passed including the recorded landings, Stalker, Secret and fall damage tests. The private kit now contains the rebuilt DLL. The client, servers and display have stopped.
+
+- [ ] Repeat on the synchronized build with Hazmat and Motor Assist armor and different Sprint ranks. Check normal health and recovery, then test the continuous mission route. Leave all three global readiness findings open until the route is verified.

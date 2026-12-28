@@ -824,3 +824,13 @@ The five-map pool check starts from arrivals and zero-radius mission stops. Its 
 The new test uses the squad copy's actual spread centre and the existing CrucibleGuardTests.SpawnReach traversal. At 1 m spacing there are 49 distinct X/Z positions inside or on the circle. From every point the server found a complete path to (232,170.93,−284) and a clear sight line to a player there. Both directions of the walk through each point to the Function shrine stand at (254,170.93,−284) passed client floor, clearance, passage and server movement checks. The stand is within 6 m of Logos 402. The straight approach starts inside the door at (201,172.09,−284).
 
 The survey covers local movement after entry. It does not establish access from Bowers or cover all possible continuous spawn coordinates. Retain the global pool finding alongside the western and rear gaps. No content estimates or migration changes.
+
+### Set 12a · Real-client movement samples · 28 December 2026
+
+The 1.16.5.0 client entered a private Sanctus copy through link 820103. The tester used five Mech pieces (33342, 34116, 33858, 33729 and 34245, all requiring skill 57), Sprint 165 rank 1, no Sprint activation. This measures a third armor configuration in addition to the planned Hazmat and Motor Assist trials. All three samples began after GM repositioning. The client handled running, jumping, gravity and collision. The helper reported positions roughly every 250–330 ms. These are sampled positions and cannot reconstruct every movement packet or the precise takeoff tick.
+
+The western run started at X/Z (−63.75, −57), camera yaw 180° with about 3.6° error. Space after 0.43 s and holding forward for 2.20 s reached (−62.870, 200.917, −71.172). An earlier run with Space after 0.36 s and only 1.65 s forward landed below the route at (−63.094, 188.945, −67.568). Both timing inputs changed. The miss does not establish a minimum jump speed or hold duration.
+
+The rear run began at (353, 212.438, −176), yaw 0° with about 3.6° error. Space after 0.43 s and 1.71 s forward reached (353.699, 199.013, −165.031). The targeting ledge required no jump. From (113, 173.623, −73), 0.55 s forward at the same yaw reached (113.234, 161.285, −69.322).
+
+RecordedGrottoLandingsJoinTheSurveyedWalks checks chest clearance between the rounded samples, server collision and the short two-way walk from each landing to the existing survey. It rejects the walk up from the missed western landing. Keep airborne segments separate from the walking graph. No estimate, mission data or server physics changed.

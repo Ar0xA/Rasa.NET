@@ -26,6 +26,64 @@ namespace Rasa.Test.Missions.Descent
         private const string Map = "adv_foreas_valverde_plateau_sanctusgrotto";
 
         [TestMethod]
+        public void RecordedGrottoLandingsJoinTheSurveyedWalks()
+        {
+            using var meshes = new MeshLibrary(F.ClientData(), F.MeshCsv());
+            var geometry = MapGeometry.Load(Path.Combine(F.ClientData(), "maps", Map), meshes, 1);
+            using var h = WildernessRuntimeTestHarness.Create();
+            DescentFortVirgilTests.Enter(h);
+            PlateauInstanceMaps.LoadMap(h, 1823);
+            var copy = PlateauInstanceMaps.ThroughTheDoor(h, 1823);
+            var pads = h.World.TeleporterEntries.AsNoTracking().Where(p => p.MapContextId == 1823 && p.Type == 1).ToArray();
+
+            // Set 12a. Sampled client positions, including airborne points. Only the
+            // link from each landing to the surveyed route is a two-way walk.
+            // Western gap
+            Check(new(-63.75f, 200.293f, -69.5f),
+            [
+                new(-63.75f, 204.206f, -57.0f), new(-63.678f, 204.297f, -58.155f), new(-63.571f, 203.693f, -59.88f),
+                new(-63.468f, 204.962f, -61.541f), new(-63.364f, 205.591f, -63.215f), new(-63.262f, 205.576f, -64.856f),
+                new(-63.16f, 204.929f, -66.504f), new(-63.045f, 203.452f, -68.353f), new(-62.937f, 201.341f, -70.092f),
+                new(-62.87f, 200.917f, -71.172f),
+            ]);
+            // Rear exit
+            Check(new(352, 199, -164),
+            [
+                new(353.0f, 212.438f, -176.0f), new(353.062f, 212.172f, -175.027f), new(353.186f, 212.585f, -173.087f),
+                new(353.305f, 213.972f, -171.213f), new(353.42f, 214.518f, -169.403f), new(353.545f, 214.241f, -167.444f),
+                new(353.658f, 213.206f, -165.679f), new(353.699f, 211.176f, -165.031f), new(353.699f, 208.064f, -165.031f),
+                new(353.699f, 203.849f, -165.031f), new(353.699f, 199.078f, -165.031f), new(353.699f, 199.013f, -165.031f),
+            ]);
+            // Targeting ledge
+            Check(new(113, 161.432f, -70),
+            [
+                new(113.0f, 173.623f, -73.0f), new(113.028f, 173.225f, -72.565f), new(113.138f, 172.03f, -70.833f),
+                new(113.234f, 171.552f, -69.322f), new(113.234f, 170.374f, -69.322f), new(113.234f, 168.497f, -69.322f),
+                new(113.234f, 165.933f, -69.322f), new(113.234f, 162.648f, -69.322f), new(113.234f, 161.285f, -69.322f),
+            ]);
+
+            // Releasing forward early landed on the floor below the western route.
+            Vector3[] shortJump = [new(-63.094f, 188.945f, -67.568f), new(-63.75f, 200.293f, -69.5f)];
+            Assert.IsNotNull(AshenFixBTests.ClientFloorLine(geometry, shortJump, shortJump[^1],
+                halfWidth: .6f, rampFoot: true), "The missed landing must not count as a walk onto the upper floor.");
+
+            void Check(Vector3 join, Vector3[] trace)
+            {
+                CheckRoute(geometry, copy, pads, null, [trace[^1], join], [1]);
+                var near = F.Near(geometry, trace.ToList(), 6);
+                for (var i = 1; i < trace.Length; i++)
+                {
+                    var from = trace[i - 1];
+                    var to = trace[i];
+                    Assert.IsTrue(F.Clear(near[i], from + Vector3.UnitY * 1.2f, to + Vector3.UnitY * 1.2f),
+                        $"Client obstruction from {from} to {to}");
+                    Assert.IsFalse(MovementChecks.ThroughGeometry(copy.Cover, from, to),
+                        $"Server collision from {from} to {to}");
+                }
+            }
+        }
+
+        [TestMethod]
         public void ProtectorSpawnDiscIsReachableFromTheInnerDoorAndFunctionShrine()
         {
             using var meshes = new MeshLibrary(F.ClientData(), F.MeshCsv());
