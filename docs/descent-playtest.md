@@ -1209,3 +1209,11 @@ The client reached Merrick with 20 markers after the 108-sample final walk. The 
 After another fight, Corin logged out to character selection on the first bridge. The stopped save had 3,282 XP, 309 credits, 20 rounds loaded, 1994 objectives 4 and 2 complete, 1 active and 3 pending. Only 1990 and 1992 were rewarded. No GM commands, helper, save edits or assisted client session. All 39 normal Descent checks remain open.
 
 **Automated** Before the fix, 32 Capture the Flag and Bootcamp chain tests passed. The existing escort timing quarantine skipped one. The new disconnect regression restored two escorts on the original client kit’s server binary. The other four recovery cases passed. All five passed on the fixed binary, as did 42 related death, logout and reconnect checks. The separate clean suite was still running against earlier code. The new recovery order still needs a real client check.
+
+### Set 13q · Bootcamp disconnect recovery · 28 December 2026
+
+**Private client recovery test** Started each run from a separate copy of the earned bridge save with two fallen recruits. Stopped the client at hospital selection and reconnected. On 7c2b5738 both defeat records remained. On the corrected server both cleared and three marked recruits followed Corin outside the medical tent. In both runs objective 1 remained active, 2 and 4 completed and 3 pending. Neither run used GM commands, the quest helper or save edits. The deliberate disconnect tests count separately from normal progression. The earlier unexpected exit did not recur.
+
+**Automated** The corrected test failed before the change with two escorts instead of three. All nine targeted recovery and reconnect cases passed after the change. A separate selection of death and logout tests passed 42 checks, including some overlap. Before the change the broader Bootcamp run passed 63 with one existing timing quarantine. The separate clean suite still covers older code.
+
+**Normal play** Resume from the original bridge save with the new server. Tizzik Gi remains alive. No assisted session or new normal Descent completion. All 39 checks remain open.

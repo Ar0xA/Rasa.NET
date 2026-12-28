@@ -254,7 +254,8 @@ namespace Rasa.Game.Missions
         {
             var map = client?.Player?.MapChannel;
             if (map?.MapInfo.MapContextId != global::Rasa.Missions.Content.Bootcamp.BootcampEntryDefinition.BootcampPrivateMapContextId ||
-                !IsOwnPrivateMap(client.Player.Id, map) || client.State != Data.ClientState.Ingame ||
+                !IsOwnPrivateMap(client.Player.Id, map) ||
+                client.State is not (Data.ClientState.Ingame or Data.ClientState.Disconnected) ||
                 client.PendingTransfer != null || !client.Player.Missions.TryGetValue(1994, out var assignment) ||
                 assignment.State != Data.MissionState.Active)
                 return;
@@ -299,6 +300,12 @@ namespace Rasa.Game.Missions
                         state.Generation == related.Run.Generation && shared.Contains(state.SharedKey)))
                         store.Remove(state);
             });
+
+            // Client.Close marks a dropped connection before hospital recovery. The next
+            // login recreates the recruits from the saved scene in a fresh private map.
+            if (client.State == Data.ClientState.Disconnected)
+                return;
+
             foreach (var restore in restores)
             {
                 foreach (var command in new WorldIntent[]

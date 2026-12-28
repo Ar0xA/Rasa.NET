@@ -376,7 +376,13 @@ namespace Rasa.Test.Missions
                     PlayerDeath.ReviveMe(harness.Client, null);
                     Assert.AreEqual(3, Actors(harness).Count(actor => EscortIds.Contains(actor.DbId) && actor.State != CharacterState.Dead));
                 }
-                harness.Maps.RemovePlayer(harness.Client, false);
+                if (disconnectWhileDead)
+                {
+                    // Client.Close marks the connection before the map worker removes it.
+                    harness.Client.State = RasaGame::Rasa.Data.ClientState.Disconnected;
+                    harness.Client.Player.Disconected = true;
+                }
+                harness.Maps.RemovePlayer(harness.Client, logout: disconnectWhileDead);
                 // The fixture uses its own character store instead of the server singleton.
                 using (var unit = harness.Context.CreateChar())
                     unit.ExecuteTransaction(() => unit.Characters.SaveCharacter(harness.Client.Player));

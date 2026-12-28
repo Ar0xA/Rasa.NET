@@ -1158,3 +1158,9 @@ The private server recorded death, disconnect, then hospital arrival. The client
 MapChannelManager.RemovePlayer detached the mission scenes before RemovePlayerCharacter called PlayerDeath.PlayerLeaving. At that point RecoverBootcampEscorts could no longer find the running experience to clear defeat records. Reproducing that order with one fallen escort brought back only two. Recover dead Bootcamp players before detach when no transfer is pending. The existing later call checks for death and skips players who already revived. Other maps retain their removal order.
 
 The regression case runs removal while dead and uses the fixture character store to save the resulting position. ReconnectFresh does not populate the new player's coordinates, so the position assertion reads the stored character. The test checks the restored squad and objectives on a fresh instance. No quest data or estimates changed.
+
+### Set 13q · Disconnect state during Bootcamp hospital recovery · 28 December 2026
+
+Set 13p corrected the removal order but its test left the client in game. Client.Close sets ClientState.Disconnected and marks the player disconnected before the map worker calls RemovePlayer with logout enabled. RecoverBootcampEscorts required Ingame, so the first fix still left the two defeated recruits in the save after a real connection loss.
+
+The corrected test uses both flags and the logout path. It reproduced two restored recruits out of three when one had fallen. On a disconnected hospital return, clear the same defeat records as a manual return, then let the next login recreate the followers. Skip spawning replacements in the departing instance. Retain the active assignment, owner, scene, map and transfer checks. No change to Descent content or estimates.
