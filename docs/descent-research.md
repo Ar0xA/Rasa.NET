@@ -1146,3 +1146,7 @@ For stacked markers use LootInfo template 111208, GotLoot class 26470 and Update
 **Initiation 1990** World 04100 places the two 10 m areas at (389.09, 132.99, −28.39) and (388.80, 132.99, 6.30). From the entry save near (389.80, 136.79, −80.66) the character faced the stairs away from the destination. Walking toward increasing Z crossed both areas in order. McAllister 510203 stands at (387.2, 125.57, 53.3). The real client displayed both the 1990 handoff and 1992 follow-up.
 
 **Next stage** BootcampEndToEndTests.CompleteGearingUp and the active objective point to Delessio first. The client markers place the equipment crate near (398, 122, 173) and range near (384.7, 119.4, 186.8). The harness exercises progress through departure to Alia Das. The real character still needs to earn that departure.
+
+### Set 13o · Equipment and range checks · 28 December 2026
+
+The 1992 tracker asks the recruit to equip gear. In the real client the first right-click on boots 13066 completed objective 2 while the other four items remained in the backpack. This agrees with CompleteGearingUp in BootcampEndToEndTests. The crate gave 20 cartridges. After loading and hitting a dummy once, the saved rifle 13713 held 19 rounds. Lightning used the first ability slot after Hartmann’s second briefing. The XP delta matched BootcampGearingUpTests and the client chat. No tuning change or new estimate.

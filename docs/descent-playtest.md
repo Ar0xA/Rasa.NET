@@ -1193,3 +1193,11 @@ The client reached Merrick with 20 markers after the 108-sample final walk. The 
 **Normal prerequisite play** Resumed the new level 1 character on 04100 in the muted real client on isolated loopback. Used keyboard and mouse controls with the quest helper and GM mode disabled. Accepted 1990 from Headquarters, crossed both objective areas and returned to Major McAllister. The client displayed completion and 100 XP. Accepted 1992 and logged out to character selection. The stopped save shows exactly one rewarded 1990 entry, both objectives completed, 100 XP, 100 credits and objective 4 of 1992 active. Both account levels were zero. There were no GM commands or progress edits.
 
 **Automated** Twelve Initiation and Bootcamp chain checks passed with the pinned SDK. They include the transfer to Alia Das. No assisted client session this batch. The real character is still in Bootcamp, so all 39 normal Descent checks remain open.
+
+### Set 13o · Gearing Up for Battle · 28 December 2026
+
+**Normal prerequisite play** Resumed the 04100 save in the isolated client. Took the stairs to Delessio, looted the supply crate and equipped the boots. This alone advanced the tracker to Delessio. Equipped the remaining armor and rifle, then followed Hartmann’s prompts. Shooting a dummy and using Lightning after the next conversation each advanced the tracker. All nine objectives were complete before turn-in. DeSimone awarded 1,250 XP and 200 credits. Accepted Capture the Flag and logged out to character selection.
+
+**Save verification** The stopped save had one reward each for 1990 and 1992, 1,350 XP, 300 credits, four armor pieces equipped, 19 rounds loaded and only objective 4 active for 1994. Both account levels remained zero. No GM commands, helper, save edits or assisted client run. All 39 normal Descent checks remain open.
+
+**Automated** All 34 targeted Gearing Up and Bootcamp end-to-end tests passed on SDK 10.0.404. The separate clean suite was still running.
