@@ -108,7 +108,7 @@ namespace Rasa.Test.Missions.Descent
         }
 
         [TestMethod]
-        public void PoolsExitRearmsAfterLeavingTheMawArrivalAndTheWesternBendClearsTheRidge()
+        public void PoolsExitRearmsAfterLeavingTheArrivalAndHasAWalkToSherkAndBack()
         {
             using var h = WildernessRuntimeTestHarness.Create();
             var maw = PlateauInstanceMaps.LoadMap(h, 2051);
@@ -148,23 +148,54 @@ namespace Rasa.Test.Missions.Descent
             MapLinkManager.Instance.Worker(maw);
             Assert.IsNull(h.Client.PendingTransfer);
 
-            // Alternate 1554 arrival only. The first stretch is exposed to Miasmas.
-            // Leave the return volume and skirt the obstruction at (739.4, 595.5).
+            // Alternate 1554 approach. The ridge, step near (440, 35) and southern
+            // obstacles require detours. Check the continuous walk in each direction.
             Vector3[] approach =
             [
-                player.Position, new(1117.2001f, 247f, 884.80005f),
+                new(1148.75f, 247.5f, 887.25f), new(1117.2001f, 247f, 884.80005f),
                 new(1100.0001f, 246.6f, 858.00006f), new(1065.6001f, 246.8f, 815.6001f),
                 new(1064.4001f, 246.8f, 814.4001f), new(1021.6f, 246.8f, 796.0001f),
                 new(1009.2f, 246.2f, 758.8002f), new(994f, 246.2f, 757.20013f),
                 new(918.80005f, 248.2f, 774.8002f), new(914.80005f, 248.40001f, 774.8002f),
                 new(908.80005f, 246.6f, 772.0001f), new(906.8001f, 246.8f, 770.8002f),
-                new(884.4001f, 245f, 749.19995f), new(866.0001f, 237.8f, 737.19995f),
-                new(815.60016f, 243f, 704.39996f), new(813.20013f, 244.40001f, 701.6f),
-                new(762.7999f, 249f, 634.4f), new(752f, 252.2f, 618.4f),
-                new(749.2f, 248f, 611.2001f), new(714f, 245.72676f, 596f),
-                new(724.8f, 249.40001f, 561.6f),
+                new(884f, 244.10439f, 716f), new(815.60016f, 243f, 704.39996f),
+                new(813.20013f, 244.40001f, 701.6f), new(762.7999f, 249f, 634.4f),
+                new(713f, 246.28043f, 621f), new(714f, 245.72676f, 596f),
+                new(724.8f, 249.40001f, 561.6f), new(725.283f, 252.34058f, 544.4906f),
+                new(702.4f, 245f, 533.60004f), new(690.4f, 234.40001f, 465.60007f),
+                new(702.4f, 228.6f, 437.2f), new(702.4f, 227.2f, 432f),
+                new(652.80005f, 198f, 340.80005f), new(625.6001f, 199.40001f, 268.80002f),
+                new(623.2001f, 201f, 260.80002f), new(622.0001f, 201.2f, 253.20003f),
+                new(621.6001f, 201.2f, 252.00003f), new(600.40015f, 204.40001f, 201.60007f),
+                new(589.60016f, 204.40001f, 187.20007f), new(588.8002f, 204.40001f, 186f),
+                new(582.8002f, 204.40001f, 170.8f), new(577.20013f, 204.40001f, 162f),
+                new(508.79996f, 203.2f, 115.60005f), new(466f, 199.8f, 61.999977f),
+                new(429f, 202.78256f, 37f), new(383.59998f, 216f, -1.199976f),
+                new(380.39996f, 220.2f, -4.399976f), new(345.59998f, 215.8f, -17.599976f),
+                new(338.80002f, 216.2f, -33.199924f), new(334.80002f, 216.40001f, -29.199924f),
+                new(294.40002f, 211f, -17.599926f), new(172.40005f, 209.2f, -84.399994f),
+                new(107.99998f, 213.2f, -116.8f), new(92.39998f, 216f, -122.79995f),
+                new(28.800076f, 207.2f, -141.59995f), new(-4f, 206.53104f, -142f),
+                new(-12.799999f, 207.2f, -222.40002f), new(-15f, 205.68298f, -250f),
+                new(-34.4f, 205f, -290.39993f), new(-67.19995f, 204.8f, -333.2f),
+                new(-161.60002f, 208.40001f, -425.6f), new(-163.20003f, 209.2f, -431.19995f),
+                new(-166.79997f, 210f, -451.99997f), new(-167.19998f, 209.8f, -453.99997f),
+                new(-174.39998f, 206.6f, -480.39996f), new(-228.79993f, 210.6f, -589.6f),
+                new(-231.99992f, 202.8f, -613.2f), new(-232.39993f, 202f, -614.8f),
+                new(-237.19992f, 199.2f, -620.4f), new(-268.8f, 200f, -683.19995f),
+                new(-276.4f, 200f, -703.19995f), new(-282f, 200.76001f, -710f),
+                new(-286f, 200.8f, -716.8f), new(-299.2f, 202.8f, -723.99994f),
+                new(-304.8f, 202.8f, -726.8f), new(-320f, 200f, -734.39996f),
+                new(-326.39996f, 200.8f, -740.39996f), new(-326.79996f, 200.8f, -741.19995f),
+                new(-338f, 201.77095f, -771f), new(-356.79996f, 201f, -788f),
+                new(-359f, 201.47807f, -792f), new(-366.39996f, 201.8f, -827.6f),
+                new(-370.79996f, 201.6f, -858.4f), new(-371.19995f, 201.6f, -860f),
+                new(-489.5999f, 201f, -977.60004f), new(-505.99994f, 200.40001f, -988f),
+                new(-510f, 200.92842f, -1008f), new(-577.1f, 201f, -1009.3f),
             ];
-            var tracks = DescentWalk.CheckLegs(maw, [approach, approach[14..].Reverse().ToArray()]);
+            Assert.AreEqual(player.Position, approach[0]);
+            Assert.IsLessThan(1f, Vector3.Distance(Npc(maw, 510142).Position, approach[^1]));
+            var tracks = DescentWalk.CheckLegs(maw, [approach, approach.Reverse().ToArray()]);
             foreach (var sample in tracks[0])
             {
                 h.MoveTo(sample);

@@ -989,3 +989,11 @@ Two separate isolated copies used a level 50 Hazmat character without either bri
 - 112748-A repeated the crossing and walked all 1,228 samples via (714, 245.73, 596) to (724.8, 248.91, 561.6) without a server movement correction. Three Miasmas targeted the player at 280 ms. Ten later damage updates reduced health from 20,000 to 15,475. Seven came from class 9354 and one each from 20757, 7043 and 20359.
 
 **Normal** Pending. The assisted walk covers the first 633 m only. Keep the Gangus wormhole route for 1554. Normal survival and the remaining walk to Sherk are unverified.
+
+### Set 12t · Pools exit to Sherk · 28 December 2026
+
+**Automated** All four DescentSidesTests passed. The continuous track between the Maw arrival and Sherk measured 2,961 m with 5,775 floor samples in each direction. All samples had server support and all consecutive pairs cleared server collision. The outbound link worker check confirmed the player left 108 without transferring back to Pools. The reverse check covers terrain only.
+
+**Assisted** Replay pending for this line. Set 12s used a different ridge approach.
+
+**Normal** Travel, combat and survival remain open. Keep Gangus 406 → 346 as the recommended route.
