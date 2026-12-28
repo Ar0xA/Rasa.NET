@@ -1140,3 +1140,9 @@ For stacked markers use LootInfo template 111208, GotLoot class 26470 and Update
 **First trip** The test starts at Twin Pillars waypoint 51 and activates all Wilderness and Divide map links. The first transfer must occur inside link 10 and land at its stored destination. The same player leaves return gate 1 without a transfer, walks to 343 and sees 406 in the wormhole window. The trip to 348 still requires Arieki. Both the Twin Pillars and Foreas Base tests use the same checks for a first arrival in Descent.
 
 **Fresh character** The local [account setup guide](setup.md#creating-accounts) describes registration through Game and Auth. Game loads a separate game account on first login. BootcampEntryPolicy checks the account's skip entitlement. A fresh account created in a private, loopback-only server on World 04100 received player level 0 in both databases. Its first character entered private map 1985 at character level 1 with zero XP and no skip entitlement. The Bootcamp transfer to Wilderness is separate from the verified route starting at Twin Pillars.
+
+### Set 13n · Bootcamp route toward Wilderness · 28 December 2026
+
+**Initiation 1990** World 04100 places the two 10 m areas at (389.09, 132.99, −28.39) and (388.80, 132.99, 6.30). From the entry save near (389.80, 136.79, −80.66) the character faced the stairs away from the destination. Walking toward increasing Z crossed both areas in order. McAllister 510203 stands at (387.2, 125.57, 53.3). The real client displayed both the 1990 handoff and 1992 follow-up.
+
+**Next stage** BootcampEndToEndTests.CompleteGearingUp and the active objective point to Delessio first. The client markers place the equipment crate near (398, 122, 173) and range near (384.7, 119.4, 186.8). The harness exercises progress through departure to Alia Das. The real character still needs to earn that departure.

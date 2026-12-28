@@ -1187,3 +1187,9 @@ The client reached Merrick with 20 markers after the 108-sample final walk. The 
 **Private protocol setup** The initial console registration attempt left no user and login failed. Registration through the private account endpoint succeeded. The bot created one new character and received 1990 in Bootcamp. After shutdown and restart with registration disabled, the same character received 1990 again. Both sessions reported GM commands off. No GM commands, edited saves or mission grants were used.
 
 **Normal** All 39 Descent checks remain open. The new character has yet to accept 1990. No assisted Descent client run this batch.
+
+### Set 13n · Private real client in Bootcamp · 28 December 2026
+
+**Normal prerequisite play** Resumed the new level 1 character on 04100 in the muted real client on isolated loopback. Used keyboard and mouse controls with the quest helper and GM mode disabled. Accepted 1990 from Headquarters, crossed both objective areas and returned to Major McAllister. The client displayed completion and 100 XP. Accepted 1992 and logged out to character selection. The stopped save shows exactly one rewarded 1990 entry, both objectives completed, 100 XP, 100 credits and objective 4 of 1992 active. Both account levels were zero. There were no GM commands or progress edits.
+
+**Automated** Twelve Initiation and Bootcamp chain checks passed with the pinned SDK. They include the transfer to Alia Das. No assisted client session this batch. The real character is still in Bootcamp, so all 39 normal Descent checks remain open.
