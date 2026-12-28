@@ -1,14 +1,19 @@
 using System;
+using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Numerics;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Rasa.ClientData;
 using Rasa.Data;
 using Rasa.Game;
 using Rasa.Managers;
 using Rasa.Structures;
 using Rasa.Structures.World;
+using Rasa.Test.Missions.Ashen;
 using Rasa.Test.Missions.Plateau;
+using F = Rasa.Test.Missions.Marshes.MarshesClientFloorTests;
 using Rasa.Test.Missions.Wilderness;
 using static Rasa.Test.Missions.Marshes.MarshesPaludosTests;
 
@@ -17,6 +22,63 @@ namespace Rasa.Test.Missions.Descent
     [TestClass]
     public class DescentMalRoutesTests
     {
+        [TestMethod]
+        public void LowerResonatorDetourClearsBothSoldierCirclesOnTheWayInAndOut()
+        {
+            using var h = WildernessRuntimeTestHarness.Create();
+            var map = DescentFortVirgilTests.Enter(h);
+            var (walk, ride) = LoadPassages(h, map, 936, 941);
+            var waypoint = h.World.TeleporterEntries.AsNoTracking().Single(t => t.Id == 303);
+            var start = new Vector3((float)waypoint.PosX, (float)waypoint.PosY, (float)waypoint.PosZ);
+            var bend = new Vector3(340, 331.40222f, 60);
+            var approach = new Vector3(450, 329.34613f, 60);
+            var ridge = new Vector3(510, 356.483f, 130);
+            var pad = map.Teleporters[936].Position;
+            var route = new[] { start, bend, approach, ridge, pad };
+            var pools = map.SpawnPools.Where(p => p.DbId is 531148 or 531154).ToArray();
+            Assert.HasCount(2, pools);
+            using var meshes = new MeshLibrary(F.ClientData(), F.MeshCsv());
+            var geometry = MapGeometry.Load(Path.Combine(F.ClientData(), "maps", "adv_foreas_valverde_descent"), meshes, 1);
+
+            void Check(Vector3 from, Vector3 to)
+            {
+                var origin = map.NavMesh.Nearest(from).Value;
+                var path = map.NavMesh.FindPath(origin, to, out var complete);
+                Assert.IsTrue(complete);
+                var track = new List<Vector3>();
+                var error = AshenFixBTests.ClientFloorLine(geometry, path.Prepend(origin).ToList(), to, track: track);
+                Assert.IsNull(error, $"{from} to {to}: {error}");
+                Assert.IsTrue(track.Count > 0);
+                // Wander is bounded in X/Z. This check covers the normal circles, not
+                // outlying fallback spawns, pursuit or a contested control point.
+                foreach (var pool in pools)
+                {
+                    var centre = SpawnPoolManager.SpreadCentre(map, pool);
+                    var gap = track.Min(p => Vector2.Distance(new(p.X, p.Z), new(centre.X, centre.Z))) - pool.Radius;
+                    Assert.IsTrue(gap >= AshenSpawnReach.Clearance, $"{pool.DbId} clearance {gap} m");
+                }
+            }
+
+            foreach (var (a, b) in route.Zip(route.Skip(1)))
+            {
+                Check(a, b);
+                Check(b, a);
+            }
+
+            h.MoveTo(start);
+            walk(bend);
+            walk(approach);
+            walk(ridge);
+            ride(936, 937);
+            walk(Vector3.Lerp(map.Teleporters[937].Position, map.Teleporters[938].Position, 0.5f));
+            ride(937, 936);
+            walk(ridge);
+            walk(approach);
+            walk(bend);
+            walk(start);
+            Assert.IsNull(h.Client.PendingTransfer);
+        }
+
         [TestMethod]
         public void BothRoomsHaveReturnPassagesOnTheSameMap()
         {

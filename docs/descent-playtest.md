@@ -938,3 +938,11 @@ The first setup teleported directly to Albright and left 1503 incomplete. Restar
 All 100 one-second observations at Dockery included three living class 20757 soldiers. The nearest reading was 27.45 m. No attack windup, recovery or player death appeared from visibility restoration through turn-in. Dockery accepted the letter. Saved history, credit updates and inventory confirmed single rewards for 1528, 1503 and 1504 and consumption of 111175. Seven Albright and Inferno tests passed with no skips.
 
 Normal play remains open for the entire route, including combat and delivery while pursued.
+
+### Set 12o · Automated Mal Dys Lower detour · 28 December 2026
+
+Four route tests and a local spawn comparison passed. From 303 follow the navmesh via (340, 331.40, 60), (450, 329.35, 60) and (510, 356.48, 130) to 936. All eight directional legs passed the client floor checks with at least 20 m horizontal clearance from both normal soldier circles. The harness boarded 936, stepped away from 937 toward 938, returned on 937 and walked back to 303 without any unexpected transfer. The separate quarters test covered the remaining pads.
+
+**Assisted play** Pending for this detour. Check visibility, damage, movement corrections, combat and passage acknowledgements in both directions.
+
+**Normal play** Pending. Check discovery, control point ownership, active defenders and travel during 1465, 1466 and 1471. Keep the direct route as a combat case.

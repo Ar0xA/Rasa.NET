@@ -934,3 +934,18 @@ The harness now checks both turn-in orders. In the early case the leader claims 
 The 19.6 m result at the 1504 marker was a sampled distance to possible positions of pool 820038. It fell short of the survey's 20 m clearance goal. The server uses an inclusive 18 m scan for these soldiers at 100% detection, measured in three dimensions by `BehaviorManager.ScanCell`. The two extra metres are survey margin.
 
 The zero-radius pool still allows movement. `SpawnPoolManager.SpawnPoint` can place a group on rings or scatter it, and `BehaviorManager.WanderZoneOf` permits 10 m around each home. The Albright regression checks the projected homes from `AshenSpawnReach.Homes` and each actual spawn, allowing the full wander radius toward Dockery and ignoring height. It tests the server scan at that limit and again 0.1 m inside detection. This covers idle detection at Dockery's position. A player standing closer to the soldiers or bringing an active fight to the NPC can still draw fire. Keep the existing placement.
+
+### Set 12o · Mal Dys Lower exterior · 28 December 2026
+
+The original survey measured distances to raw navmesh draws. The same method reproduced the 0.7 m outbound and 0.5 m return warnings at 531154. Those draws can land anywhere on a polygon touching the circle. The production server uses `SpawnPoolManager.SpreadCentre` before drawing. For 531148 the centre moves from (344.30, 331.10, 106.70) to (348.22, 330.40, 105.92). Pool 531154 stays at (541.80, 355.90, 71.90). `SpawnPoint` retries outside draws with `InsideDisc`, retaining a fallback if better draws fail. Raw draws alone can therefore understate risk at the first pool and overstate it at the second.
+
+A detour via (470, 349, 0) failed on client terrain near X 501.7, Z 29.1 and later reached disconnected ground. A route via (340, 331.40, 60) and (510, 356.48, 130) passed the floor and pad tests but came within 19.7 m of a server draw at 531148. That left less than the 2 m margin used by `AshenSpawnReach.Clearance` beyond normal detection.
+
+Keep Z at 60 from X 340 to X 450 before turning toward (510, 356.48, 130). The test follows navmesh paths between these points. For a separate local comparison, the same 1,500 calls to `SpawnPoint` per pool supplied both routes, with group size three and no spacing creature. Distances below are minima in metres to route samples spaced at most 0.5 m apart.
+
+| Pool | Direct out | Direct back | Detour out | Detour back |
+| --- | ---: | ---: | ---: | ---: |
+| 531148 | 7.1 | 9.2 | 27.1 | 27.1 |
+| 531154 | 2.4 | 1.0 | 24.7 | 22.1 |
+
+The detour still passes within 0.2 m of raw polygon draws at 531154. No production draw in this trial fell outside either circle. The regression checks clearance from both server circles independently of random samples. Retain the survey warning for fallback spawns and verify actual combat separately. No changes to spawns or quest markers.
