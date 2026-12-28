@@ -63,9 +63,13 @@ namespace Rasa.Test.Missions.Descent
             {
                 var entries = evidence.Where(e => e.MissionId == missionId).ToArray();
                 Assert.AreEqual(1.0, entries.Single(e => e.SourceKind == MissionEvidenceSourceKind.Client).Confidence);
-                var estimate = entries.Single(e => e.SourceKind == MissionEvidenceSourceKind.Reconstruction);
-                Assert.AreEqual(0.3, estimate.Confidence);
-                StringAssert.StartsWith(estimate.ReconstructionNote, "ESTIMATE");
+                var estimates = entries.Where(e => e.SourceKind == MissionEvidenceSourceKind.Reconstruction).ToArray();
+                Assert.HasCount(missionId == 1772 ? 2 : 1, estimates);
+                foreach (var estimate in estimates)
+                {
+                    Assert.AreEqual(0.3, estimate.Confidence);
+                    StringAssert.StartsWith(estimate.ReconstructionNote, "ESTIMATE");
+                }
             }
             var markers = h.World.MissionIndicatorEntries.AsNoTracking().Where(o => o.ContentRevision == Revision).ToArray();
             Assert.HasCount(Indicators, markers);
@@ -123,6 +127,10 @@ namespace Rasa.Test.Missions.Descent
                 "WHERE p.id=820054 AND p.map_context_id=1823 AND p.mode=0 AND c.id=820054 AND c.name_id=10179 AND c.class_id=25605 " +
                 "AND a.action_id=203 AND a.action_arg_id=1 AND p.creature_2_Id=820053 AND p.creature_2_min_count=2 AND p.creature_2_max_count=2"));
             Assert.AreEqual(8L, Count("mission_trigger WHERE mission_id=1772"));
+            Assert.AreEqual(1L, Count("mission_area WHERE mission_id=1772 AND area_id=2 AND extent_y=2"));
+            migrator.Migrate("20271227003800_Descent_secret");
+            Assert.AreEqual(1L, Count("mission_area WHERE mission_id=1772 AND area_id=2 AND extent_y=6"));
+            Assert.AreEqual(0L, Count("mission_evidence WHERE mission_id=1772 AND evidence_id=4"));
             migrator.Migrate("20271227003700_Descent_protector");
             Assert.AreEqual(0L, Count("mission_content_definition WHERE mission_id=1772"));
             migrator.Migrate("20271227003600_Descent_holograms");

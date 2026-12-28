@@ -228,6 +228,7 @@ namespace Rasa.Test.Missions.Content
         [DataRow(typeof(Rasa.Migrations.SqliteWorld.Descent_holograms), typeof(Rasa.Migrations.MySqlWorld.Descent_holograms))]
         [DataRow(typeof(Rasa.Migrations.SqliteWorld.Descent_protector), typeof(Rasa.Migrations.MySqlWorld.Descent_protector))]
         [DataRow(typeof(Rasa.Migrations.SqliteWorld.Descent_secret), typeof(Rasa.Migrations.MySqlWorld.Descent_secret))]
+        [DataRow(typeof(Rasa.Migrations.SqliteWorld.Descent_bridge), typeof(Rasa.Migrations.MySqlWorld.Descent_bridge))]
         public void PairedWorldDataUsesTheSameOperationsForSqliteAndMySql(Type sqliteType, Type mySqlType)
         {
             var sqlite = (Migration)Activator.CreateInstance(sqliteType);

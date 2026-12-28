@@ -79,10 +79,24 @@ namespace Rasa.Test.Missions.Descent
             h.MoveTo(above);
             h.Client.MissionAreaService.RecordAcceptedMovement(h.Client, edge, above);
             Assert.AreEqual(MissionObjectiveState.Incomplete, player.Missions[Mission].Objectives[3].State);
-            Enter(new(30, 176, -286), 24);
-            Enter(new(100, 167, -286), 16);
+            void Cross(Vector3 from, Vector3 to)
+            {
+                Assert.IsTrue(Vector3.Distance(from, to) <= 1);
+                h.MoveTo(from);
+                h.MoveTo(to);
+                h.Client.MissionAreaService.RecordAcceptedMovement(h.Client, from, to);
+            }
+
+            // Western tunnel, underside of the bridge, bridge deck and inner doorway.
+            Cross(new(8.600505f, 180.90732f, -292.5f), new(9.100505f, 180.79489f, -292.5f));
+            Assert.AreEqual(MissionObjectiveState.Incomplete, player.Missions[Mission].Objectives[2].State);
+            Cross(new(85.5f, 162.64897f, -286), new(86.5f, 162.64897f, -286));
+            Assert.AreEqual(MissionObjectiveState.Incomplete, player.Missions[Mission].Objectives[2].State);
+            Cross(new(85.5f, 167.09758f, -286), new(86.5f, 167.09758f, -286));
+            Assert.AreEqual(MissionObjectiveState.Incomplete, player.Missions[Mission].Objectives[4].State);
             Solve();
-            Enter(new(198, 172, -286), 10);
+            Cross(new(189.5f, 172.66225f, -286), new(190, 172.60022f, -286));
+            Assert.AreEqual(MissionObjectiveState.Incomplete, player.Missions[Mission].Objectives[5].State);
             Tick();
             Assert.HasCount(3, Group());
             AshenScavengerTests.KillForGood(h, copy, Group().Single(c => c.DbId == 820054));

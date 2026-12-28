@@ -773,3 +773,13 @@ The walkthrough above identifies a shortcut without specifying the jump. Client 
 ### Set 11t · Bowers to the statue · 28 December 2026
 
 The existing upper route from Bowers reaches the valley. At (123,161.56,−69) turn toward (115,161.93,−73). Follow (113.6,161.73,−71.6), (48,161.93,−82.8), (26.8,166.93,−84.4), (25.6,166.93,−84.4) and (2,172.33,−64) through the disabled field toward (−8,176.50,−55). Follow the broken statue uphill. Client floor samples near (−12,178,−52) enter objective 1 on the way to (−21,183.67,−48.25). The first reverse sweep caught a knee obstruction. A direct last section from (−19.75,183.06,−49) to the marker cleared both ways. This path assumes the field is down. A direct navmesh attempt from the targeting switch at (114,178.12,−141.5) did not find a complete return to the valley.
+
+### Set 11u · Western cave and entrance height · 28 December 2026
+
+The [Sanctus Grotto design journal](https://www.engadget.com/2008-02-28-tabula-rasa-dev-journal-sanctus-grotto.html) distinguishes the hive fall from a jump into the hidden area. The designer revised the latter after testing different armor and Sprint investments. It gives no final distances. The archived walkthrough places the puzzle on the bridge. Neither source specifies a server discovery volume.
+
+Client floor sweeps lead from the colossus via (−31,191.40,−45.75), (−52.5,204.35,−51.5) and (−55.5,205.05,−52.5) to (−62,204.46,−59). This avoids the earlier 56° slope. From the opposite ledge at (−63.75,200.29,−69.5), follow the cave through (−97,200.66,−165), west around the bend near (−105,197.12,−194.5), then (−97,197.85,−220), (−65,198.35,−250), (−55,183.29,−293) and (−15,177.58,−293) to the bridge. All 12 walk sections cleared both ways at 0.6 m half-width. The gap between ledges remains a separate client test.
+
+**ESTIMATE 0.3** for the revised objective 2 half-height of 2 m. At x=86, z=−286 the deck is at y=167.10 and the lower surface is at y=162.65, both inside the former ±6 m. A 0.5 m grid within the marker found region 131 samples at y=166.60–167.21 on top and up to y=163.68 below. Keeping the center at 167.10 and the radius at 14 m separates those floors. Paired 20271227003900_Descent_bridge follows 03800 and adds evidence 4. Rollback restores the original height and removes that note.
+
+**Shorter jump candidate.** From (−62,204.46,−59) the walk extends to (−63.75,203.40,−60.5). At (−63.75,200.00,−69) the landing connects to the cave route. This reduces the horizontal gap from 10.64 to 8.5 m with a 3.40 m drop. Thirteen parabolas with midpoint offsets of 1–4 m above the chord cleared 160 segments at 13 lateral positions across 1.2 m and 20 heights from 0.1 to 2 m. Geometry alone cannot establish jump range or fall damage.

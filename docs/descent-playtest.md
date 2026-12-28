@@ -722,3 +722,14 @@ The rear path continues from (352,212.31,−190) to (352,212.58,−172). A separ
 - [ ] Normal play and payout without assistance.
 
 **Regression and route checks.** 32 Grotto cases passed. The final focused run passed 13 Secret and Stalker cases, including the measured field crossing in both directions before and after shutdown and the uphill objective boundary. The 39-mission readiness scan now accepts the Bowers-to-statue walk. All 1,013 declared legs passed. Three findings still fail on 1772, covering the Protector region, the walk from the statue to the bridge and the rear return to Bowers. The direct descent from the 1771 switch to the valley also needs independent investigation.
+
+### Set 11u · Western approach and bridge discovery · 28 December 2026
+
+**Automated only.** On 03800 both recovery tests reproduced premature credit for objective 2 by moving from x=85.5 to 86.5 at y=162.65, z=−286. The new 03900 checks use measured steps of at most 1 m at the western tunnel, under the bridge, on the deck at y=167.10 and through the solved doorway. The harness repositions between these sections.
+
+**Readiness.** The new western sections add 107 floor samples to the torch and launch ledge and 752 from the landing through the cave to the bridge. All 1,025 declared walking sections passed. Three findings remain on 1772. The scanner still cannot join the two walks across the western gap or the rear drop. The Protector pool remains outside the regions reached from zero-radius stops. Keep the separate chamber floor result from 11r.
+
+- [ ] Assisted client run on an isolated copy. Check the western jump with low Sprint and Hazmat armor, then Motor Assist and higher Sprint. Record takeoff, landing, any damage, route back after a miss and the first marker that advances.
+- [ ] Normal play from Bowers through the hidden approach and temple without assisted movement or combat. Record the equipped armor and Sprint rank.
+
+**Verification.** Both 03900 recovery scenarios ignored the underside and awarded entrance discovery on the deck. The initial regression run exposed an assertion expecting one reconstruction note per mission. It now checks both notes on 1772 and keeps the single-note requirement elsewhere. The reruns passed 94 mission and migration cases plus five global and geometry checks. The SQLite upgrade, rollback and re-upgrade compared 32 tables. The deliberately incorrect 3 m pin failed. Fresh and upgraded databases matched across 19 mission tables. Actual MySQL execution remains pending.
