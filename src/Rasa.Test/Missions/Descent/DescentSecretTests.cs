@@ -35,6 +35,125 @@ namespace Rasa.Test.Missions.Descent
         }
 
         [TestMethod]
+        [DataRow(false)]
+        [DataRow(true)]
+        public void ProtectorObjectiveResumesAfterWipeOrCopyReplacement(bool replace)
+        {
+            using var h = WildernessRuntimeTestHarness.Create();
+            DescentFortVirgilTests.Enter(h);
+            DescentGrottoTests.LoadGrottoWithHospital(h);
+            var copy = PlateauInstanceMaps.ThroughTheDoor(h, 1823);
+            var player = h.Client.Player;
+            Accept(h, Npc(copy, 510194), Mission);
+            DescentExcavationsTests.CompleteExcavations(h, true, 0);
+            void Enter(Vector3 at, int steps) => CrossArea(h.Client, h.MoveTo, at, steps);
+            void Solve()
+            {
+                foreach (var piece in copy.TemplePedestals)
+                {
+                    var obj = piece.Object;
+                    h.MoveTo(obj.Position + Vector3.UnitZ * (obj.Position.Z < -286 ? 5 : -5));
+                    h.Objects.RequestUseObjectPacket(h.Client, new RequestUseObjectPacket
+                    {
+                        ActionId = ActionId.UseObject, ActionArgId = 1, EntityId = obj.EntityId
+                    });
+                    ActorActionManager.Instance.DoWork(copy, 10001);
+                }
+                Assert.IsTrue(copy.CavernDoor.IsDestroyed);
+            }
+            Creature[] Group() => Alive(copy).Where(c => c.SpawnPool?.DbId == 820054).ToArray();
+            void Tick()
+            {
+                h.MoveTo(new(232, 171, -284));
+                SpawnPoolManager.Instance.SpawnPoolWorker(copy, 1000);
+            }
+
+            // Client floor samples on the uphill approach from the opened field.
+            var below = new Vector3(-11.747289f, 177.43105f, -52.75271f);
+            var edge = new Vector3(-12, 177.72618f, -52.357388f);
+            var above = new Vector3(-12, 178.03374f, -51.857388f);
+            h.MoveTo(below);
+            Assert.AreEqual(MissionObjectiveState.Incomplete, player.Missions[Mission].Objectives[1].State);
+            h.MoveTo(edge);
+            h.Client.MissionAreaService.RecordAcceptedMovement(h.Client, below, edge);
+            h.MoveTo(above);
+            h.Client.MissionAreaService.RecordAcceptedMovement(h.Client, edge, above);
+            Assert.AreEqual(MissionObjectiveState.Incomplete, player.Missions[Mission].Objectives[3].State);
+            Enter(new(30, 176, -286), 24);
+            Enter(new(100, 167, -286), 16);
+            Solve();
+            Enter(new(198, 172, -286), 10);
+            Tick();
+            Assert.HasCount(3, Group());
+            AshenScavengerTests.KillForGood(h, copy, Group().Single(c => c.DbId == 820054));
+            Tick();
+            Assert.HasCount(2, Group());
+
+            if (replace)
+            {
+                PlateauInstanceMaps.ThroughTheDoor(h, 2047);
+                copy.HeldUntil = 0;
+                Assert.IsTrue(h.Maps.CloseSquadInstance(copy));
+                W.Reload(h);
+                var old = copy;
+                copy = PlateauInstanceMaps.ThroughTheDoor(h, 1823);
+                Assert.AreNotSame(old, copy);
+                SpawnPoolManager.Instance.SpawnPoolWorker(copy, 1000);
+                Assert.IsTrue(copy.StatueField.IsDestroyed);
+                Assert.IsFalse(copy.StalkersReprogrammed);
+                Assert.IsFalse(copy.CavernDoor.IsDestroyed);
+                Assert.AreEqual(0, copy.Temple.Progress);
+                Assert.IsEmpty(Group());
+                Solve();
+                Tick();
+                Assert.HasCount(3, Group());
+            }
+            else
+            {
+                using var mate = new Mate(h, copy, player.Position);
+                var squad = new[] { h.Client, mate.Client };
+                foreach (var client in squad)
+                {
+                    client.Player.Attributes[Attributes.Health].Current = 0;
+                    PlayerDeath.AtZero(copy, client.Player, null);
+                    Assert.AreEqual(CharacterState.Dead, client.Player.State);
+                }
+                var previous = InstanceEntrances.MapLinks;
+                try
+                {
+                    InstanceEntrances.MapLinks = h.Maps.MapLinks;
+                    foreach (var client in squad)
+                    {
+                        var grave = PlayerDeath.GraveyardsFor(copy, client.Player).Single();
+                        PlayerDeath.ReviveMe(client, (int)grave.Id);
+                        Assert.AreNotEqual(CharacterState.Dead, client.Player.State);
+                        Assert.AreEqual(new Vector3(438, 234.95f, -168), client.Player.Position);
+                        Assert.AreSame(copy, client.Player.MapChannel);
+                    }
+                }
+                finally
+                {
+                    InstanceEntrances.MapLinks = previous;
+                }
+                Tick();
+                Assert.IsTrue(copy.CavernDoor.IsDestroyed);
+                Assert.HasCount(2, Group());
+            }
+
+            Assert.AreEqual(MissionObjectiveState.Incomplete, player.Missions[Mission].Objectives[5].State);
+            foreach (var enemy in Group())
+                AshenScavengerTests.KillForGood(h, copy, enemy);
+            Tick();
+            Assert.AreEqual(MissionObjectiveState.Incomplete, player.Missions[Mission].Objectives[8].State);
+            PlateauTrinityBridgeLogosTests.UseShrine(h, copy, copy.DynamicObjects.OfType<Logos>().Single(l => l.Id == 402));
+            Enter(new(351, 186, -265), 11);
+            Enter(new(312, 204, -183), 7);
+            var captain = Npc(copy, 510194);
+            h.MoveTo(captain.Position);
+            W.CompleteAndCheckReward(h, captain, Mission, 0, 150000, 12500);
+        }
+
+        [TestMethod]
         [DataRow(false, false)]
         [DataRow(true, false)]
         [DataRow(true, true)]

@@ -68,7 +68,12 @@ namespace Rasa.Test.Missions.Descent
                 Assert.AreSame(closed ? gate : null, ForceFields.Between(copy, from, to));
                 Assert.IsFalse(ForceFields.StopsPlayer(template, from, to));
             }
-            void Field(bool closed) => Check(copy.StatueField, new(-4, 176, -56), new(-8, 177, -54), closed);
+            void Field(bool closed)
+            {
+                Check(copy.StatueField, new(-4, 176, -56), new(-8, 177, -54), closed);
+                // The valley route crosses near the southern edge of the barrier.
+                Check(copy.StatueField, new(-5.6676f, 175.503f, -57.0992f), new(-6.4109f, 176.0091f, -56.4302f), closed);
+            }
             void Door(bool closed) => Check(copy.CavernDoor, new(186, 173, -286), new(191, 173, -286), closed);
             Field(true);
             Door(true);

@@ -89,7 +89,13 @@ namespace Rasa.Test.Missions.Descent
             using var h = WildernessRuntimeTestHarness.Create();
             DescentFortVirgilTests.Enter(h);
             PlateauInstanceMaps.LoadMap(h, 1823);
-            var copy = PlateauInstanceMaps.ThroughTheDoor(h, 1823);
+            PlateauInstanceMaps.ThroughTheDoor(h, 1823);
+            CompleteExcavations(h, south, choice);
+        }
+
+        internal static void CompleteExcavations(WildernessRuntimeTestHarness h, bool south, int choice)
+        {
+            var copy = h.Client.Player.MapChannel;
             const uint mission = 1771;
             void Enter(Vector3 from, Vector3 to)
             {

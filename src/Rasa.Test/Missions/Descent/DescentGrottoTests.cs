@@ -19,6 +19,28 @@ namespace Rasa.Test.Missions.Descent
     [TestClass]
     public class DescentGrottoTests
     {
+        internal static void LoadGrottoWithHospital(WildernessRuntimeTestHarness h)
+        {
+            var grotto = PlateauInstanceMaps.LoadMap(h, 1823);
+            // The harness initializes teleporters before loading either of these maps.
+            var row = h.World.TeleporterEntries.AsNoTracking().Single(r => r.MapContextId == 1823 && r.Id == 595);
+            var hospital = new DynamicObject
+            {
+                MapContextId = row.MapContextId, Comment = row.Description,
+                Position = new Vector3((float)row.PosX, (float)row.PosY, (float)row.PosZ),
+                ObjectData = new WaypointInfo(row.Id, false, (WaypointType)row.Type)
+            };
+            grotto.Teleporters.Add(row.Id, hospital);
+            h.Objects.Teleporters.Add(row.Id, hospital);
+            Hospitals.Reset();
+            Assert.AreEqual(595U, Hospitals.OnMap(1823).Single().TeleporterId);
+            var links = h.World.MapLinkEntries.AsNoTracking().Where(l => l.Id == 820103 || l.Id == 820104)
+                .ToArray().Select(MapLink.FromEntry).ToDictionary(l => l.Id);
+            h.Maps.MapLinks = () => links.Values;
+            foreach (var link in links.Values)
+                CellManager.Instance.AddToWorld(h.Maps.MapChannelArray[link.MapContextId], link);
+        }
+
         [TestMethod]
         public void FindingBowersExpiresAtTenMinutes()
         {
@@ -51,24 +73,7 @@ namespace Rasa.Test.Missions.Descent
         {
             using var h = WildernessRuntimeTestHarness.Create();
             var outside = DescentFortVirgilTests.Enter(h);
-            var grotto = PlateauInstanceMaps.LoadMap(h, 1823);
-            // The harness initializes teleporters before loading either of these maps.
-            var row = h.World.TeleporterEntries.AsNoTracking().Single(r => r.MapContextId == 1823 && r.Id == 595);
-            var hospital = new DynamicObject
-            {
-                MapContextId = row.MapContextId, Comment = row.Description,
-                Position = new Vector3((float)row.PosX, (float)row.PosY, (float)row.PosZ),
-                ObjectData = new WaypointInfo(row.Id, false, (WaypointType)row.Type)
-            };
-            grotto.Teleporters.Add(row.Id, hospital);
-            h.Objects.Teleporters.Add(row.Id, hospital);
-            Hospitals.Reset();
-            Assert.AreEqual(595U, Hospitals.OnMap(1823).Single().TeleporterId);
-            var links = h.World.MapLinkEntries.AsNoTracking().Where(l => l.Id == 820103 || l.Id == 820104)
-                .ToArray().Select(MapLink.FromEntry).ToDictionary(l => l.Id);
-            h.Maps.MapLinks = () => links.Values;
-            foreach (var link in links.Values)
-                CellManager.Instance.AddToWorld(h.Maps.MapChannelArray[link.MapContextId], link);
+            LoadGrottoWithHospital(h);
             var leader = h.Client;
             var member = h.Context.CreateAdditionalClient(81237, manager: h.Manager);
             var ids = new HashSet<uint> { leader.Player.Id, member.Player.Id };

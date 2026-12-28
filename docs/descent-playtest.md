@@ -709,3 +709,16 @@ The rear path continues from (352,212.31,−190) to (352,212.58,−172). A separ
 
 - [ ] Assisted run in an isolated client. From (352,212.31,−190) approach via (352.8,212.73,−182), then jump north from (353,212.69,−172.5) toward (353,199,−164). Record collision, health and landing. Check the walk via (352,199,−164) and (328,202.68,−169) to Bowers.
 - [ ] Normal play remains separate. Verify without repositioning or immunity and record the actual route, fall damage and turn-in.
+
+### Set 11t · Protector recovery · 28 December 2026
+
+**Automated only.** Both 03800 scenarios accepted 1772 first, finished 1771 through the radio and switches, reloaded the journal, used all six pedestals and killed the Elder first. The harness repositioned between objective areas and used 1 m steps at the 1772 boundaries.
+
+- With two players dead at once, hospital 595 offered the entrance. Both revived in the same copy at (438,234.95,−168). The chamber stayed open with two Gunners remaining.
+- After exiting, simulating expiry of the empty copy's hold, closing it and reloading the journal, the replacement copy restored field access from 1771. Stalker targeting and puzzle progress reset. The chamber stayed empty until the puzzle was solved again, then all three enemies spawned.
+- In both runs objective 5 remained active until the surviving group was cleared. The player then collected Function, triggered the exit and return and received the selected Bowers reward.
+
+- [ ] Assisted client check of actual combat deaths, revive, re-entry and encounter state.
+- [ ] Normal play and payout without assistance.
+
+**Regression and route checks.** 32 Grotto cases passed. The final focused run passed 13 Secret and Stalker cases, including the measured field crossing in both directions before and after shutdown and the uphill objective boundary. The 39-mission readiness scan now accepts the Bowers-to-statue walk. All 1,013 declared legs passed. Three findings still fail on 1772, covering the Protector region, the walk from the statue to the bridge and the rear return to Bowers. The direct descent from the 1771 switch to the valley also needs independent investigation.
