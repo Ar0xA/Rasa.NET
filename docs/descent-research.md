@@ -900,3 +900,7 @@ The repeat run confirmed initial state 5 for the dead Protector and 18 for both 
 DescentSecretV1 associates objective 5 with clearing pool 820054. DescentProtectorV1 configures a 120-second respawn with one Protector and two Gunners. MissionApplication.ClearedSpawnPools reads the current copy's pools with a nonzero ClearedAtUtcMs. A past kill alone cannot establish that the chamber is still clear.
 
 Two new cases clear all three before speaking to Bowers. With the chamber empty, crossing area 4 advances straight to Function. After a respawn before acceptance, 5 remains active until the second group dies. Neither path grants Logos 402 automatically. These are checks of the implemented rules. The original whole-group interpretation and reward estimates remain at confidence 0.3.
+
+### Set 12j · Shared chamber and personal progress · 28 December 2026
+
+DescentSecretV1 separates the current instance's pool clear (5) from each character's acquisition of Logos 402 (8) and the two exit crossings (7 and 6). The new LateMemberUsesCurrentChamberClearButNeedsOwnFunction case keeps the leader on 1772 while the guest accepts and completes the exit route. The leader still has 7 active, needs both crossings and can collect the reward only once. After the leader turns in, the guest's journal is still active and ready for turn-in. All 13 DescentSecretTests passed. No gameplay values or estimates changed.

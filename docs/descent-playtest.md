@@ -880,3 +880,11 @@ This run used 29 in-map jumps and four GM kills. Normal movement, combat and unc
 One isolated protocol client stayed in Grotto 2. With 1771 complete, the character solved all six signs and killed the Protector and both Gunners before accepting 1772 from Bowers. The journal gained 1772 at 47.894 seconds, 7.383 seconds after the final kill. Objectives 4 and 5 completed together at 74.084 seconds. Function completed separately at 89.404 seconds. The client finished in order 1, 3, 2, 4, 5, 8, 7, 6.
 
 One reward event. SQLite confirmed rewarded history, Logos 402 and item 120579. Credits rose by 12,500 plus three smaller gains totaling 15. XP stayed at the level cap. The run used invisibility, immunity, 15 in-map jumps and three GM kills. The respawn variant passed in the harness only. A second player's late acceptance, squad wipe and normal combat still need separate client trials.
+
+### Set 12j · Assisted late squad member on 1772 · 28 December 2026
+
+Two level-50 protocol clients started near link 820103 in isolated Descent. Both joined party 1 and crossed into Grotto 2 at different times. Only the leader had completed 1771. The leader solved the six signs, killed all three defenders, accepted 1772 and acquired Function. The guest entered 5.8 seconds after that acquisition and accepted from the same Bowers. The existing clear counted at the doorway. Function remained active for another 15.3 seconds until the guest acquired it separately.
+
+Both journals completed 1, 3, 2, 4, 5, 8, 7, 6. The guest received the reward 133 ms before the leader. Each had one reward event, one rewarded history record, Logos 402, one item 120579 and a 12,500-credit payment. The leader gained 15 additional credits. Neither character gained XP at the cap.
+
+Assistance included starting positions set in the disposable database, invisibility, immunity, 16 leader and nine guest jumps within maps, and three GM kills by the leader. This run covers late entry and acceptance by an existing party member. Squad wipe, normal combat and normal travel remain open.

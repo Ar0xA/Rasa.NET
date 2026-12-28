@@ -184,10 +184,11 @@ namespace Rasa.Test.Missions.Descent
         }
 
         [TestMethod]
-        [DataRow(false, false)]
-        [DataRow(true, false)]
-        [DataRow(true, true)]
-        public void LateMemberUsesCurrentChamberClearButNeedsOwnFunction(bool refill, bool leave)
+        [DataRow(false, false, false)]
+        [DataRow(false, false, true)]
+        [DataRow(true, false, false)]
+        [DataRow(true, true, false)]
+        public void LateMemberUsesCurrentChamberClearButNeedsOwnFunction(bool refill, bool leave, bool leaderOnMission)
         {
             using var h = WildernessRuntimeTestHarness.Create();
             var outside = DescentFortVirgilTests.Enter(h);
@@ -210,6 +211,16 @@ namespace Rasa.Test.Missions.Descent
             }
 
             ClearGroup();
+            if (leaderOnMission)
+            {
+                SpawnPoolManager.Instance.SpawnPoolWorker(copy, 1000);
+                Accept(h, captain, Mission);
+                CrossArea(h.Client, h.MoveTo, new(-21, 184, -48), 12);
+                CrossArea(h.Client, h.MoveTo, new(30, 176, -286), 24);
+                CrossArea(h.Client, h.MoveTo, new(100, 167, -286), 16);
+                CrossArea(h.Client, h.MoveTo, new(198, 172, -286), 10);
+                Assert.AreEqual(MissionObjectiveState.Incomplete, h.Client.Player.Missions[Mission].Objectives[8].State);
+            }
             var shrine = copy.DynamicObjects.OfType<Logos>().Single(l => l.Id == 402);
             PlateauTrinityBridgeLogosTests.UseShrine(h, copy, shrine);
             Assert.IsTrue(h.Client.Player.Logos.Contains(402));
@@ -264,7 +275,22 @@ namespace Rasa.Test.Missions.Descent
             Enter(7, new(351, 186, -265), 11);
             Enter(6, new(312, 204, -183), 7);
             Assert.IsTrue(client.Player.Missions[Mission].Completeable);
-            Assert.IsFalse(h.Client.Player.Missions.ContainsKey(Mission));
+            if (leaderOnMission)
+            {
+                var leader = h.Client.Player.Missions[Mission];
+                Assert.AreEqual(MissionObjectiveState.Incomplete, leader.Objectives[7].State);
+                Assert.IsFalse(leader.Completeable);
+                Assert.AreEqual(1, h.Client.Player.Logos.Count(id => id == 402));
+                CrossArea(h.Client, h.MoveTo, new(351, 186, -265), 11);
+                CrossArea(h.Client, h.MoveTo, new(312, 204, -183), 7);
+                Assert.IsTrue(h.Client.Player.Missions[Mission].Completeable);
+                W.CompleteAndCheckReward(h, captain, Mission, 0, 150000, 12500);
+                mate.Settle(copy);
+                Assert.IsTrue(client.Player.Missions[Mission].Completeable);
+                Assert.AreEqual(MissionState.Active, client.Player.Missions[Mission].State);
+            }
+            else
+                Assert.IsFalse(h.Client.Player.Missions.ContainsKey(Mission));
         }
 
         [TestMethod]
