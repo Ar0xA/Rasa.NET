@@ -810,3 +810,11 @@ Landings are X, Y, Z. The western starts were (−63.75, 204.21, −57). With Sp
 **Automated checks.** 48 focused checks passed for personal waypoints, shafts, movement and Sprint. Five overlapping checks passed with the new landing traces, including the corrected waypoint ID check. The original full suite is running on an earlier revision and has reported the old ID assertion.
 
 - [ ] Walk the complete route with 1772 active and record the actual jumps, damage, puzzle, encounter, shrine and return in the same copy. Verify normal play separately. None of the eight individual crossings counts as a mission completion.
+
+### Set 12c · Bowers to the western jump · 28 December 2026
+
+**Automated only.** 22 Grotto floor, Secret and Excavations checks passed. The harness accepted 1772, finished 1771 through the switches, checked the field was down and repositioned once at Bowers. It then fed consecutive outbound floor samples to the mission service through the valley and past the colossus to the western run-up. Objective 1 advanced to 3. Both walking directions passed clearance, support, collision and passage checks.
+
+- [ ] Walk the approach and cross the gap in the same private client session with 1772 active. The harness stops before the jump. No new assisted or normal playtest.
+
+**Migration regression.** All 10 StandingSpawnHeightTests passed after checking six relocated pools at their current coordinates and retaining the historical height checks. The older full suite requires a fresh run after final changes.

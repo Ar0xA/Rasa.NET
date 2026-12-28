@@ -6,6 +6,7 @@ using System.Numerics;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Rasa.ClientData;
+using Rasa.Data;
 using Rasa.Managers;
 using Rasa.Navigation;
 using Rasa.Structures;
@@ -248,7 +249,7 @@ namespace Rasa.Test.Missions.Descent
         }
 
         [TestMethod]
-        public void BowersToSouthExcavationHasAWalkableRampInBothDirections()
+        public void BowersRampReachesBothSouthExcavationAndTheWesternJump()
         {
             using var meshes = new MeshLibrary(F.ClientData(), F.MeshCsv());
             var geometry = MapGeometry.Load(Path.Combine(F.ClientData(), "maps", Map), meshes, 1);
@@ -330,8 +331,101 @@ namespace Rasa.Test.Missions.Descent
 
             // Stop at turns and changes of grade. The straight navmesh route misses
             // the east bend at x 319 and the west step at x 310 on the lower ramp.
-            CheckRoute(geometry, copy, pads, 1002, route,
-                new[] { 1, 4, 7, 8, 9, 12, 15, 18, 19, 23, 34, 37, 38, 42, 43, 44, 54, 56, 61, 64 });
+            var outward = new List<Vector3>();
+            CheckRoute(geometry, copy, pads, null, route[..58],
+                [1, 4, 7, 8, 9, 12, 15, 18, 19, 23, 34, 37, 38, 42, 43, 44, 54, 56, 57], outward);
+            CheckRoute(geometry, copy, pads, 1002, route[57..], [4, 7]);
+
+            // Branch at the valley junction after the excavation field opens.
+            // Pass the colossus (1772 objective 1) and stop before the western jump.
+            Vector3[] approach =
+            [
+                route[57],
+                new(113.6f, 161.733f, -71.6f),
+                new(48f, 161.933f, -82.8f),
+                new(26.8f, 166.933f, -84.4f),
+                new(25.6f, 166.933f, -84.4f),
+                new(2f, 172.333f, -64f),
+                new(-8f, 176.5f, -55f),
+                new(-8.25f, 176.5f, -55f),
+                new(-10.25f, 176.589f, -54f),
+                new(-11f, 177.057f, -53.25f),
+                new(-11.25f, 177.182f, -53.25f),
+                new(-12f, 177.638f, -52.5f),
+                new(-12f, 178.1f, -51.75f),
+                new(-13.5f, 179.269f, -51.75f),
+                new(-13.75f, 179.512f, -51.5f),
+                new(-17f, 181.683f, -51.5f),
+                new(-17.25f, 181.926f, -51.25f),
+                new(-17.5f, 182.093f, -51.25f),
+                new(-17.5f, 182.17f, -51f),
+                new(-18f, 182.875f, -50.75f),
+                new(-19.75f, 183.059f, -49f),
+                new(-21f, 183.674f, -48.25f),
+                new(-22.25f, 184.624f, -48.25f),
+                new(-23f, 185.338f, -47.5f),
+                new(-24.25f, 186.379f, -47.5f),
+                new(-24.5f, 186.625f, -47.25f),
+                new(-25.75f, 187.611f, -47.25f),
+                new(-26.5f, 188.351f, -46.5f),
+                new(-27.25f, 188.774f, -46.5f),
+                new(-27.5f, 189.154f, -46.25f),
+                new(-27.75f, 189.279f, -46.25f),
+                new(-27.75f, 189.512f, -46f),
+                new(-28.5f, 189.906f, -46f),
+                new(-28.5f, 190.147f, -45.75f),
+                new(-31f, 191.402f, -45.75f),
+                new(-31.5f, 191.724f, -45.5f),
+                new(-33.75f, 193.144f, -43.25f),
+                new(-34f, 193.296f, -43.25f),
+                new(-34.75f, 193.767f, -42.5f),
+                new(-34.75f, 194.06f, -42.25f),
+                new(-35.25f, 194.49f, -42.25f),
+                new(-35.25f, 194.675f, -42f),
+                new(-35.5f, 194.897f, -42f),
+                new(-35.5f, 195.003f, -41.75f),
+                new(-35.75f, 195.245f, -41.75f),
+                new(-36f, 195.573f, -41.5f),
+                new(-36.25f, 195.73f, -41.75f),
+                new(-36.75f, 196.524f, -42f),
+                new(-36.75f, 196.607f, -41.75f),
+                new(-37.25f, 196.888f, -42f),
+                new(-37.5f, 196.882f, -42.5f),
+                new(-38.5f, 197.269f, -43.5f),
+                new(-40f, 198.334f, -43.5f),
+                new(-41f, 198.933f, -44.5f),
+                new(-42f, 199.169f, -45f),
+                new(-42.25f, 199.284f, -45f),
+                new(-42.75f, 199.408f, -45.25f),
+                new(-45.25f, 199.771f, -45.25f),
+                new(-45.75f, 199.976f, -45.5f),
+                new(-50.25f, 203.01f, -50f),
+                new(-50.5f, 203.115f, -50f),
+                new(-52f, 203.952f, -51.5f),
+                new(-52.5f, 204.354f, -51.5f),
+                new(-55.5f, 205.046f, -52.5f),
+                new(-62f, 204.461f, -59f),
+                new(-63.75f, 204.206f, -57f),
+            ];
+            CheckRoute(geometry, copy, pads, null, approach, [6, 21, 34, 62, 64, 65], outward);
+
+            Accept(h, Npc(copy, 510194), 1772);
+            DescentExcavationsTests.CompleteExcavations(h, true, 0);
+            Assert.IsTrue(copy.StatueField.IsDestroyed);
+            var objectives = h.Client.Player.Missions[1772].Objectives;
+            Assert.AreEqual(MissionObjectiveState.Incomplete, objectives[1].State);
+            // Reset once after the switches. Replay only outbound floor samples.
+            h.MoveTo(outward[0]);
+            for (var i = 1; i < outward.Count; i++)
+            {
+                var from = outward[i - 1];
+                var to = outward[i];
+                var step = Vector2.Distance(new(from.X, from.Z), new(to.X, to.Z));
+                Assert.IsTrue(step <= .51f, $"Discontinuous walk from {from} to {to}");
+                h.MoveTo(to);
+                h.Client.MissionAreaService.RecordAcceptedMovement(h.Client, from, to);
+            }
+            Assert.AreEqual(MissionObjectiveState.Incomplete, objectives[3].State);
         }
 
         [TestMethod]
@@ -541,7 +635,7 @@ namespace Rasa.Test.Missions.Descent
         }
 
         private static List<Vector3> CheckRoute(MapGeometry geometry, MapChannel copy, TeleporterEntry[] pads,
-            uint? allowedPad, Vector3[] route, int[] stops)
+            uint? allowedPad, Vector3[] route, int[] stops, List<Vector3> outward = null)
         {
             if (copy.Cover == null || copy.NavMesh == null)
             {
@@ -556,7 +650,9 @@ namespace Rasa.Test.Missions.Descent
             foreach (var end in stops)
             {
                 var leg = route[start..(end + 1)];
+                var first = samples.Count;
                 Check(leg);
+                outward?.AddRange(samples.GetRange(first, samples.Count - first));
                 Array.Reverse(leg);
                 Check(leg);
                 start = end;

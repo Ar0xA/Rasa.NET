@@ -175,6 +175,23 @@ namespace Rasa.Test.World
                 }
             }
 
+            // Descent missions move six corrected pools again.
+            // Check their current positions here and their original corrections at Migration below.
+            var descent = new (uint Pool, double X, double Y, double Z)[]
+            {
+                (510153, -285, 737.2, -649),
+                (510154, -235, 737.8, -615),
+                (510155, 382, 387.6, 277),
+                (510156, 545, 417.6, 164),
+                (510157, -327, 714, -655),
+                (510194, 312, 203.808, -183)
+            };
+            foreach (var (pool, x, y, z) in descent)
+            {
+                var current = Row(harness, pool);
+                Assert.AreEqual((x, y, z), (current.PosX, current.PosY, current.PosZ), $"spawnpool {pool}");
+            }
+
             // The migrated world.
             AssertCorrected(true, AliaDasNpcs.Moves.Select(move => move.Pool).Concat(AliaDasNpcs.Removed.Select(removed => removed.Id))
                 .Concat(WildernessPostNpcs.Moves.Select(move => move.Pool)).Concat(WildernessPostNpcs.Removed.Select(removed => removed.Id))
@@ -209,7 +226,8 @@ namespace Rasa.Test.World
                 .Concat(Rasa.Services.Preloader.Missions.Abyss.AbyssPenumbraThreeNpcsV1.Moved)
                 .Concat(Rasa.Services.Preloader.Missions.Abyss.AbyssFixAV1.Moved)
                 // Set 7 moves Joss and Maxwell to the Pitchfork and Granger to the foot of the falls.
-                .Concat(Rasa.Services.Preloader.Missions.Abyss.AbyssCrossingNpcsV1.Moved).ToArray());
+                .Concat(Rasa.Services.Preloader.Missions.Abyss.AbyssCrossingNpcsV1.Moved)
+                .Concat(descent.Select(move => move.Pool)).ToArray());
 
             // The vendor of Torcastra Prison was 5.69 m over the floor of the hall; Private
             // Parsons a metre in the ground. General Beacham, in the sandbags beside Cimoch, has
