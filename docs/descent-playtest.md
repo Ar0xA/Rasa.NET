@@ -745,3 +745,15 @@ Both packet traces show 1 → 3 → 2 → 4 → 5 → 8 → 7 → 6, six distinc
 **Automated checks.** 33 focused checks passed. Both squad clients received resets for precisely the two lit objects after a mistake, then one immediate light change for each correct input. Reusing the solved puzzle emitted no additional light change.
 
 - [ ] Normal play remains open. Test the targeting ledge, western gap and rear exit with actual client physics, normal combat and no GM assistance.
+
+### Set 11w · Database tests · 28 December 2026
+
+**Automated only.** Three focused tests passed with MySQL enabled. Both engines checked 39 enabled mission IDs, 118 indicators and the 1772 bridge area before rollback and after reapplication. The intermediate steps check restoration through the last Abyss migration.
+
+To repeat, use a disposable private MySQL 8.4 instance with passwordless root restricted to its Unix socket. Set RASA_DESCENT_TEST_MYSQL_SOCKET to the absolute socket path and run the following from the repository root.
+
+```sh
+dotnet test src/Rasa.Test --filter 'FullyQualifiedName~DescentMissionTests|FullyQualifiedName~DescentMySqlTests'
+```
+
+The MySQL test creates and drops its own unique world database. Without the variable it reports inconclusive. A scratch expectation of 3 m failed against the actual 2 m bridge extent. Restoring 2 m gave two passes and the expected MySQL skip without the socket. No assisted or normal playtest ran in this batch.

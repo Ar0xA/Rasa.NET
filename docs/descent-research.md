@@ -789,3 +789,9 @@ Client floor sweeps lead from the colossus via (−31,191.40,−45.75), (−52.5
 A direct navmesh search from the 1771 targeting switch to the excavation valley stalled. A 0.5 m grid search also failed to find a continuous walk after 120 attempts. Splitting at the north ledge produced 157 client floor samples from (114,178.12,−141.5) to (113,172.61,−72) and 13 from (113,161.43,−70) to (115,161.93,−73). Both walks passed with 0.6 m lateral clearance. The straight candidate from x=114 clipped geometry. At x=113, 21 parabolas with offsets 3–8 m above the chord cleared the 2 m crossing and 11.18 m drop at 160 segments, 13 lateral positions and 20 heights. This is a candidate for testing. Landing damage and actual player motion are unknown.
 
 The zone cross-reference now includes all 39 enabled Descent revision IDs in 03900. The generated 1772 entry contained raw spoiler formatting and classified a level requirement as an unmatched mission. The edited entry records the level, sources and reconstruction decisions directly.
+
+### Set 11w · Database compatibility · 28 December 2026
+
+The remote heads still matched development 633781a7 and abyss_quests fa02104c. Used the MySQL 8.4 line from compose.mysql.yml with Community Server 8.4.13 on a private Unix socket, networking and X Protocol disabled. Applied the EF world migrations directly. Server startup does not apply them.
+
+A fresh world and an independent world stopped at 20271224000200_Abyss_recharger_geometry then upgraded to 20271227003900_Descent_bridge produced the same 658 migration IDs. Compared sorted MySQL result rows for descent_1_16_5 in all 19 tables with content_revision. All 1,194 rows matched. SQLite at 03900 matched the per-table counts. This comparison excludes unversioned rows such as NPCs and teleporters. The shared rollback test separately checks selected world changes. No content estimates or migration changes.

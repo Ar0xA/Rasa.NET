@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Rasa.Context.World;
 using Rasa.Test.Missions.Wilderness;
 using Rasa.Structures.World;
 
@@ -80,8 +81,24 @@ namespace Rasa.Test.Missions.Descent
         public void RollbackRestoresHubAndOfficers()
         {
             using var h = WildernessRuntimeTestHarness.Create();
-            var migrator = h.World.GetService<IMigrator>();
-            long Count(string sql) => h.World.Database.SqlQueryRaw<long>("SELECT COUNT(*) AS Value FROM " + sql).Single();
+            VerifyRoundTrip(h.World);
+        }
+
+        internal static void VerifyRoundTrip(WorldContext world)
+        {
+            void CheckZone()
+            {
+                var enabled = world.MissionContentDefinitionEntries.AsNoTracking()
+                    .Where(d => d.ContentRevision == Revision && d.Enabled).Select(d => d.MissionId).ToArray();
+                CollectionAssert.AreEquivalent(MissionIds, enabled);
+                Assert.AreEqual(Indicators, world.MissionIndicatorEntries.Count(i => i.ContentRevision == Revision));
+                Assert.AreEqual(2d, world.MissionAreaEntries.AsNoTracking()
+                    .Single(a => a.MissionId == 1772 && a.ContentRevision == Revision && a.AreaId == 2).ExtentY);
+            }
+
+            CheckZone();
+            var migrator = world.GetService<IMigrator>();
+            long Count(string sql) => world.Database.SqlQueryRaw<long>("SELECT COUNT(*) AS Value FROM " + sql).Single();
             void Check()
             {
                 Assert.AreEqual(2L, Count("local_teleporter_link WHERE (from_teleporter_id=363 AND to_teleporter_id=384) OR (from_teleporter_id=384 AND to_teleporter_id=363)"));
@@ -98,7 +115,7 @@ namespace Rasa.Test.Missions.Descent
             Assert.AreEqual(1L, Count("mission_trigger WHERE mission_id=1466 AND objective_id=1 AND duration_seconds=30"));
             Assert.AreEqual(1L, Count("creature WHERE id=820020 AND name_id=9331 AND class_id=6340 AND action1=0"));
             CollectionAssert.AreEquivalent(new uint[] { 122033, 122031, 122032, 122037 },
-                h.World.MissionRewardItemEntries.AsNoTracking().Where(r => r.ContentRevision == Revision && r.MissionId == 1466)
+                world.MissionRewardItemEntries.AsNoTracking().Where(r => r.ContentRevision == Revision && r.MissionId == 1466)
                     .Select(r => r.ItemTemplateId).ToArray());
             Assert.AreEqual(1L, Count("creature WHERE id=820021 AND class_id=3846 AND name_id=9690 AND faction=1"));
             Assert.AreEqual(2L, Count("mission_trigger WHERE mission_id=1470 AND objective_id=1 AND npc_package_id=1777 AND player_flag_id=1"));
@@ -107,7 +124,7 @@ namespace Rasa.Test.Missions.Descent
             {
                 Assert.AreEqual(3L, Count($"mission_trigger WHERE mission_id={mission} AND npc_package_id=1773+objective_id AND player_flag_id=1"));
                 CollectionAssert.AreEquivalent(new uint[] { 26687, 22465, 122508, 45976 },
-                    h.World.MissionRewardItemEntries.AsNoTracking().Where(r => r.ContentRevision == Revision && r.MissionId == mission)
+                    world.MissionRewardItemEntries.AsNoTracking().Where(r => r.ContentRevision == Revision && r.MissionId == mission)
                         .Select(r => r.ItemTemplateId).ToArray());
             }
             Assert.AreEqual(1L, Count("creature c JOIN npc_package p ON p.id=c.id WHERE c.id=820022 AND c.name_id=9693 AND p.package_id=1778"));
@@ -308,6 +325,7 @@ namespace Rasa.Test.Missions.Descent
             Assert.AreEqual(1L, Count("spawnpool WHERE id=510157 AND pos_y>737"));
             migrator.Migrate();
             Check();
+            CheckZone();
         }
     }
 }
