@@ -1143,3 +1143,11 @@ The client reached Merrick with 20 markers after the 108-sample final walk. The 
 **Assisted** No new client run. Set 12n used the later turn. The current Shaw test supplies Cato discovery in the harness.
 
 **Normal** Pending. For 1504 turn southwest from (526.17, −141.54) in X/Z and open the conversation at (505.5, −114.7). Check for pursuit and verify the reward. For 1461 discover Cato before using 211, check the approach and confirm the ten-minute countdown starts at Shaw.
+
+### Set 13h · Early turn toward Dockery · 28 December 2026
+
+**Assisted bot** On isolated World 04000 a copied character took link 107. GM travel, invisibility and immunity were used during setup. After the jump to (528.68, 10.15, −201.30), the bot disabled immunity, enabled death and became visible. It walked 189 samples, turning at (526.17, −5.86, −141.54) and stopping at (505.5, −6.01, −114.7). All 100 one-second observations at the endpoint showed three soldiers. The closest was 25.59 m away. No movement correction, combat call, death or health update appeared from visibility through handoff. Dockery took the letter. History, credits and inventory confirmed one reward each for 1528, 1503 and 1504.
+
+**Regression** The old suite's seventh failure reproduced with a one-slot Descent boss expectation. After updating the roster check, 22 targeted tests passed and the previously failing test passed separately in the clean build. The full rerun is still pending.
+
+**Normal** All 39 checks remain open. This test covers the visible final approach and turn-in from the seeded setup. It skips part of the trip from Albright.
