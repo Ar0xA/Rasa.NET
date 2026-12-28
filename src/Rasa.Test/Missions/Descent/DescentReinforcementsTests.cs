@@ -3,6 +3,10 @@ using System.Numerics;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Rasa.Data;
 using Rasa.Managers;
+using Rasa.Packets.MapChannel.Client;
+using Rasa.Packets.MapChannel.Server;
+using Rasa.Structures;
+using Rasa.Test.Missions.Plateau;
 using Rasa.Test.Missions.Wilderness;
 using static Rasa.Test.Missions.Marshes.MarshesFalconHoldTests;
 using static Rasa.Test.Missions.Marshes.MarshesPaludosTests;
@@ -43,23 +47,66 @@ namespace Rasa.Test.Missions.Descent
 
         [TestMethod]
         [DoNotParallelize]
-        public void MaddoxToShawViaDiscoveredWaypointsHasClearApproaches()
+        public void MaddoxToShawViaDiscoveredWaypointsStartsTheDeadlineOnlyOnDispatch()
         {
             using var h = WildernessRuntimeTestHarness.Create();
             var map = DescentFortVirgilTests.Enter(h);
 
+            var client = h.Client;
+            var shaw = Npc(map, 820032);
+            Accept(h, Npc(map, 820024), 1461);
             var approach = MaddoxToAntaeus();
             var descent = CatoToShaw();
             Assert.IsLessThan(3f, Vector3.Distance(Npc(map, 820024).Position, approach[0]));
-            Assert.IsLessThan(3f, Vector3.Distance(Npc(map, 820032).Position, descent[^1]));
+            Assert.IsLessThan(3f, Vector3.Distance(shaw.Position, descent[^1]));
             foreach (var (id, point) in new[] { (211U, approach[^1]), (361U, descent[0]) })
             {
                 var pad = h.World.TeleporterEntries.Single(t => t.Id == id && t.MapContextId == 2047);
                 Assert.AreEqual((byte)WaypointType.Waypoint, pad.Type);
                 Assert.IsLessThan(1f, Vector3.Distance(pad.Position, point));
+                var station = new DynamicObject
+                {
+                    Position = pad.Position, Rotation = pad.Rotation, MapContextId = pad.MapContextId,
+                    RuntimeMapChannel = map, DynamicObjectType = DynamicObjectType.Waypoint,
+                    ObjectData = new WaypointInfo(id, false, WaypointType.Waypoint)
+                };
+                map.Teleporters.Add(id, station);
+                h.Objects.Teleporters.Add(id, station);
             }
 
-            DescentWalk.CheckBothWays(map, approach, descent);
+            var tracks = DescentWalk.CheckLegs(map, [approach, approach.Reverse().ToArray(), descent, descent.Reverse().ToArray()]);
+            foreach (var sample in tracks[0])
+                h.MoveTo(sample);
+            h.Objects.PlayerEnterWaypoint(map.Teleporters[211]);
+            Assert.IsTrue(client.Player.GainedWaypoints.Any(w => w.WaypointId == 211));
+            var select = new SelectWaypointPacket { MapInstanceId = 2047, WaypointId = 361 };
+            h.Objects.SelectWaypoint(client, select);
+            Assert.IsNull(client.PendingTransfer);
+            client.Player.GainedWaypoints.Add(new Rasa.Structures.Char.CharacterTeleporterEntry(
+                client.Player.Id, 361, (byte)WaypointType.Waypoint));
+            h.Objects.SelectWaypoint(client, select);
+            Assert.IsNotNull(client.PendingTransfer);
+            h.Objects.TeleportAcknowledge(client);
+            Assert.AreEqual(map.Teleporters[361].Position + Vector3.UnitY, client.Player.Position);
+            W.Reload(h);
+            foreach (var sample in tracks[2])
+                h.MoveTo(sample);
+
+            // The approach is untimed. Ask from the last walkable sample without
+            // using Talk, which would move the character onto the contact.
+            h.UtcNow = h.UtcNow.AddMinutes(15);
+            h.Manager.EvaluateDeadlines(client);
+            Assert.IsNull(client.PendingTransfer);
+            Assert.AreEqual(MissionObjectiveState.Incomplete, Objective(h, 1461, 3));
+            using (var unit = h.CreateChar())
+                Assert.IsNull(unit.CharacterMissionDeadlines.Get(client.Player.Id, 1461));
+            h.Drain();
+            new NpcManager(h, h.Manager).RequestNpcConverse(client, new RequestNPCConversePacket { EntityId = shaw.EntityId });
+            var conversation = h.Drain().OfType<ConversePacket>().Single().ConvoDataDict;
+            PlateauCampResistanceTests.AssertHandInTopic(conversation, 1461, 3);
+            Assert.IsTrue(h.Manager.CompleteOfferedObjective(client, shaw.EntityId, 1461, 3, 1));
+            using (var unit = h.CreateChar())
+                Assert.AreEqual(h.UtcNow.AddMinutes(10), unit.CharacterMissionDeadlines.Get(client.Player.Id, 1461).DueAtUtc);
         }
 
         [TestMethod]

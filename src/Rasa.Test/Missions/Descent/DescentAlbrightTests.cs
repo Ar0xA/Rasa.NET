@@ -4,6 +4,9 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Rasa.Data;
 using Rasa.Game;
 using Rasa.Managers;
+using Rasa.Packets.MapChannel.Client;
+using Rasa.Packets.MapChannel.Server;
+using Rasa.Packets.Mission.Server;
 using Rasa.Test.Missions.Ashen;
 using Rasa.Test.Missions.Plateau;
 using Rasa.Test.Missions.Wilderness;
@@ -106,7 +109,26 @@ namespace Rasa.Test.Missions.Descent
             Assert.IsFalse(h.Manager.CompleteOfferedObjective(h.Client, kayle.EntityId, 1504, 1, 1));
             Assert.IsFalse(h.Manager.CompleteOfferedObjective(h.Client, dockery.EntityId, 1504, 1, 2));
             Assert.AreEqual(1U, W.Held(h, 111175));
-            Talk(h, dockery, 1504, 1);
+            // Leave the ramp before the final bend toward the assault. Stay on
+            // the southwest side of Dockery when opening the conversation.
+            Vector3[] approach = [new(526.1743f, -5.86f, -141.54192f), new(505.5f, -6.04f, -114.7f)];
+            var tracks = DescentWalk.CheckLegs(copy, [approach, approach.Reverse().ToArray()]);
+            var pool = copy.SpawnPools.Single(p => p.DbId == 820038);
+            var homes = AshenSpawnReach.Homes(copy, pool);
+            var gap = tracks.SelectMany(track => track).Min(point => homes.Min(home =>
+                Vector2.Distance(new(point.X, point.Z), new(home.X, home.Z)))) - BehaviorManager.WanderZoneFallbackRadius;
+            Assert.IsTrue(gap >= AshenSpawnReach.Clearance, $"Only {gap} m on the approach to Dockery");
+            foreach (var sample in tracks[0])
+                h.MoveTo(sample);
+            Assert.IsLessThan(3f, Vector3.Distance(h.Client.Player.Position, dockery.Position));
+            h.Drain();
+            new NpcManager(h, h.Manager).RequestNpcConverse(h.Client, new RequestNPCConversePacket { EntityId = dockery.EntityId });
+            var conversation = h.Drain().OfType<ConversePacket>().Single().ConvoDataDict;
+            PlateauCampResistanceTests.AssertHandInTopic(conversation, 1504, 1);
+            Assert.IsTrue(h.Manager.CompleteOfferedObjective(h.Client, dockery.EntityId, 1504, 1, 1));
+            Assert.AreEqual(1, h.Drain().OfType<ObjectiveCompletedPacket>()
+                .Count(packet => packet.MissionId == 1504 && packet.ObjectiveId == 1));
+            Assert.AreEqual(MissionObjectiveState.Completed, Objective(h, 1504, 1));
             Assert.AreEqual(0U, W.Held(h, 111175));
             W.Reload(h);
             FailedTurnInPaysNothing(h, dockery, 1504, null);

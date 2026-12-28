@@ -1133,3 +1133,13 @@ The client reached Merrick with 20 markers after the 108-sample final walk. The 
 **Automated** Added checks for a second acceptance of the consumed offer and retry after payout and reload. The same offer ID is consumed once. The repeated request leaves its version unchanged. The Fort Virgil, Descent mission, Abyss migration and scratch comparison run passed 8/8. The older full run is separate.
 
 **Normal** Pending. The seeded starting position and character history exclude this run from normal coverage.
+
+### Set 13g · Regression and route review · 28 December 2026
+
+**Automated** A clean archive of 5df9394e passed all six tests that had failed so far in the older 4b0a8608 full run. This included the unchanged Abyss rollback guard. The archive used .NET SDK 10.0.403 locally. After adding the two updated route tests to that copy, all 13 focused Descent, Inferno, Albright and reinforcement checks passed. A scratch substitution of the late turn failed at 16.53 m clearance as expected. The full suite remains in progress.
+
+**Readiness** The five-map rerun covered 39 missions, 17 pool checks, 158 walks, 1,040 legs and two assisted jump traces. No failures or missing legs. The eight previously documented exceptions remain. The scan still warns at Dockery's marker (19.6 m). The new test verifies an approach and conversation point southwest of the marker, without changing the marker or suppressing the warning.
+
+**Assisted** No new client run. Set 12n used the later turn. The current Shaw test supplies Cato discovery in the harness.
+
+**Normal** Pending. For 1504 turn southwest from (526.17, −141.54) in X/Z and open the conversation at (505.5, −114.7). Check for pursuit and verify the reward. For 1461 discover Cato before using 211, check the approach and confirm the ten-minute countdown starts at Shaw.
