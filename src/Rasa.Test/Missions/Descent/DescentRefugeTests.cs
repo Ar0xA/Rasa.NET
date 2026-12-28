@@ -11,6 +11,7 @@ using static Rasa.Test.Missions.Marshes.MarshesPaludosTests;
 using static Rasa.Test.Missions.Marshes.MarshesFalconHoldTests;
 using W = Rasa.Test.Missions.Wilderness.WildernessRanjaGorgeTests;
 using Rasa.Managers;
+using Rasa.Packets.ClientMethod.Server;
 using Rasa.Structures;
 using Rasa.Test.Missions.Plateau;
 using Rasa.Test.Missions.Wilderness;
@@ -46,7 +47,31 @@ namespace Rasa.Test.Missions.Descent
             Assert.IsTrue(h.Manager.TryAbandon(h.Client, mission));
             Accept(h, giver, mission);
             Assert.IsFalse(h.Manager.CompleteOfferedObjective(h.Client, giver.EntityId, mission, 1, 1));
-            var copy = PlateauInstanceMaps.ThroughTheDoor(h, 2156);
+            WithPit(h, outside, (points, links) =>
+            {
+                points.SetOwner(points.ById(38), ControlPoints.Bane, null);
+                h.Drain();
+                ReplayJump(h, outside, delayedCheck: true);
+                Assert.IsNull(h.Client.PendingTransfer);
+                Assert.AreEqual(1, h.Drain().OfType<DisplaySystemMessagePacket>()
+                    .Count(p => p.MsgId == PlayerMessage.PmMissionAccessDenied));
+                Assert.AreEqual(links[820102].DestPosition, h.Client.Player.Position);
+                Assert.IsFalse(h.Client.Player.Fall.Descending);
+                Assert.AreEqual(2047U, Marker());
+                points.SetOwner(points.ById(38), ControlPoints.Afs, null);
+                ReplayJump(h, outside, delayedCheck: false);
+                Assert.IsNotNull(h.Client.PendingTransfer);
+                h.Maps.MapLoaded(h.Client);
+                h.Drain();
+                Assert.AreEqual(links[820101].DestPosition, h.Client.Player.Position);
+                Assert.IsFalse(h.Client.Player.Fall.Descending);
+                MapLinkManager.Instance.Worker(h.Client.Player.MapChannel);
+                Assert.IsNull(h.Client.PendingTransfer);
+            });
+            var copy = h.Client.Player.MapChannel;
+            Assert.IsTrue(copy.IsSquadInstance);
+            h.Objects.DynamicObjectWorker(copy, 0);
+            h.Drain();
             W.Reload(h);
             Assert.AreEqual(2156U, Marker());
             var hatch = Npc(copy, 820043);
@@ -59,6 +84,64 @@ namespace Rasa.Test.Missions.Descent
             Assert.AreEqual(2U, W.Held(h, 118900));
             Assert.AreEqual(4U, W.Held(h, 111050));
             Assert.AreEqual(4U, W.Held(h, 111040));
+        }
+
+        // Two assisted jumps west from the marker. Map triggers run once per second.
+        // On the denied run the client was already below the centre before recovery.
+        private static void ReplayJump(WildernessRuntimeTestHarness h, MapChannel outside, bool delayedCheck)
+        {
+            (int Ms, Vector3 At)[] trace = delayedCheck ?
+            [
+                (0, new(254, 146.297f, 225)),
+                (394, new(252.054f, 146.288f, 224.879f)),
+                (705, new(250.075f, 146.288f, 224.756f)),
+                (952, new(248.447f, 146.149f, 224.655f)),
+                (1209, new(246.799f, 147.048f, 224.552f)),
+                (1470, new(245.151f, 147.865f, 224.450f)),
+                (1718, new(243.464f, 148.046f, 224.345f)),
+                (1998, new(241.687f, 147.514f, 224.234f)),
+                (2273, new(240.389f, 146.284f, 224.153f)),
+                (2540, new(240.389f, 144.306f, 224.153f)),
+                (2811, new(240.389f, 141.678f, 224.153f)),
+                (3124, new(240.389f, 137.510f, 224.153f)),
+                (3394, new(240.389f, 133.240f, 224.153f)),
+                (3695, new(240.389f, 127.620f, 224.153f)),
+            ] :
+            [
+                (0, new(254, 146.297f, 225)),
+                (229, new(253.170f, 146.288f, 224.948f)),
+                (463, new(251.548f, 146.288f, 224.847f)),
+                (770, new(249.569f, 146.288f, 224.724f)),
+                (1043, new(247.869f, 145.897f, 224.619f)),
+                (1317, new(246.066f, 147.266f, 224.506f)),
+                (1610, new(244.237f, 147.879f, 224.393f)),
+                (1874, new(242.466f, 147.733f, 224.283f)),
+                (2152, new(240.624f, 146.802f, 224.168f)),
+                (2465, new(240.137f, 144.939f, 224.138f)),
+                (2764, new(240.137f, 142.204f, 224.138f)),
+                (3017, new(240.137f, 139.068f, 224.138f)),
+            ];
+            var client = h.Client;
+            h.MoveTo(trace[0].At);
+            var start = Environment.TickCount64;
+            var nextPoll = trace[^1].Ms % 1000;
+            for (var i = 0; i < trace.Length; i++)
+            {
+                var (ms, at) = trace[i];
+                Assert.IsNull(client.PendingTransfer);
+                var from = client.Player.Position;
+                client.Player.Position = at;
+                CellManager.Instance.UpdateVisibility(client);
+                Assert.IsNull(FallDamage.OnMove(client, from, at, start + ms));
+                // Poll the last position available at each tick.
+                if (i == trace.Length - 1 || trace[i + 1].Ms > nextPoll)
+                {
+                    MapLinkManager.Instance.Worker(outside);
+                    nextPoll += 1000;
+                }
+                if (ms < trace[^1].Ms)
+                    Assert.AreEqual(at, client.Player.Position);
+            }
         }
 
         internal static void PlaceMember(Client member, MapChannel outside, Vector3 position)
@@ -78,24 +161,13 @@ namespace Rasa.Test.Missions.Descent
             using var h = WildernessRuntimeTestHarness.Create();
             var outside = DescentFortVirgilTests.Enter(h);
             PlateauInstanceMaps.LoadMap(h, 2156);
-            var links = h.World.MapLinkEntries.AsNoTracking().Where(l => l.Id == 820101 || l.Id == 820102)
-                .ToArray().Select(MapLink.FromEntry).ToDictionary(l => l.Id);
-            h.Maps.MapLinks = () => links.Values;
-            foreach (var link in links.Values)
-                CellManager.Instance.AddToWorld(h.Maps.MapChannelArray[link.MapContextId], link);
             var leader = h.Client;
             var member = h.Context.CreateAdditionalClient(81234, manager: h.Manager);
             var ids = new HashSet<uint> { leader.Player.Id, member.Player.Id };
             h.Maps.SquadFor = _ => new MapChannelManager.SquadMembership(leader.Player.Id, ids);
             PlaceMember(member, outside, leader.Player.Position);
-            var points = ControlPoints.Instance;
-            var config = points.Config;
-            try
+            WithPit(h, outside, (points, links) =>
             {
-                points.Config = new ControlPointConfig();
-                points.Load(h.World.ControlPointEntries.AsNoTracking().Where(p => p.Id >= 34 && p.Id <= 38).ToList(),
-                    h.World.ControlPointLinkEntries.AsNoTracking().Where(p => p.ControlPointId >= 34 && p.ControlPointId <= 38).ToList(), null);
-                points.Place(outside);
                 void Step(Client c, Vector3 at)
                 {
                     c.SetWorldPosition(at, 0);
@@ -154,6 +226,26 @@ namespace Rasa.Test.Missions.Descent
                 points.SetOwner(points.ById(38), ControlPoints.Afs, null);
                 Jump(leader, true);
                 Assert.AreSame(copy, leader.Player.MapChannel);
+            });
+        }
+
+        private static void WithPit(WildernessRuntimeTestHarness h, MapChannel outside,
+            Action<ControlPoints, Dictionary<uint, MapLink>> check)
+        {
+            var links = h.World.MapLinkEntries.AsNoTracking().Where(l => l.Id == 820101 || l.Id == 820102)
+                .ToArray().Select(MapLink.FromEntry).ToDictionary(l => l.Id);
+            h.Maps.MapLinks = () => links.Values;
+            foreach (var link in links.Values)
+                CellManager.Instance.AddToWorld(h.Maps.MapChannelArray[link.MapContextId], link);
+            var points = ControlPoints.Instance;
+            var config = points.Config;
+            try
+            {
+                points.Config = new ControlPointConfig();
+                points.Load(h.World.ControlPointEntries.AsNoTracking().Where(p => p.Id >= 34 && p.Id <= 38).ToList(),
+                    h.World.ControlPointLinkEntries.AsNoTracking().Where(p => p.ControlPointId >= 34 && p.ControlPointId <= 38).ToList(), null);
+                points.Place(outside);
+                check(points, links);
             }
             finally
             {

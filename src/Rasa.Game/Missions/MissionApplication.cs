@@ -180,11 +180,19 @@ namespace Rasa.Managers
         // Index only authored entry offers. Movement should never scan the full mission catalogue.
         private ILookup<uint, MissionAreaDefinition> _entryOffers;
 
-        // A timed failure stays in the server journal after the client removes it.
-        // CanAdmit still protects missions whose failure unlocks a separate retry.
-        private static bool BlocksRadioEntryOffer(Manifestation player, uint missionId) =>
-            player.MissionSuccessHistory.Contains(missionId) ||
-            player.Missions.TryGetValue(missionId, out var current) && current.State != MissionState.Failed;
+        // An area entry can offer a retry while a timed failure remains in the
+        // journal. Give arrival on that same map the same rule. Arrival-only
+        // missions such as 1078 require clearing the failed journal entry first.
+        private bool BlocksRadioEntryOffer(Manifestation player, uint missionId)
+        {
+            if (player.MissionSuccessHistory.Contains(missionId))
+                return true;
+            if (!player.Missions.TryGetValue(missionId, out var current))
+                return false;
+
+            return current.State != MissionState.Failed ||
+                _entryOffers?[player.MapChannel.MapInfo.MapContextId].Any(area => area.MissionId == missionId) != true;
+        }
 
         internal void OfferOnAreaEntry(Client client, System.Numerics.Vector3 before, System.Numerics.Vector3 after)
         {

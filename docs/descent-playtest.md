@@ -966,3 +966,14 @@ This was a movement check. Six older Ashen assignments on the copied character w
 **Normal play** Pending with ordinary health and regeneration, hostile exposure and no GM positioning. The reverse valley walk has no client pass. Use the shorter X 113 exit for the main route.
 
 **Automated checks** All 17 focused tests passed. Replaying the two targeting traces at the observed sample times produced no chargeable fall. The eastern landing and six walking legs passed the collision and floor checks. The descent itself is one-way.
+
+### Set 12r · Assisted Refuge pit jumps · 28 December 2026
+
+Two separate isolated copies used a level 50 Hazmat character without either briefing active. GM positioning, invisibility and scripted controls were used. Immunity was off. Starting at (254, 146.30, 225) facing west at yaw 270° with 3.6° error, the client jumped 0.94 s into 2.15 s of forward movement without Sprint.
+
+- All four points held. Entered 2156 through 820101 and settled at (−181, 0.51, 128). After moving toward Hatch and back to the pond the client exited via 820102 and reached (254, 146.30, 220).
+- Point 38 held by Bane. Received message 881, Access Denied, and returned to (254, 146.30, 220) without changing maps. Walked back to (254, 146.29, 225). Sampled health remained full. Fast regeneration limits what those readings establish.
+
+**Automated checks** The 35 focused tests passed across Descent and Marshes. After adding the delayed denial trace, all three Refuge tests passed again. Both 1553 and 1558 now replay a denied jump, check the message and exterior marker, restore ownership, retry, verify the pond arrival and cleared fall tracker, then reload and complete at Hatch. The squad test still covers each missing point and exit after ownership changes.
+
+**Normal play** Pending for both briefings, including discovery, contested ownership, unassisted travel to the lip and recovery during combat.
