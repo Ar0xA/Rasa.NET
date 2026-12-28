@@ -111,6 +111,10 @@ namespace Rasa.Test.Missions.Descent
                 Assert.IsLessThan(2f, Vector3.Distance(new(-330, 737.5f, -619), transfer.DestinationPosition));
                 h.Client.PendingTransfer = null;
                 h.MoveTo(transfer.DestinationPosition);
+                W.Reload(h);
+                Assert.AreEqual(MissionObjectiveState.Completed, Objective(h, 1348, objective));
+                Assert.AreEqual(1U, W.Held(h, 97498));
+                Assert.IsNull(h.Client.PendingTransfer);
                 if (jump == 3)
                 {
                     Assert.IsFalse(h.Client.Player.Missions[1348].Completeable);
@@ -129,8 +133,11 @@ namespace Rasa.Test.Missions.Descent
                 Assert.AreEqual(MissionObjectiveState.Completed, Objective(h, 1348, objective + 1));
                 Assert.AreEqual(jump == jumps, h.Client.Player.Missions[1348].Completeable);
             }
+            W.Reload(h);
+            Assert.IsTrue(h.Client.Player.Missions[1348].Completeable);
             Assert.AreEqual(MissionObjectiveState.Completed, Objective(h, 1348, 6));
             W.CompleteAndCheckReward(h, cannell, 1348, 0, 60000, jumps == 3 ? 6900U : 3450U);
+            W.Reload(h);
             Assert.AreEqual(0U, W.Held(h, 97498));
             Accept(h, cannell, 1359);
             Cross(h, new(-235, 737.8f, -615));

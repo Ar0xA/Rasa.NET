@@ -1184,3 +1184,7 @@ The approved single Lerch conversation matches package 1942 on objective 2. Relo
 Client counters 13946 and 13949 distinguish the pack from Maximillian. The new reverse-order test confirms that killing ten ordinary Mox completes objective 2 alone after a reload. Killing Maximillian then emits one completion notice and the reward remains available on reload.
 
 BootcampCombatContent.Up raises Tizzik Gi from the original seed level 6 to 13. The private World database confirms level 13. The route has three level 9 Thrax near X 214, Z 96, four level 10 near X 158, Z 100, three level 11 near X 124, Z 143 and four level 12 near X 91, Z 157. Actions 510222 through 510225 list a 24 m maximum range and 1600 ms cooldown. The only loaded weapon in the character store was 13713 with 20 rounds. Its itemtemplate_weapon range is 60 m. Try pulling one group from cover before advancing. These rows alone cannot establish line of sight, aggro distance or survival. No tuning or new estimates.
+
+### Set 13v · Caldera approach before the bridge · 28 December 2026
+
+The 13u query ended at X 235 and missed the earlier groups. Joining spawnpool, creature and creature_action on map 1985 shows three level 8 Thrax at X 258–261, Z 68–69 and four more level 9 Thrax at X 240–243, Z 89–92. Both groups have 24 m rifle range. At the bend the client already showed a level 9 target in close combat. The server recorded death at (254.26, 121.64, 72.55). Stopping at the bend leaves both packs in reach. No encounter values changed.
