@@ -136,6 +136,42 @@ namespace Rasa.Managers
             }
         }
 
+        internal static readonly IReadOnlyList<Vector3> GuardPosts = Array.AsReadOnly(new Vector3[]
+        {
+            new(118, 166.43f, -286), new(132, 166.43f, -286)
+        });
+
+        private readonly List<Creature> _guards = new();
+        private long? _lastAlarm;
+
+        // A wrong word still clears the lights during a fight. Repeated inputs
+        // cannot stack waves or instantly replace the guards for more loot.
+        private void Alarm(ulong actorId)
+        {
+            var now = PlacedUsables.Now();
+            if (_lastAlarm.HasValue && now - _lastAlarm.Value < 120_000)
+                return;
+            _guards.RemoveAll(c => c.State is CharacterState.Dead or CharacterState.Dying ||
+                !EntityManager.Instance.Creatures.TryGetValue(c.EntityId, out var current) || current != c);
+            if (_guards.Count != 0)
+                return;
+
+            foreach (var post in GuardPosts)
+            {
+                var guard = CreatureManager.Instance.CreateCreature(820053, null);
+                if (guard == null)
+                    continue;
+                var at = NavMeshManager.SnapToGround(_map, post);
+                CreatureManager.Instance.SetLocation(guard, at, 0, 1823);
+                CellManager.Instance.AddToWorld(_map, guard);
+                _guards.Add(guard);
+                if (actorId != 0)
+                    guard.Hate.Ensure(actorId, Threat.NoticedThreat);
+            }
+            if (_guards.Count != 0)
+                _lastAlarm = now;
+        }
+
         internal int Progress { get; private set; }
         internal bool Solved => Progress == Solution.Count;
 
@@ -153,6 +189,7 @@ namespace Rasa.Managers
                 {
                     Progress = 0;
                     ShowProgress(actorId);
+                    Alarm(actorId);
                     return Input.Wrong;
                 }
                 Progress++;

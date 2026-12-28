@@ -119,6 +119,12 @@ namespace Rasa.Test.Missions.Descent
             Assert.AreEqual(6L, Count("spawnpool_patrol WHERE pool_id BETWEEN 820029 AND 820031"));
             Assert.AreEqual(2L, Count("mission_trigger WHERE mission_id=1771 AND objective_id=3"));
             Assert.AreEqual(12L, Count("mission_trigger WHERE mission_id=1773 AND objective_id=3 AND target_value=10"));
+            Assert.AreEqual(1L, Count("creature c JOIN creature_stat s ON s.id=c.id JOIN creature_action a ON a.id=c.action1 " +
+                "JOIN creature_appearance w ON w.id=c.id WHERE c.id=820053 AND c.class_id=25604 AND c.level=50 AND c.faction=0 " +
+                "AND s.health=13200 AND a.action_id=1 AND a.action_arg_id=116 AND w.slot_id=13 AND w.class_id=6238"));
+            migrator.Migrate("20271227003500_Descent_nests");
+            foreach (var table in new[] { "creature", "creature_stat", "creature_action", "creature_appearance" })
+                Assert.AreEqual(0L, Count(table + " WHERE id=820053"));
             migrator.Migrate("20271227003400_Descent_warnets");
             Assert.AreEqual(0L, Count("mission_content_definition WHERE mission_id=1773"));
             Assert.AreEqual(12L, Count("world_destructible WHERE map_context_id=1823 AND class_id=21805 AND creature_id=820051 AND creature_count=2"));

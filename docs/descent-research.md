@@ -738,3 +738,11 @@ The client names class 10202 specifically for the Sanctus Grotto puzzle. It has 
 **ESTIMATE 0.3** Use a 6 m interaction radius and the existing placed switch windup. Set the state directly on a correct word and clear the lit prefix on an incorrect word. Verify state visibility in a real client. Keep mistake-triggered holograms pending.
 
 The walkthrough does not describe the climb. A new search for a statue jump or teleport did not establish the route. The initial candidate from the broken colossus to the western cave fails knee and head clearance and includes 58° slopes above the client's 55° limit. The isolated crystal torch 6210 near (−55,204.8,−54) provides a useful intermediate landmark for a finer survey.
+
+### Set 11p · Bridge holograms · 28 December 2026
+
+The [archived Grotto walkthrough](https://web.archive.org/web/20080723153725/http://tabularasavault.ign.com/wiki/index.php/Sanctus_Grotto) distinguishes a group of holograms on a wrong word from a leader with allies beyond the door. [Deployment notes preserved by Ellatha](https://www.ellatha.com/tr/news.asp?id=1210) identify the Holographic Forean Elder as a boss in Sanctus Grotto whose credit and junk drops were fixed. Reserve class 25605 for the protector encounter. Verify the match to name 10179 before seeding it. Neither source identifies the bridge wave composition.
+
+Class 25604 uses mesh 38240. Client animationdata maps it to skeleton 13904 with recovery family 829 for shot 1/116. The Infected Forean workaround for skeleton 14036 does not apply. Standard Forean Gunner 51 carries weapon 6238 in slot 13 and uses action row 27. Class 25604 supplies its own Forean Hologram display name.
+
+**ESTIMATE 0.3** Use two hostile Gunners, creature 820053, at (118,166.43,−286) and (132,166.43,−286). They target the player who pressed the wrong pedestal. Match the Grotto soldiers at level 50, 13,200 health and 560 armor. Keep the Forean shot's 20 m range and 2.5 s reuse with the 293–440 damage of action 53004 used by level 50 enemies. Restrict each copy to one living wave and a minimum 120 seconds between waves, comparable to the local queen's nominal pool timer. Mistakes still reset progress during this interval. Solving remains possible during combat. Recheck timing and rewards during normal play.

@@ -38,6 +38,7 @@ namespace Rasa.Test.TestSupport
             [37531] = 21,       // Bane_Kael_Armored, on the Kael's skeleton (also the Plateau's Maligo Elite Guardmaster, class 25414)
             [47378] = 13999,    // the Plateau's Maligo Elite Guard (class 29059)
             [35823] = 14036,    // Redshirt_Forean_Gunner_Infected, the Plateau's Infected Forean
+            [38240] = 13904,    // Holographic_Forean_Gunner, Sanctus Grotto
             [28518] = 13989,    // Boss_Enslaver (ConscriptionFacilityContent's Enslaver Xahn)
             [23654] = 13890,    // Bane_Treeback (TreebackCampContent's Altered Treeback)
             [17734] = 13975,    // Creature_Magmonix(_Boss), on the Treeback's skeleton (Magma Caverns' Magmonix and Ember)

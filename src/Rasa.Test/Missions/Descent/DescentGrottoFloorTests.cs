@@ -65,6 +65,20 @@ namespace Rasa.Test.Missions.Descent
             var geometry = MapGeometry.Load(directory, meshes, 1);
             var signs = MapFile.Load(Path.Combine(directory, Map + ".map")).Entities;
             var files = NavMeshManager.LoadFiles(Path.Combine(F.RepositoryRoot(), "navmesh"), Map);
+            foreach (var post in GrottoTemple.GuardPosts)
+            {
+                var near = F.Near(geometry, new() { post }, 2)[0];
+                Assert.IsTrue(F.FloorAt(near, post, post.Y - .05f, post.Y + .05f).HasValue);
+                Assert.IsTrue(F.Clear(near, post + Vector3.UnitY * .1f, post + Vector3.UnitY * 2.2f));
+                foreach (var piece in GrottoTemple.Solution)
+                {
+                    var stand = piece.Position + Vector3.UnitZ * (piece.Position.Z < -286 ? 5 : -5);
+                    files.NavMesh.FindPath(post, stand, out var reaches);
+                    Assert.IsTrue(reaches);
+                    Assert.IsLessThan(20f, Vector3.Distance(post, stand));
+                    Assert.IsFalse(files.Cover.GeometryBlocks(post + Vector3.UnitY * 1.5f, stand + Vector3.UnitY));
+                }
+            }
             var previous = new Vector3(110, 166.43f, -286);
             foreach (var pedestal in GrottoTemple.Solution)
             {

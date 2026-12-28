@@ -667,3 +667,13 @@ The squad tests checked placement only on the copy, repeated initialization, mov
 The 548-point western cave candidate failed 56 individual legs at 0.6 m half-width. A quarter-metre floor search instead found a partial line from (−8,176.50,−55) across the colossus to (−53.25,204.75,−52). The continuous forward floor check passed 114 samples with slope, step, knee, chest and head checks including both sides. Extending directly toward the torch failed at 56°. The remaining cave approach, return route and connection to the bridge are unverified.
 
 **Assisted and normal playtests.** Neither performed for this batch. Verify the climb in motion, pedestal selection and visible state resets for both clients, including a member arriving after partial progress. Wrong words still need holograms.
+
+### Set 11p · Wrong-word encounter · 28 December 2026
+
+**Automated only.** Seven bridge and squad tests passed. The wrong pedestal request reset two lights and created two hostile Gunners with the user's character on their hate lists. No guards appeared on the template or after correct words alone. Repeated mistakes left the wave intact, including after one kill. Killing both allowed a new wave at 120 seconds and held it back at 119,999 ms. Both spawn points passed client floor and headroom checks, with paths, sight and shot range to all six interaction positions.
+
+Another 62 checks passed including migration parity, attack animations, Descent pins and script export. Generated SQLite up, down and up scripts matched the initial and reapplied snapshots across 32 tables with 38 missions. SQLite integrity passed. MySQL execution remains pending.
+
+**Route survey.** The quarter-metre western search could not connect the verified ascent to the cave at (−97,200.66,−165). Allowing downward steps to 2.4 m also failed to reach the nearer region 17 shelf. Floors near (−81,196.43,−73) lie several metres below that shelf. No transfer or marker inferred from this result.
+
+**Assisted and normal playtests.** Neither performed for this encounter. Check the gun model and shot, simultaneous squad input, threat, wipe recovery and the frequency of additional waves. Keep normal combat separate.
