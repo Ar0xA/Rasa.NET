@@ -1020,3 +1020,21 @@ Neither client received a movement correction after the wormhole. Each recorded 
 **Assisted** Full replay pending. The Set 12p client run only covered the lower detour. Check the first crossing of 936, the return through 937 and movement corrections before the soldier hunt.
 
 **Normal** Pending. Walk from Kath without waypoint travel. Check 531166 on the shared road, both control-point states and whether nearby garrison soldiers can be distinguished from 1471 targets. Verify twenty markers and Merrick's turn-in on the North branch.
+
+### Set 12w · Mal Dys road and control changes · 28 December 2026
+
+**Automated** All 21 Mal Dys, Guard, Beacon and Drill cases passed. The new ownership test checks that garrison 531168 lands, leaves and returns as point 36 changes from Bane to AFS to Bane. Picking up one 820018 marker under each ownership state and reloading retained all three. A soldier from 531166 on the road gave none. The overland test also checks the southern bend against both complete routes in both directions.
+
+**Assisted combat** Isolated level 50 protocol runs used GM placement, restored visibility, enabled damage and death and used script entry 1528 without taking a mission. Three fixed walks stopped on Knockback with action 397. These are combat interruptions.
+
+| Run | Segment | Enemies targeting player | Stop |
+|---|---|---|---|
+| 115300-A | Road near 531166 | Three soldiers | Sample 121 |
+| 115346-A | Upper Resonator held by AFS | Four mission soldiers | Sample 133 |
+| 115458-A | Upper Resonator held by Bane | Four mission soldiers, four other soldiers and a grenadier | Sample 120 |
+
+**Assisted southern bend** Run 115617-A walked 493 samples each way without a target, health update, correction or transfer. The nearest living class 20757 readings sampled every fifth step were 27.81 m outbound and 24.96 m returning. This run covered the alternate segment alone.
+
+**Assisted movement only** Run 114958-A used one GM move to Kath, invisibility and immunity. The original road reached 936 at sample 4,268 of 4,271. The client took 936 → 937, stepped off and returned via 937 → 936. The two passage intervals were 3,100 and 3,001 ms. Both server moves matched the destinations. It then walked all 6,283 samples to the mission soldier pool without further corrections. All 52 intermediate checkpoints matched. The saved position on 2047 was within 1 cm of (491.73, 470.11655, 332.67). Elapsed 15 min 15 s. No mission taken.
+
+**Normal** Pending. Verify the alternate bend on foot during ordinary travel, contested ownership, the 1471 collection and return to Merrick. None of the assisted runs establishes normal survival or completion.

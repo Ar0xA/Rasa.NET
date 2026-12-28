@@ -1,4 +1,7 @@
+using System.Collections.Generic;
 using System.Linq;
+using Rasa.Config;
+using Rasa.Structures.World;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Rasa.Data;
@@ -27,6 +30,58 @@ namespace Rasa.Test.Missions.Descent
                 EntityId = npc.EntityId, MissionId = 1464, ObjectiveId = step,
                 PlayerFlagId = 1, ChoiceIdx = choice
             });
+        }
+
+        [TestMethod]
+        [DoNotParallelize]
+        public void MalDysSoldiersKeepDroppingMarkersWhenTheUpperResonatorChangesHands()
+        {
+            using var h = WildernessRuntimeTestHarness.Create(lootRoll: (min, max) => max - 1);
+            var map = DescentFortVirgilTests.Enter(h);
+            AshenRuntime.SeedCompleted(h, 1464);
+            AshenFormalComplaintsTests.SeedFlag(h, 1464001, 2);
+            Accept(h, Npc(map, 510155), 1471);
+
+            // The same Thrax Soldier template guards the road outside Mal Dys.
+            Assert.IsFalse(Holds(AshenScavengerTests.Kill(h, map, 531024, [531166]), 111208));
+            var points = ControlPoints.Instance;
+            var config = points.Config;
+            try
+            {
+                points.Config = new ControlPointConfig();
+                points.Load(h.World.ControlPointEntries.AsNoTracking().Where(p => p.Id == 36).ToList(),
+                    h.World.ControlPointLinkEntries.AsNoTracking().Where(p => p.ControlPointId == 36).ToList(), null);
+                points.Place(map);
+                var site = points.ById(36);
+                var garrison = map.SpawnPools.Single(pool => pool.DbId == 531168);
+                var soldiers = map.SpawnPools.Single(pool => pool.DbId == 820018);
+                uint held = 0;
+                foreach (var owner in new[] { ControlPoints.Bane, ControlPoints.Afs, ControlPoints.Bane })
+                {
+                    points.SetOwner(site, owner, null);
+                    Assert.AreEqual(owner, site.Owner);
+                    Assert.IsTrue(garrison.IsGarrison);
+                    Assert.AreEqual(owner == ControlPoints.Afs, garrison.Suspended);
+                    Assert.IsFalse(soldiers.Suspended);
+                    Spawn(map, 531168, 820018);
+                    // Pool 531168 arrives by dropship. Advance its landing before checking the guards.
+                    for (int phase = 0; phase < 6; phase++)
+                        h.Objects.DropshipsWorker(map, 30000);
+                    Assert.AreEqual(owner == ControlPoints.Bane,
+                        Living(map).Any(c => c.SpawnPool == garrison && c.DbId == 531024));
+                    var loot = AshenScavengerTests.Kill(h, map, 820018, [820018]);
+                    Assert.IsTrue(Holds(loot, 111208));
+                    PickUp(h, loot);
+                    W.Reload(h);
+                    Assert.AreEqual(++held, W.Held(h, 111208));
+                    Assert.IsFalse(h.Client.Player.Missions[1471].Completeable);
+                }
+            }
+            finally
+            {
+                points.Load(new List<ControlPointEntry>(), new List<ControlPointLinkEntry>(), null);
+                points.Config = config;
+            }
         }
 
         [TestMethod]

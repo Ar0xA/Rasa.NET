@@ -109,7 +109,39 @@ namespace Rasa.Test.Missions.Descent
             Assert.IsLessThan(1f, Vector3.Distance(Npc(map, 820017).Position, fromKath[0]));
             Assert.IsLessThan(.1f, Vector3.Distance(pad.Position, fromKath[^1]));
             Assert.IsLessThan(1f, Vector3.Distance(SpawnPoolManager.SpreadCentre(map, soldiers), toSoldiers[^1]));
-            DescentWalk.CheckBothWays(map, fromKath, toSoldiers);
+
+            var pool = map.SpawnPools.Single(p => p.DbId == 531166);
+            var centre = SpawnPoolManager.SpreadCentre(map, pool);
+
+            // Walk this section from its own endpoints. Resampling the whole
+            // approach changes the footfalls on the narrow rise near (45, -133).
+            Vector3[] bend =
+            [
+                new(8.399977f, 351.80002f, -50.399975f), new(44.400047f, 362.6f, -130.8f),
+                new(50, 360, -144), new(55.266712f, 358.16895f, -150.8f),
+                new(80.000046f, 357.4f, -131.2f), new(86.4f, 357.6f, -129.2f),
+                new(131.2f, 357.6f, -124.79993f), new(182.40007f, 356, -124.79993f)
+            ];
+            var tracks = DescentWalk.CheckLegs(map, [
+                fromKath, fromKath.Reverse().ToArray(), toSoldiers, toSoldiers.Reverse().ToArray(),
+                bend, bend.Reverse().ToArray()
+            ]);
+            CheckDetour(tracks[0], tracks[4]);
+            CheckDetour(tracks[1], tracks[5]);
+            CheckDetour(tracks[2], tracks[5]);
+            CheckDetour(tracks[3], tracks[4]);
+
+            void CheckDetour(List<Vector3> road, List<Vector3> bypass)
+            {
+                var leave = road.FindIndex(p => Vector3.Distance(p, bypass[0]) < .3f);
+                var rejoin = road.FindIndex(p => Vector3.Distance(p, bypass[^1]) < .3f);
+                Assert.IsTrue(leave >= 0 && rejoin > leave, "Both ends must connect in walking order");
+                Assert.IsFalse(MovementChecks.ThroughGeometry(map.Cover, road[leave], bypass[0]));
+                Assert.IsFalse(MovementChecks.ThroughGeometry(map.Cover, bypass[^1], road[rejoin]));
+                var walk = road.Take(leave + 1).Concat(bypass).Concat(road.Skip(rejoin));
+                var gap = walk.Min(p => Vector2.Distance(new(p.X, p.Z), new(centre.X, centre.Z))) - pool.Radius;
+                Assert.IsTrue(gap >= AshenSpawnReach.Clearance, $"531166 clearance {gap} m");
+            }
         }
 
         [TestMethod]
