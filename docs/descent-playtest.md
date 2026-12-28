@@ -846,3 +846,11 @@ Landings are X, Y, Z. The western starts were (−63.75, 204.21, −57). With Sp
 **Automated checks.** 16 floor and Secret tests passed with the two recorded climb traces and 5 m pedestal approaches. Reran both affected tests successfully after changing the approach to 3 m to match the successful client pass. The harness simulates kills, verifies Function use from the floor and follows the rear corridor to objective 6.
 
 - [ ] Verify normal play, especially combat and the wrong-input guards. Test late acceptance, wipe and replacement copy in the private client.
+
+### Set 12f · Automated return and zone audit · 28 December 2026
+
+**Automated only.** Replayed the rear ramp, the Set 12e jump and the lower passage to Bowers after the temple sequence. The mission stayed incomplete before the final walk. Turn-in from the sampled floor awarded 150,000 XP and 12,500 credits. A second claim failed without changing totals. Reload found one reward item 120579.
+
+**Local readiness audit.** All 39 missions, 158 route segments, 1,040 walking legs, two forward jump traces and 16 pools had zero failures. The scratch audit used the ten Set 12d western samples and twelve Set 12e rear samples as directed edges after checking endpoint support, sample spacing and client and server obstruction. The western jump connected regions 25 to 17 and the rear jump connected 1216 to 809. Both previously disconnected 1772 segments now traverse their respective crossings. Pool 820054 went from 100% to 0% outside reachable regions. The same eight accepted findings and one risk remain, including the 19.6 m approach to pool 820038 on 1504. No new exceptions.
+
+- [ ] Verify the adjusted rear turns in the client. The jump and turn-in evidence comes from earlier assisted play. No new assisted or normal playtest.

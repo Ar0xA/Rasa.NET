@@ -37,6 +37,23 @@ namespace Rasa.Test.Missions.Descent
             new(-64.370f, 201.656f, -69.984f), new(-64.470f, 200.706f, -71.554f),
         ];
 
+        // Set 12e. The rear jump lands short of the earlier isolated jumps.
+        private static readonly Vector3[] RearJump =
+        [
+            new(353.002f, 212.417f, -175.968f),
+            new(352.903f, 212.251f, -174.372f),
+            new(352.8f, 213.077f, -172.705f),
+            new(352.69f, 214.136f, -170.94f),
+            new(352.645f, 214.359f, -170.22f),
+            new(352.622f, 214.192f, -169.837f),
+            new(352.536f, 212.613f, -168.452f),
+            new(352.536f, 209.994f, -168.452f),
+            new(352.536f, 207.233f, -168.452f),
+            new(352.536f, 203.644f, -168.452f),
+            new(352.536f, 199.123f, -168.452f),
+            new(352.536f, 199.013f, -168.452f),
+        ];
+
         [TestMethod]
         public void RecordedGrottoLandingsJoinTheSurveyedWalks()
         {
@@ -113,6 +130,8 @@ namespace Rasa.Test.Missions.Descent
                 new(-37.928f, 197.387f, -42.677f),
                 new(-38.583f, 197.893f, -42.845f),
             ]);
+
+            Check(new(352, 199, -164), RearJump);
 
             // Sprint off. Connect the observed Motor Assist and Hazmat landings to
             // the same walking legs as the Mech run, in both directions.
@@ -667,6 +686,93 @@ namespace Rasa.Test.Missions.Descent
             Assert.AreEqual(MissionObjectiveState.Incomplete, objectives[7].State);
             WalkTo(new(351, 185.81f, -265));
             Assert.AreEqual(MissionObjectiveState.Incomplete, objectives[6].State);
+
+            // Follow the rear ramp up to the recorded takeoff. The lower
+            // passage is separated from the upper deck by a one-way drop.
+            Vector3[] rear =
+            [
+                at,
+                new(351f, 186.495f, -262.5f),
+                new(351.5f, 186.683f, -262f),
+                new(351.5f, 187.058f, -261f),
+                new(352.5f, 187.558f, -260f),
+                new(352.5f, 190.717f, -249.5f),
+                new(353f, 190.967f, -249f),
+                new(353f, 191.553f, -247.5f),
+                new(353.5f, 191.665f, -247f),
+                new(353.5f, 191.881f, -245.5f),
+                new(355.5f, 192.669f, -243.5f),
+                new(355.5f, 194.678f, -234f),
+                new(351, 195, -234),
+                new(352f, 196.351f, -230f),
+                new(354.5f, 197.331f, -227.5f),
+                new(354.5f, 197.581f, -226.5f),
+                new(355f, 197.735f, -226f),
+                new(355f, 200.001f, -222.5f),
+                new(354.5f, 200.695f, -222f),
+                new(354.5f, 201.244f, -221.5f),
+                new(353.5f, 201.942f, -220.5f),
+                new(353.5f, 202.612f, -219.5f),
+                new(353f, 203.005f, -219f),
+                new(351.5f, 203.814f, -219f),
+                new(350.5f, 204.458f, -218f),
+                new(350f, 204.701f, -218f),
+                new(349.5f, 205.013f, -217.5f),
+                new(349f, 205.224f, -217.5f),
+                new(346.5f, 206.422f, -215f),
+                new(345.5f, 206.837f, -215f),
+                new(345f, 207.037f, -214.5f),
+                new(345f, 207.925f, -213.5f),
+                new(345.5f, 208.132f, -213f),
+                new(346f, 208.338f, -213f),
+                new(346f, 208.63f, -212.5f),
+                new(346.5f, 209.012f, -212f),
+                new(346.5f, 209.572f, -211f),
+                new(347f, 209.723f, -211f),
+                new(348f, 210.268f, -210f),
+                new(349.5f, 210.52f, -210f),
+                new(350.75f, 212.003f, -208.5f),
+                new(351.5f, 212.701f, -205.5f),
+                new(352.5f, 212.952f, -204.5f),
+                new(352.5f, 213.157f, -198.5f),
+                new(352f, 213.143f, -198f),
+                new(352f, 212.308f, -190f),
+                RearJump[0],
+            ];
+            outward.Clear();
+            CheckRoute(geometry, copy, pads, null, rear, [13, 39, 41, 45, 46], outward);
+            Replay(outward);
+            Assert.IsLessThan(.1f, Vector3.Distance(outward[^1], RearJump[0]));
+            Replay(RearJump, airborne: true);
+
+            // Approach Bowers from the south to avoid the torch at (323.6, -174.7).
+            Vector3[] home =
+            [
+                RearJump[^1],
+                new(352f, 199f, -164f),
+                new(345f, 199f, -164f),
+                new(341f, 200.683f, -160f),
+                new(337f, 202.683f, -160f),
+                new(328f, 202.683f, -169f),
+                new(326, 203.558f, -178),
+                route[0],
+            ];
+            outward.Clear();
+            CheckRoute(geometry, copy, pads, null, home, [1, 5, 6, 7], outward);
+            Assert.IsFalse(h.Client.Player.Missions[1772].Completeable);
+            Replay(outward);
+            Assert.IsTrue(h.Client.Player.Missions[1772].Completeable);
+            var bowers = Npc(copy, 510194);
+            Assert.IsLessThan(.1f, Vector3.Distance(outward[^1], bowers.Position));
+            var before = h.Context.ReadRewardTotals();
+            Assert.IsTrue(h.Manager.CompleteOfferedMission(h.Client, bowers.EntityId, 1772, 0));
+            var after = h.Context.ReadRewardTotals();
+            Assert.AreEqual(before.Experience + 150000, after.Experience);
+            Assert.AreEqual(before.Credits + 12500, after.Credits);
+            Assert.IsFalse(h.Manager.CompleteOfferedMission(h.Client, bowers.EntityId, 1772, 0));
+            Assert.AreEqual(after, h.Context.ReadRewardTotals());
+            WildernessRanjaGorgeTests.Reload(h);
+            Assert.AreEqual(1U, WildernessRanjaGorgeTests.Held(h, 120579));
 
             void WalkTo(Vector3 destination)
             {
