@@ -27,27 +27,24 @@ namespace Rasa.Test.Missions.Descent
         {
             using var h = WildernessRuntimeTestHarness.Create();
             var map = DescentFortVirgilTests.Enter(h);
-            var (walk, ride) = LoadPassages(h, map, 936, 941);
             var waypoint = h.World.TeleporterEntries.AsNoTracking().Single(t => t.Id == 303);
             var start = new Vector3((float)waypoint.PosX, (float)waypoint.PosY, (float)waypoint.PosZ);
             var bend = new Vector3(340, 331.40222f, 60);
             var approach = new Vector3(450, 329.34613f, 60);
             var ridge = new Vector3(510, 356.483f, 130);
-            var pad = map.Teleporters[936].Position;
-            var route = new[] { start, bend, approach, ridge, pad };
             var pools = map.SpawnPools.Where(p => p.DbId is 531148 or 531154).ToArray();
             Assert.HasCount(2, pools);
             using var meshes = new MeshLibrary(F.ClientData(), F.MeshCsv());
             var geometry = MapGeometry.Load(Path.Combine(F.ClientData(), "maps", "adv_foreas_valverde_descent"), meshes, 1);
 
-            void Check(Vector3 from, Vector3 to)
+            // Run proximity checks on the client floor samples themselves. A separate
+            // walk through the navmesh corners can board a pad at a different height.
+            var (walk, ride) = LoadPassages(h, map, 936, 941, FloorTrack);
+            IReadOnlyList<Vector3> FloorTrack(IReadOnlyList<Vector3> corners, Vector3 to)
             {
-                var origin = map.NavMesh.Nearest(from).Value;
-                var path = map.NavMesh.FindPath(origin, to, out var complete);
-                Assert.IsTrue(complete);
                 var track = new List<Vector3>();
-                var error = AshenFixBTests.ClientFloorLine(geometry, path.Prepend(origin).ToList(), to, track: track);
-                Assert.IsNull(error, $"{from} to {to}: {error}");
+                var error = AshenFixBTests.ClientFloorLine(geometry, corners, to, track: track);
+                Assert.IsNull(error, $"{corners[0]} to {to}: {error}");
                 Assert.IsTrue(track.Count > 0);
                 // Wander is bounded in X/Z. This check covers the normal circles, not
                 // outlying fallback spawns, pursuit or a contested control point.
@@ -57,12 +54,7 @@ namespace Rasa.Test.Missions.Descent
                     var gap = track.Min(p => Vector2.Distance(new(p.X, p.Z), new(centre.X, centre.Z))) - pool.Radius;
                     Assert.IsTrue(gap >= AshenSpawnReach.Clearance, $"{pool.DbId} clearance {gap} m");
                 }
-            }
-
-            foreach (var (a, b) in route.Zip(route.Skip(1)))
-            {
-                Check(a, b);
-                Check(b, a);
+                return track;
             }
 
             h.MoveTo(start);
@@ -76,6 +68,7 @@ namespace Rasa.Test.Missions.Descent
             walk(approach);
             walk(bend);
             walk(start);
+            Assert.IsLessThan(1f, Vector3.Distance(start, h.Client.Player.Position));
             Assert.IsNull(h.Client.PendingTransfer);
         }
 
@@ -144,7 +137,8 @@ namespace Rasa.Test.Missions.Descent
         }
 
         internal static (Action<Vector3> Walk, Action<uint, uint> Ride) LoadPassages(
-            WildernessRuntimeTestHarness h, MapChannel map, uint first, uint last)
+            WildernessRuntimeTestHarness h, MapChannel map, uint first, uint last,
+            Func<IReadOnlyList<Vector3>, Vector3, IReadOnlyList<Vector3>> floorTrack = null)
         {
             var context = map.MapInfo.MapContextId;
             long now = 1000;
@@ -172,7 +166,8 @@ namespace Rasa.Test.Missions.Descent
                 var start = map.NavMesh.Nearest(h.Client.Player.Position).Value;
                 var path = map.NavMesh.FindPath(start, to, out var complete);
                 Assert.IsTrue(complete, $"walk from {start} to {to}");
-                foreach (var corner in path.Append(to))
+                var corners = floorTrack == null ? path.Append(to) : floorTrack(path.Prepend(start).ToList(), to);
+                foreach (var corner in corners)
                 {
                     var steps = (int)System.Math.Ceiling(Vector3.Distance(start, corner));
                     for (int step = 1; step <= steps; step++)
@@ -196,12 +191,17 @@ namespace Rasa.Test.Missions.Descent
                 var destination = map.Teleporters[to];
                 Walk(map.Teleporters[from].Position, boarding: true);
                 Assert.IsNotNull(h.Client.PendingTransfer, $"pad {from}");
-                now += DynamicObjectManager.PassageHoldMs;
+                var boarding = h.Client.Player.Position;
+                now += DynamicObjectManager.PassageHoldMs - 1;
+                objects.PassagesWorker(map);
+                Assert.IsTrue(h.Client.PendingTransfer.IsHeld);
+                Assert.AreEqual(boarding, h.Client.Player.Position);
+                now++;
                 objects.PassagesWorker(map);
                 objects.TeleportAcknowledge(h.Client);
                 Assert.IsNull(h.Client.PendingTransfer);
                 Assert.AreSame(map, h.Client.Player.MapChannel);
-                Assert.IsLessThan(1.1f, Vector3.Distance(destination.Position, h.Client.Player.Position), $"arrival on {to}");
+                Assert.AreEqual(destination.Position + Vector3.UnitY, h.Client.Player.Position, $"arrival on {to}");
                 objects.DynamicObjectProximityWorker(map, destination, 0);
                 Assert.IsNull(h.Client.PendingTransfer, "no immediate return");
             }

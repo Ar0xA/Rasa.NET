@@ -946,3 +946,13 @@ Four route tests and a local spawn comparison passed. From 303 follow the navmes
 **Assisted play** Pending for this detour. Check visibility, damage, movement corrections, combat and passage acknowledgements in both directions.
 
 **Normal play** Pending. Check discovery, control point ownership, active defenders and travel during 1465, 1466 and 1471. Keep the direct route as a combat case.
+
+### Set 12p · Assisted Mal Dys Lower round trip · 28 December 2026
+
+A level 50 protocol client used one GM move to waypoint 303 in an isolated copy. The server confirmed visibility, damage and death enabled before departure. The client walked all 1,097 outbound samples, took 936 to 937, stepped six metres toward 938, returned through 937 and walked all 1,087 return samples. The server reported waypoint exit and re-entry. Both passage sequences completed, with 3,102 and 3,101 ms between PreTeleport and Teleport. The only two server moves after setup matched those arrivals.
+
+The closest living class 20757 readings sampled every fifth step were 33.76 m outbound and 28.55 m returning. No attack, death or walking correction was recorded. No mission was advanced. The bot used 1528 as the test entry point only.
+
+**Normal play** Still pending for discovery, active defenses, contested ownership, the direct route and mission travel. This assisted run supersedes the pending assisted check in Set 12o.
+
+**Automated checks** All 22 focused tests passed, including the passage hold and landing assertions and the global scene-use argument check.

@@ -949,3 +949,11 @@ Keep Z at 60 from X 340 to X 450 before turning toward (510, 356.48, 130). The t
 | 531154 | 2.4 | 1.0 | 24.7 | 22.1 |
 
 The detour still passes within 0.2 m of raw polygon draws at 531154. No production draw in this trial fell outside either circle. The regression checks clearance from both server circles independently of random samples. Retain the survey warning for fallback spawns and verify actual combat separately. No changes to spawns or quest markers.
+
+### Set 12p · Mal Dys floor and passage timing · 28 December 2026
+
+The exterior tracks exported separately from the client floor contain 1,097 points outbound (558.0 m) and 1,087 on return (552.7 m). The minimum horizontal gap to the normal circle of 531148 was 25.16 m each way. For 531154 it was 24.65 m outbound and 21.92 m on return. The floor test now sends those floor heights through the proximity worker. It also checks the step away from 937 and back.
+
+`DynamicObjectManager.LocalTeleporterWorker` targets the destination position plus one metre vertically. `PassagesWorker` holds the player for 3,000 ms. The protocol client counted one incoming move per transfer as a correction. Both moves matched the following Teleport positions in the same logged millisecond, at (659.07, 422.80, 254.93) and (647.30, 367.72, 104). Distinguish those expected arrivals from rejected walking steps.
+
+The older full suite on 4b0a8608 stopped its global scene-use assertion at 1463 artifact-kit-1. The 1.16.5.0 client entry for 7112 is [3, 0, 0, 0, 0.0]. The binding already sends 3. Added the independently confirmed argument to the shared test table. The choice of model remains an estimate.
