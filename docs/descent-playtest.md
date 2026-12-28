@@ -1225,3 +1225,9 @@ After another fight, Corin logged out to character selection on the first bridge
 **Stopped save** Logged out at (303.29, 120.53, 64.32). Verified 3,760 XP, 326 credits, Firearms rank 2, three points invested in Body, four armor pieces, 20 rounds loaded and no defeated escort records. Mission 1994 retained objectives 4 and 2 complete, 1 active and 3 pending. Tizzik Gi remains alive. All 39 Descent normal checks remain open.
 
 **Automated** On the updated binary 63 Capture the Flag, Calling for Reinforcements and Bootcamp chain checks passed with one existing escort timing quarantine. The separate earlier clean suite was still running.
+
+### Set 13s · First normal entry into the AFS base · 28 December 2026
+
+**Normal prerequisite play** Resumed the 13r save. Crossed the second bridge into Denzil’s Caldera with all three recruits and entered the AFS base. Tizzik Gi remains active. After three deaths across the attempts, each followed by a normal medic return, logged out at the tent. Verified 3,760 XP, 326 credits, 17 rounds loaded, no fallen escort records, and unchanged objectives and reward history. No helper, GM commands, assisted play or progress edits. The preserved 13r bridge save is closer for another attempt. All 39 normal Descent checks remain open.
+
+**Automated** All 19 targeted recovery and navigation tests passed. The recovery cases now use World hospital 598 and check for a complete navigation path from each restored escort to the living boss. Combat survival and actual following still require playtesting. The older clean suite remains in progress.

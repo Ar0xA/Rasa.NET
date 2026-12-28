@@ -1168,3 +1168,9 @@ The corrected test uses both flags and the logout path. It reproduced two restor
 ### Set 13r · Tunnel combat on the normal route · 28 December 2026
 
 The level 8 and 9 enemies visible to the level 2 recruit match the route group described in [world testing](world-testing.md#capture-the-flag-encounter-and-escort). World rows 510221 through 510226 cover levels 8 through 13. The level 2 bridge template 510216 is separate. The two deaths occurred near (226, 108, 100) and (245, 117, 76). Neither reset the objective. This run gives no basis to change the encounter levels or respawn times.
+
+### Set 13s · Refugee Base Medic and the Caldera approach · 28 December 2026
+
+The character’s only saved hospital was 598, matching the Refugee Base Medic entry in HospitalGraveyards and the World teleporter at (357.90, 120.33, 156.52). The other Bootcamp hospital, 99, lies near extraction at (−225.35, 99.60, −70.52). The green marker inside the base did not give this recruit a closer respawn.
+
+The shipped navigation mesh turns from (256, 124, 69) toward (240, 110, 94), then runs west at Z 95 to the second bridge. The client crossed the bridge and entered through the eastern gate with all three recruits. At the gate the crates to the right of the ramp blocked forward movement. Moving left cleared them. The level 12 infantry near the northern building killed Corin before a confirmed hit on Tizzik Gi.

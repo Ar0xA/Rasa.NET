@@ -339,10 +339,12 @@ namespace Rasa.Test.Missions
             var previousSource = Hospitals.Source;
             var previousSafe = Hospitals.IsSafeZone;
             var previousOpen = Hospitals.IsOpen;
-            var tent = harness.BootcampMap.NavMesh.Nearest(new Vector3(380, 120, 158)).Value;
+            // The recruit has discovered the Refugee Base Medic before reaching Tizzik.
+            var medic = Hospitals.Source().Single(row => row.MapContextId == 1985 && row.Id == 598);
+            var tent = medic.Position;
             try
             {
-                Hospitals.Source = () => new[] { (90001u, 1985u, tent, "Hospital: Bootcamp") };
+                Hospitals.Source = () => new[] { medic };
                 Hospitals.IsSafeZone = _ => true;
                 Hospitals.IsOpen = _ => true;
                 Hospitals.Reset();
@@ -398,6 +400,15 @@ namespace Rasa.Test.Missions
                 Assert.IsTrue(restored.All(actor => actor.State != CharacterState.Dead &&
                     actor.SpawnPool.FollowOwnerCharacterId == harness.Client.Player.Id &&
                     Vector3.Distance(actor.Position, tent) < 8));
+                if (!bossKilled)
+                {
+                    var boss = Actors(harness).Single(actor => actor.DbId == BootcampRuntimeTestHarness.TizzikGiCreatureId);
+                    foreach (var escort in restored)
+                    {
+                        harness.BootcampMap.NavMesh.FindPath(escort.Position, boss.Position, out var complete);
+                        Assert.IsTrue(complete, $"Escort {escort.DbId} cannot rejoin the assault from {escort.Position}.");
+                    }
+                }
                 foreach (var objective in objectives)
                     Assert.AreEqual(objective.Value, harness.Client.Player.Missions[1994].Objectives[objective.Key].State);
             }
