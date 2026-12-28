@@ -771,3 +771,11 @@ The MySQL test creates and drops its own unique world database. Without the vari
 - [ ] Leave the Refuge with the DNA sample and travel to Fort Virgil. Use wormhole 406 to reach Gangus 346. Verify both markers and walk to Sherk on one character.
 - [ ] On another character walk from 346 to 213, travel to discovered 252 and enter the bunker to talk to Welling. Verify inventory, the exclusive choice and the single radio reward. Check travel without discovered waypoints separately.
 - [ ] If arriving from Pools instead, check the pull near link 71 and find a safe route past X/Z (739.4, 595.5). The wormhole route does not cover this arrival.
+
+### Set 11z · The Secret of Sanctus Grotto 1772 · 28 December 2026
+
+**Automated only.** A scratch expectation of 48 grid positions failed against the actual 49. After restoring the count, all 18 focused tests passed, including the Protector, Grotto floor, Secret and migration tests. Both the individual walks and the combined sweep passed. Keep the whole-route finding open until the chamber can be reached from outside.
+
+**Isolated client preparation.** The tester launcher passed its shell syntax check and all 35 offline controller tests passed. A private authenticated Xvfb display ran at 1280 × 800 with TCP disabled and was stopped. The loopback-only network namespace check passed separately. For the next session follow the tester repository's tools/real-client.md with the muted test profile and private server copies on that same isolated network. No game or server started in this check. No assisted or normal completion.
+
+- [ ] Verify both jumps and the targeting drop on the client. Record armor, Sprint rank, landing, health change and every assisted reposition. Repeat the full route without assistance before marking normal play complete.

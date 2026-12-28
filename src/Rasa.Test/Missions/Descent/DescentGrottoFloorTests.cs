@@ -11,6 +11,7 @@ using Rasa.Navigation;
 using Rasa.Structures;
 using Rasa.Structures.World;
 using Rasa.Test.Missions.Ashen;
+using Rasa.Test.Missions.Crucible;
 using Rasa.Test.Missions.Plateau;
 using Rasa.Test.Missions.Wilderness;
 using F = Rasa.Test.Missions.Marshes.MarshesClientFloorTests;
@@ -23,6 +24,46 @@ namespace Rasa.Test.Missions.Descent
     public class DescentGrottoFloorTests
     {
         private const string Map = "adv_foreas_valverde_plateau_sanctusgrotto";
+
+        [TestMethod]
+        public void ProtectorSpawnDiscIsReachableFromTheInnerDoorAndFunctionShrine()
+        {
+            using var meshes = new MeshLibrary(F.ClientData(), F.MeshCsv());
+            var geometry = MapGeometry.Load(Path.Combine(F.ClientData(), "maps", Map), meshes, 1);
+            using var h = WildernessRuntimeTestHarness.Create();
+            DescentFortVirgilTests.Enter(h);
+            PlateauInstanceMaps.LoadMap(h, 1823);
+            var copy = PlateauInstanceMaps.ThroughTheDoor(h, 1823);
+            var pads = h.World.TeleporterEntries.AsNoTracking().Where(p => p.MapContextId == 1823 && p.Type == 1).ToArray();
+            var pool = copy.SpawnPools.Single(p => p.DbId == 820054);
+            var shrine = copy.DynamicObjects.OfType<Logos>().Single(l => l.Id == 402);
+            var door = new Vector3(201, 172.09f, -284);
+            var approach = new Vector3(232, 170.93f, -284);
+            var stand = new Vector3(254, 170.93f, -284);
+            Assert.IsLessThan(6f, Vector3.Distance(stand, shrine.Position));
+            CheckRoute(geometry, copy, pads, null, [door, approach, pool.Position, stand], [3]);
+
+            // SpawnReach visits whole polygons. The server retries draws outside the placement disc.
+            var centre = SpawnPoolManager.SpreadCentre(copy, pool);
+            Assert.AreEqual(pool.Position, centre);
+            var points = CrucibleGuardTests.SpawnReach(copy.NavMesh, centre, pool.Radius)
+                .Where(p => Vector2.Distance(new(p.X, p.Z), new(centre.X, centre.Z)) <= pool.Radius).ToArray();
+            Assert.HasCount(49, points.Select(p => (p.X, p.Z)).Distinct().ToArray()); // One-metre grid including the four cardinal edges.
+            var player = new Manifestation { Position = approach };
+            // Alternate directions so the client geometry is scanned once per sweep.
+            var sweep = new List<Vector3> { approach };
+            foreach (var point in points)
+            {
+                copy.NavMesh.FindPath(point, approach, out var complete);
+                Assert.IsTrue(complete, $"Protector cannot reach the approach from {point}");
+                Assert.IsTrue(BehaviorManager.Sees(copy.Cover, new Creature { Position = point }, player),
+                    $"Approach hidden from {point}");
+                var end = sweep[^1] == approach ? stand : approach;
+                sweep.Add(point);
+                sweep.Add(end);
+            }
+            CheckRoute(geometry, copy, pads, null, sweep.ToArray(), [sweep.Count - 1]);
+        }
 
         [TestMethod]
         public void StatueAndTempleApproachesCrossTheirOwnGates()

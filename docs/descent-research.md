@@ -816,3 +816,11 @@ The teleporter rows, wormhole locks, Wormholes.IsOpen and DynamicObjectManager.S
 | 252 to Welling | 140 | 69.8 m |
 
 Checked all six creature slots against 85 faction-zero pools. The closest centre in 3D was 531185 at 148.3 m on the Welling walk. Subtracting pool radii left over 100 m at each sample. Patrols and actual pulls remain untested. No new estimates or changes to world data.
+
+### Set 11z · Protector chamber · 28 December 2026
+
+The five-map pool check starts from arrivals and zero-radius mission stops. Its region search cannot establish a walk to the inner chamber. The single polygon under 820054 belongs to region 131 and has about 592 m² of horizontal area. The spawn manager draws from the entire polygon and tries to replace draws outside the 4 m placement radius. A polygon centroid alone gives limited coverage.
+
+The new test uses the squad copy's actual spread centre and the existing CrucibleGuardTests.SpawnReach traversal. At 1 m spacing there are 49 distinct X/Z positions inside or on the circle. From every point the server found a complete path to (232,170.93,−284) and a clear sight line to a player there. Both directions of the walk through each point to the Function shrine stand at (254,170.93,−284) passed client floor, clearance, passage and server movement checks. The stand is within 6 m of Logos 402. The straight approach starts inside the door at (201,172.09,−284).
+
+The survey covers local movement after entry. It does not establish access from Bowers or cover all possible continuous spawn coordinates. Retain the global pool finding alongside the western and rear gaps. No content estimates or migration changes.
