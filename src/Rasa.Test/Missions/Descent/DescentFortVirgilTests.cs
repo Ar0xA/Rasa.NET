@@ -302,6 +302,28 @@ namespace Rasa.Test.Missions.Descent
         }
 
         [TestMethod]
+        public void TenAlteredMoxStillRequireMaximillianAfterReload()
+        {
+            using var h = WildernessRuntimeTestHarness.Create();
+            var map = Enter(h);
+            var burr = Npc(map, 820002);
+            Accept(h, burr, 1539);
+            for (int i = 0; i < 10; i++)
+                AshenScavengerTests.Kill(h, map, 820004, new uint[] { 820004 });
+
+            W.Reload(h);
+            Assert.AreEqual(MissionObjectiveState.Completed, Objective(h, 1539, 2));
+            Assert.AreNotEqual(MissionObjectiveState.Completed, Objective(h, 1539, 1));
+            Assert.IsFalse(h.Client.Player.Missions[1539].Completeable);
+            h.Drain();
+            AshenScavengerTests.Kill(h, map, 820005, new uint[] { 820005 });
+            Assert.AreEqual(1, h.Drain().OfType<MissionCompleteablePacket>().Count(p => p.MissionId == 1539 && p.IsCompleteable));
+            W.Reload(h);
+            Assert.IsTrue(h.Client.Player.Missions[1539].Completeable);
+            W.CompleteAndCheckReward(h, burr, 1539, 0, 130000, 6900);
+        }
+
+        [TestMethod]
         public void TenPersonalPickupsAndOneLerchExchangePayOnce()
         {
             using var h = WildernessRuntimeTestHarness.Create(lootRoll: (min, max) => max - 1);

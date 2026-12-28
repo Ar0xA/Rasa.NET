@@ -1178,3 +1178,9 @@ The shipped navigation mesh turns from (256, 124, 69) toward (240, 110, 94), the
 ### Set 13t · Treebacteria persistence · 28 December 2026
 
 The approved single Lerch conversation matches package 1942 on objective 2. Reloading the saved inventory and journal at nine and ten pickups confirmed the threshold. After the exchange, another objective 2 request could not duplicate control 111194. The player still carried ten samples 111193 until turn-in. This verifies the server implementation of the earlier decision. No new estimates or changes to mission data.
+
+### Set 13u · Mox kill order and Caldera firing distances · 28 December 2026
+
+Client counters 13946 and 13949 distinguish the pack from Maximillian. The new reverse-order test confirms that killing ten ordinary Mox completes objective 2 alone after a reload. Killing Maximillian then emits one completion notice and the reward remains available on reload.
+
+BootcampCombatContent.Up raises Tizzik Gi from the original seed level 6 to 13. The private World database confirms level 13. The route has three level 9 Thrax near X 214, Z 96, four level 10 near X 158, Z 100, three level 11 near X 124, Z 143 and four level 12 near X 91, Z 157. Actions 510222 through 510225 list a 24 m maximum range and 1600 ms cooldown. The only loaded weapon in the character store was 13713 with 20 rounds. Its itemtemplate_weapon range is 60 m. Try pulling one group from cover before advancing. These rows alone cannot establish line of sight, aggro distance or survival. No tuning or new estimates.

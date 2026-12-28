@@ -1237,3 +1237,9 @@ After another fight, Corin logged out to character selection on the first bridge
 **Automated** All six DescentFortVirgilTests passed on SDK 10.0.404. After reloading at nine samples Lerch offered no topic and rejected a direct completion request. At ten he offered only objective 2. A repeat request after reload failed and left exactly one control item. Abandonment preserved the samples and removed the control. After reacceptance and another exchange, a failed turn-in preserved the control and a successful turn-in cleared both items across reload. The older clean suite is still running.
 
 **Normal prerequisite play** Two independent copies of the 13r save reached the second bridge. Corin died there both times and returned to the medic with the squad on the second attempt. Neither attempt tested the south side of the base. Resume 1994 objective 1 from 13r. No assisted run, helper, GM commands or progression edits. All 39 normal Descent checks remain open.
+
+### Set 13u · Maximillian last and Caldera crossing · 28 December 2026
+
+**Automated** The seven Fort Virgil cases passed twice. The first shell exited 143 after the passing report. A separate rerun exited 0 with seven passes and no skips. The new 1539 case checks the two objectives independently after ten Mox, kills Maximillian last, reloads and collects the reward. The older clean suite is still running with no failures reported so far.
+
+**Normal prerequisite play** After a connection failure and client restart, resumed a fresh copy of 13r. Corin reached Denzil’s Caldera under fire, died near the bridge and returned to the Refugee Base Medic. Objective 1 of 1994 remains active. No helper, GM commands, assisted run or progress edits. All 39 normal checks remain open.
