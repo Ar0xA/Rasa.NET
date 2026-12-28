@@ -878,3 +878,11 @@ Compared the Set 12e input targets and position logs with the client floor, head
 - The direct route from (328, 202.68, −169) stopped by the torch in the assisted run. Its subsequent movement target (329, 204, −184) was never a confirmed standing point. The sampled approach clipped knee-height geometry and that target failed the floor check. The turn via (326, 203.558, −178) passed in both directions. These are geometry-tested alternatives to the recorded inputs. Client confirmation of these exact turns remains open.
 
 No placement or mission values changed.
+
+### Set 12g · Targeting ledge and rear turns · 28 December 2026
+
+Cross-checked the 1771 targeting marker in DescentExcavationsV1, console 10422, the two floor surveys and the new assisted position logs. The recorded rear ramp and torch detours worked with movement targets from the Set 12f test.
+
+The earlier isolated targeting drop started at X = 113, Z = −73. Connecting that point directly from (114, 174.06, −74) clipped the knee-height check. The surveyed descent toward (113, 172.61, −72) passes through (113.49, 173.30, −72.99). Targeting that point in the client produced a settled position of (113.53, 173.43, −73.07). The new trace starts there. The lower walk joins the valley at (115, 161.93, −73).
+
+The client helper omitted two close targets near Z = −84 and −81. A straight line through the first bend failed the 0.6 m side-clearance check. Keep the surveyed turns and check the two legs separately at (112, 175.53, −83.5), where the client also stopped. The sampled clearance at the bend depends on the line and sampling interval. The check covers only the sampled route. No gameplay estimates changed.

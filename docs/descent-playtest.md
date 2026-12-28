@@ -854,3 +854,13 @@ Landings are X, Y, Z. The western starts were (−63.75, 204.21, −57). With Sp
 **Local readiness audit.** All 39 missions, 158 route segments, 1,040 walking legs, two forward jump traces and 16 pools had zero failures. The scratch audit used the ten Set 12d western samples and twelve Set 12e rear samples as directed edges after checking endpoint support, sample spacing and client and server obstruction. The western jump connected regions 25 to 17 and the rear jump connected 1216 to 809. Both previously disconnected 1772 segments now traverse their respective crossings. Pool 820054 went from 100% to 0% outside reachable regions. The same eight accepted findings and one risk remain, including the 19.6 m approach to pool 820038 on 1504. No new exceptions.
 
 - [ ] Verify the adjusted rear turns in the client. The jump and turn-in evidence comes from earlier assisted play. No new assisted or normal playtest.
+
+### Set 12g · Assisted rear route and targeting ledge · 28 December 2026
+
+**Assisted movement only.** Isolated SQLite 03900, invisible level 50 Hazmat character without Sprint. Disabled immunity before walking. Two GM teleports, one to each starting point. Neither route needed further positioning. No quest acceptance, switch activation or combat in these checks.
+
+- **Rear return.** Started at (351, 185.81, −265). Used both revised turns via (351, 195, −234) and (350.75, 212.003, −208.5). At (353.00, 212.43, −176.03), yaw 0, jumped 0.43 s into 1.71 s forward. Landed at (353.71, 199.01, −164.81). Walked via (328, 202.68, −169) and (326, 203.56, −178). Reached Bowers at 0.2 m without getting stuck by the torch.
+- **Targeting ledge.** Started on the floor at (114, 178.12, −141.5) near console 10422. Walked to (113.53, 173.43, −73.07). At yaw 0 held forward for 0.55 s without jumping. Landed at (113.76, 161.37, −69.40) and walked back to the valley junction at (114.92, 161.90, −72.92).
+- All five health readings were 20,000 with accelerated recovery. No environmental damage message appeared. Normal fall damage and hostile pulls remain unverified.
+
+**Automated checks.** Eight landing, cave route and Excavations checks passed. The new targeting trace connects the two walking legs through a forward drop.

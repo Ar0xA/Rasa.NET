@@ -54,6 +54,20 @@ namespace Rasa.Test.Missions.Descent
             new(352.536f, 199.013f, -168.452f),
         ];
 
+        // Set 12g. Walked from the targeting console and off the ledge without jumping.
+        private static readonly Vector3[] TargetingDrop =
+        [
+            new(113.527f, 173.434f, -73.071f),
+            new(113.555f, 173.148f, -72.636f),
+            new(113.665f, 171.884f, -70.910f),
+            new(113.761f, 171.491f, -69.399f),
+            new(113.761f, 170.405f, -69.399f),
+            new(113.761f, 168.618f, -69.399f),
+            new(113.761f, 166.131f, -69.399f),
+            new(113.761f, 162.933f, -69.399f),
+            new(113.761f, 161.370f, -69.399f),
+        ];
+
         [TestMethod]
         public void RecordedGrottoLandingsJoinTheSurveyedWalks()
         {
@@ -89,6 +103,8 @@ namespace Rasa.Test.Missions.Descent
                 new(113.234f, 171.552f, -69.322f), new(113.234f, 170.374f, -69.322f), new(113.234f, 168.497f, -69.322f),
                 new(113.234f, 165.933f, -69.322f), new(113.234f, 162.648f, -69.322f), new(113.234f, 161.285f, -69.322f),
             ]);
+
+            Check(new(114, 161.307f, -69), TargetingDrop);
 
             // Set 12b. The same run-up with different armor and Sprint ranks lands
             // at different points along the western cave floor.
@@ -962,6 +978,50 @@ namespace Rasa.Test.Missions.Descent
             Assert.AreEqual(caves[^1], climb[0]);
             Assert.IsLessThan(3f, Vector3.Distance(climb[^1], new Vector3(115.8f, 178.1f, -140.6f)));
             CheckRoute(geometry, copy, pads, null, climb, new[] { 1, 2, 7, 11, 16, 18, 20, 22, 23, 40, 41, 45, 46, 47, 51, 52, 59 });
+
+            // The one-way descent from the 1771 targeting switch joins the
+            // valley at the fork to the colossus. Check each walk separately.
+            Vector3[] ledge =
+            [
+                climb[^1],
+                new(114.5f, 178.12f, -141f),
+                new(114.5f, 178.12f, -140f),
+                new(115.5f, 178.112f, -139f),
+                new(115.5f, 178.05f, -133.5f),
+                new(116.5f, 178.057f, -132.5f),
+                new(116.5f, 178.057f, -132f),
+                new(118f, 178.104f, -130.5f),
+                new(118f, 178.042f, -130f),
+                new(118.5f, 177.979f, -129.5f),
+                new(118.5f, 177.925f, -128.5f),
+                new(119f, 177.917f, -128f),
+                new(119f, 177.682f, -125f),
+                new(120.5f, 177.682f, -123.5f),
+                new(120.5f, 177.62f, -122.5f),
+                new(121f, 177.557f, -122f),
+                new(121f, 177.932f, -113.5f),
+                new(112f, 178.374f, -104.5f),
+                new(112f, 175.399f, -84.5f),
+                new(112.5f, 175.741f, -84f),
+                new(112f, 175.528f, -83.5f),
+                new(112f, 175.61f, -81.5f),
+                new(112.5f, 175.628f, -81f),
+                new(112.5f, 175.769f, -77.5f),
+                new(114f, 175.622f, -76f),
+                new(114f, 174.064f, -74f),
+                TargetingDrop[0],
+            ];
+            CheckRoute(geometry, copy, pads, null, ledge, [20, ledge.Length - 1]);
+            Vector3[] valley =
+            [
+                TargetingDrop[^1],
+                new(114f, 161.307f, -69f),
+                new(114f, 161.682f, -71f),
+                new(114.5f, 161.745f, -71.5f),
+                new(114.5f, 161.807f, -72.5f),
+                new(115f, 161.932f, -73f),
+            ];
+            CheckRoute(geometry, copy, pads, null, valley, [1, valley.Length - 1]);
         }
 
         private static void CheckHives(MapGeometry geometry, MeshLibrary meshes, MapChannel copy, List<Vector3> walk, Vector3[] mounts)
