@@ -765,3 +765,7 @@ ESTIMATE 0.3 for each reconstruction below.
 - Use the six area centers, heights and radii recorded in DescentSecretV1 from client geometry. The first bridge span runs above another surface near x=154. Use the upper floor at y=167.7. The rear stair turns north at x=351.
 - Require the whole Protector group 820054 per text 17728. Treat the chamber Function shrine 402 as the artifact. Allow an already cleared group in this copy and prior Logos ownership to satisfy their respective steps.
 - Use 150,000 XP by comparison with the other Grotto missions. Choose templates 120579–120582 for the adjacent matching level 50 rare Stealth legs and Motor Assist, Reflective and Hazmat vests.
+
+### Set 11s · 1772 rear ledge · 28 December 2026
+
+The walkthrough above identifies a shortcut without specifying the jump. Client geometry places the ledge in region 1216 above the entrance path in region 809. The first two coarse candidates clipped geometry on a denser check. The alternative at x=353 crosses 8.5 m horizontally with a 13.69 m drop. Both walking sections passed the client floor test at 0.6 m half-width. On the gap, 13 parabolas with midpoint offsets of 4 to 7 m above the straight chord in 0.25 m increments passed collision sampling. Each used 160 segments at 13 lateral positions across 1.2 m and 20 heights from 0.1 to 2 m. These are geometry measurements. Actual movement speed, gravity, landing damage and the intended route remain unverified. Keep the 7→6 readiness finding open.

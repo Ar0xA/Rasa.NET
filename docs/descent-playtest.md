@@ -702,3 +702,10 @@ Both directions of the inner approach from (201,172.09,−284) to the shrine app
 **Migration and regression checks.** The first upgrade failed a foreign key when an action referenced the next objective before it existed. Creating the objectives first fixed it. SQLite upgrade, rollback and re-upgrade reproduced 39 → 38 → 39 definitions and identical snapshots across 32 tables. A deliberate substitution of 403 for Function 402 failed the trigger check. The correct pin passed. The combined run passed 74 tests including paired provider operations, migration, inventory, indicator and Grotto cases. Actual MySQL execution and the full suite remain pending.
 
 The rear path continues from (352,212.31,−190) to (352,212.58,−172). A separate walk from (352,199,−164) joins the entrance route at (328,202.68,−169). The drop between those two walks needs verification before using it as a shortcut.
+
+### Set 11s · 1772 late squad entry and rear shortcut · 28 December 2026
+
+**Automated only.** 22 Grotto regression cases passed on 03800, including three new two-player cases. The first player solved the puzzle, cleared 820054 and acquired Function. A late member taking 1772 from Bowers received credit for the still-empty chamber. If the group refilled before objective 5 activated, the member needed a new clear. The first test checked too soon. The spawn worker publishes the clear on its next pass. After that pass a present member advanced, while a member outside stayed on 5 until the arrival hook ran back in the same copy. All three required personal shrine use and reached the return and payout offer. These tests reposition between area approaches and simulate departure and arrival. They do not cover a wipe, a replacement copy or a full client transfer.
+
+- [ ] Assisted run in an isolated client. From (352,212.31,−190) approach via (352.8,212.73,−182), then jump north from (353,212.69,−172.5) toward (353,199,−164). Record collision, health and landing. Check the walk via (352,199,−164) and (328,202.68,−169) to Bowers.
+- [ ] Normal play remains separate. Verify without repositioning or immunity and record the actual route, fall damage and turn-in.
