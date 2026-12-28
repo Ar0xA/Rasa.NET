@@ -957,3 +957,16 @@ The exterior tracks exported separately from the client floor contain 1,097 poin
 `DynamicObjectManager.LocalTeleporterWorker` targets the destination position plus one metre vertically. `PassagesWorker` holds the player for 3,000 ms. The protocol client counted one incoming move per transfer as a correction. Both moves matched the following Teleport positions in the same logged millisecond, at (659.07, 422.80, 254.93) and (647.30, 367.72, 104). Distinguish those expected arrivals from rejected walking steps.
 
 The older full suite on 4b0a8608 stopped its global scene-use assertion at 1463 artifact-kit-1. The 1.16.5.0 client entry for 7112 is [3, 0, 0, 0, 0.0]. The binding already sends 3. Added the independently confirmed argument to the shared test table. The choice of model remains an estimate.
+
+### Set 12q · Second targeting ledge exit · 28 December 2026
+
+The eastern exit at X 132 has a smaller drop than X 113. It adds walking distance to the valley fork. Connecting the observed client positions between movement commands gives the following approximate distances. These omit the airborne portion and small movements between samples.
+
+| Exit | Switch to edge | Vertical loss | Landing to fork |
+| --- | ---: | ---: | ---: |
+| X 113, Set 12g | 75.6 m | 12.06 m | 3.8 m |
+| X 132, Set 12q | 76.7 m | 10.17 m | 19.9 m |
+
+Keep X 113 as the primary exit. The X 132 landing offers an alternate way out. Near X 128 the grid route failed headroom at Z −69.76. The client skipped that bend and continued at Z −69.5. Sampling all turns as one continuous line flagged a knee-height obstruction near X 128 on the reverse walk and a headroom failure near X 115.37 going out. Checking each movement command separately against the surveyed fork at (115, 161.932, −73) passed the client floor and headroom checks in both directions. Retain the individual turns.
+
+The 10 m threshold applies to the falling part of a descent. The server measures speed over at least 400 ms and looks for 12 m/s. A height difference alone cannot establish damage. The recorded client positions are coarser than server movement packets. Timing, movement and the landing point can change the outcome.

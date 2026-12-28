@@ -956,3 +956,13 @@ The closest living class 20757 readings sampled every fifth step were 33.76 m ou
 **Normal play** Still pending for discovery, active defenses, contested ownership, the direct route and mission travel. This assisted run supersedes the pending assisted check in Set 12o.
 
 **Automated checks** All 22 focused tests passed, including the passage hold and landing assertions and the global scene-use argument check.
+
+### Set 12q · Assisted eastern exit from the targeting ledge · 28 December 2026
+
+An isolated client entered the Grotto through 820103. The Hazmat character used GM travel to the 1771 targeting switch, invisibility and scripted controls. The server confirmed immunity off. From (114, 178.12, −141.5) the client walked to (132.11, 173.01, −75.11). With yaw 0° and about 3.6° error, holding forward for 0.55 s without jumping or sprinting led to (132.32, 162.83, −71.79). The client then walked to (115.04, 161.95, −73.00). All sampled health readings were 20,000 of 20,000. The assisted character had fast regeneration, so these readings alone cannot rule out damage between samples.
+
+This was a movement check. Six older Ashen assignments on the copied character were quarantined on login for a revision mismatch. No quest progress was credited.
+
+**Normal play** Pending with ordinary health and regeneration, hostile exposure and no GM positioning. The reverse valley walk has no client pass. Use the shorter X 113 exit for the main route.
+
+**Automated checks** All 17 focused tests passed. Replaying the two targeting traces at the observed sample times produced no chargeable fall. The eastern landing and six walking legs passed the collision and floor checks. The descent itself is one-way.

@@ -106,6 +106,51 @@ namespace Rasa.Test.Missions.Descent
 
             Check(new(114, 161.307f, -69), TargetingDrop);
 
+            // Set 12q. The eastern walk-off reaches the valley farther from the fork.
+            // These are client samples. Packet arrival times on another run may differ.
+            Vector3[] east =
+            [
+                new(132.113f, 173.006f, -75.110f),
+                new(132.196f, 171.927f, -73.807f),
+                new(132.278f, 171.712f, -72.509f),
+                new(132.324f, 170.780f, -71.789f),
+                new(132.324f, 169.217f, -71.789f),
+                new(132.324f, 166.992f, -71.789f),
+                new(132.324f, 163.939f, -71.789f),
+                new(132.324f, 162.833f, -71.789f),
+            ];
+            Check(new(132, 162.807f, -72), east);
+            // Follow the observed turns to the surveyed valley fork. Restart the
+            // floor check on each turn, as the client did between movement commands.
+            CheckRoute(geometry, copy, pads, null,
+            [
+                east[^1],
+                new(129.88f, 162.63f, -69.39f),
+                new(128.55f, 162.61f, -69.5f),
+                new(123.28f, 161.56f, -69.5f),
+                new(119.8f, 162.92f, -69.96f),
+                new(117.1f, 162.9f, -72.45f),
+                new(115, 161.932f, -73),
+            ], [1, 2, 3, 4, 5, 6]);
+
+            // Both traces lose over ten metres in total. Only the fast part of
+            // a descent counts toward fall damage. Send a level move to land.
+            Replay(east, [0, 267, 521, 788, 1059, 1323, 1586, 1864]);
+            Replay(TargetingDrop, [0, 140, 410, 678, 952, 1218, 1470, 1739, 2021]);
+
+            void Replay(Vector3[] trace, int[] milliseconds)
+            {
+                Assert.HasCount(trace.Length, milliseconds);
+                Assert.IsTrue(trace[0].Y - trace[^1].Y > FallDamage.SafeDrop);
+                h.MoveTo(trace[0]);
+                var start = Environment.TickCount64;
+                FallDamage.OnMove(h.Client, trace[0], trace[0], start);
+                for (int i = 1; i < trace.Length; i++)
+                    Assert.IsNull(FallDamage.OnMove(h.Client, trace[i - 1], trace[i], start + milliseconds[i]));
+                Assert.IsNull(FallDamage.OnMove(h.Client, trace[^1], trace[^1], start + milliseconds[^1] + 1));
+                Assert.IsFalse(h.Client.Player.Fall.Descending);
+            }
+
             // Set 12b. The same run-up with different armor and Sprint ranks lands
             // at different points along the western cave floor.
             // Motor Assist, Sprint rank 1
