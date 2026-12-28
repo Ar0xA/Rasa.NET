@@ -733,3 +733,15 @@ The rear path continues from (352,212.31,−190) to (352,212.58,−172). A separ
 - [ ] Normal play from Bowers through the hidden approach and temple without assisted movement or combat. Record the equipped armor and Sprint rank.
 
 **Verification.** Both 03900 recovery scenarios ignored the underside and awarded entrance discovery on the deck. The initial regression run exposed an assertion expecting one reconstruction note per mission. It now checks both notes on 1772 and keeps the single-note requirement elsewhere. The reruns passed 94 mission and migration cases plus five global and geometry checks. The SQLite upgrade, rollback and re-upgrade compared 32 tables. The deliberately incorrect 3 m pin failed. Fresh and upgraded databases matched across 19 mission tables. Actual MySQL execution remains pending.
+
+### Set 11v · The Secret of Sanctus Grotto 1772 · 28 December 2026
+
+**Assisted only.** Isolated SQLite 03900, scripted client, slot 3 with 1771 completed. Used invisibility, immunity, GM teleports and three GM kills. The first run (20261228-082614-A, 15 teleports) finished the mission but logged a collision near (−17,181,−50) during a straight-line approach. The server allowed that step in log mode. The bot also printed six misleading no-change messages. The event trace showed one ForceState(56, 0) per pedestal in solution order. The objective changes on entering the opened doorway.
+
+**Assisted retest.** On a fresh copy of the same starting save, run 20261228-082907-A used the measured statue climb and a single use request with argument 1 at each pedestal. It also walked the two sections between the targeting switch and valley, teleporting across the drop. The server logged no movement collision on the retest. The bot used 17 teleports in total.
+
+Both packet traces show 1 → 3 → 2 → 4 → 5 → 8 → 7 → 6, six distinct lights, then one reward. Each isolated character database shows Function 402, one rewarded 1772 history row and one selected item 120579. The mission credit packet was 12,500 in each run, separate from 8 and 17 combat credits respectively. The level 50 character remained at 103,410,000 XP. These runs cannot verify the uncapped XP gain.
+
+**Automated checks.** 33 focused checks passed. Both squad clients received resets for precisely the two lit objects after a mistake, then one immediate light change for each correct input. Reusing the solved puzzle emitted no additional light change.
+
+- [ ] Normal play remains open. Test the targeting ledge, western gap and rear exit with actual client physics, normal combat and no GM assistance.

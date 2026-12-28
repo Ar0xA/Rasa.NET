@@ -5,6 +5,8 @@ using Rasa.Data;
 using Rasa.Managers;
 using Rasa.Packets.MapChannel.Client;
 using Rasa.Packets.MapChannel.Server;
+using Rasa.Packets.Protocol;
+using Rasa.Test.World;
 using Rasa.Test.Missions.Plateau;
 using Rasa.Test.Missions.Ashen;
 using static Rasa.Test.Missions.Marshes.MarshesPaludosTests;
@@ -50,6 +52,24 @@ namespace Rasa.Test.Missions.Descent
                     Assert.AreEqual(i < count ? UseObjectState.TsState1 : UseObjectState.TsState0, pieces[i].State);
             }
 
+            // The puzzle signals progress on individual objects. Mission 1772
+            // stays on the doorway objective until the player crosses it.
+            void Lights(Rasa.Game.Client client, UseObjectState state, params int[] indices)
+            {
+                var changes = WorldTestContext.Drain(client)
+                    .Select(packet => packet.Message).OfType<CallMethodMessage>()
+                    .Where(m => m.Packet is ForceStatePacket && pieces.Any(p => p.Object.EntityId == m.EntityId))
+                    .ToArray();
+                CollectionAssert.AreEquivalent(indices.Select(i => pieces[i].Object.EntityId).ToArray(),
+                    changes.Select(m => m.EntityId).ToArray());
+                foreach (var change in changes)
+                {
+                    var packet = (ForceStatePacket)change.Packet;
+                    Assert.AreEqual(state, packet.State);
+                    Assert.AreEqual(0, packet.WindupTimeMs);
+                }
+            }
+
             Request(0, false);
             h.Client.Player.MissionHistory[1771] = MissionState.Completed;
             GrottoTemple.CatchUp(copy);
@@ -65,10 +85,12 @@ namespace Rasa.Test.Missions.Descent
             mate.Use(copy, pieces[1].Object, 1);
             Check(2);
             h.Drain();
+            WorldTestContext.Drain(mate.Client);
             Assert.IsFalse(Alive(copy).Any(c => c.DbId == 820053));
             Request(4, true);
             Check(0);
-            Assert.AreEqual(2, h.Drain().OfType<ForceStatePacket>().Count(p => p.State == UseObjectState.TsState0));
+            Lights(h.Client, UseObjectState.TsState0, 0, 1);
+            Lights(mate.Client, UseObjectState.TsState0, 0, 1);
             var guards = Alive(copy).Where(c => c.DbId == 820053).ToArray();
             Assert.AreEqual(2, guards.Length);
             Assert.IsTrue(guards.All(c => (uint)c.EntityClass == 25604 && c.TargetCategory == TargetCategory.Hostile &&
@@ -78,9 +100,13 @@ namespace Rasa.Test.Missions.Descent
             {
                 Request(i, true);
                 Check(i + 1);
+                Lights(h.Client, UseObjectState.TsState1, i);
+                Lights(mate.Client, UseObjectState.TsState1, i);
             }
             Request(0, false);
             Check(6);
+            Lights(h.Client, UseObjectState.TsState1);
+            Lights(mate.Client, UseObjectState.TsState1);
         }
 
         [TestMethod]

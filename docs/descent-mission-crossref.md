@@ -1,6 +1,6 @@
 # Valverde Descent missions: sources (cross-reference)
 
-The 38 missions of the Valverde Descent quest branch, taken from the full mission cross-reference of the 1.16.5.0
+The 39 missions of the Valverde Descent quest branch, taken from the full mission cross-reference of the 1.16.5.0
 client. For each mission: the client text and objectives, the sources found (TaRapedia, TR MMO DB, Ellatha,
 Ten Ton Hammer, archived fan and official pages, patch notes) and a rebuild summary with the source of each
 value. Values without a source are marked ESTIMATE. "This PR" rows (where present) show the data this PR adds.
@@ -9,7 +9,7 @@ Playtest status and the deviations from the original game: `docs/descent-playtes
 
 | Zone | Missions |
 | --- | ---: |
-| Descent | 37 |
+| Descent | 38 |
 | Divide | 1 |
 
 ## Descent
@@ -986,6 +986,16 @@ Client conversations 13349, 13406, 13354, 13357 and 13360 locate this mission at
 - **PlayTR EU** [eu.rgtr.com:80/en/news_article/patch_notes_and_known_issues_29th_novem …](https://web.archive.org/web/20071201203306/http://eu.rgtr.com:80/en/news_article/patch_notes_and_known_issues_29th_november_2007): “Valverede Divide: Sanctus Grotto: Mission rewards have been added to the new missions “Baneful Excavations”, “Nothing But Nests”, “The Hidden Grotto”, and “A Holy Cave”.”
 
 - **Requires (name not matched to a mission):** Level Requirement 50 — source: [TaRapedia](https://tabularasa.fandom.com/wiki/Baneful_Excavations)
+
+### 1772 — The Secret of Sanctus Grotto [instance]
+
+Captain Danny Bowers offers this level 50 mission in Sanctus Grotto and pays 12,500 credits. [TaRapedia](https://tabularasa.fandom.com/wiki/The_Secret_of_Sanctus_Grotto) gives the level and the puzzle solution. Its level requirement does not identify a prerequisite mission.
+
+The [archived Grotto walkthrough](https://web.archive.org/web/20080723153725/http://tabularasavault.ign.com/wiki/index.php/Sanctus_Grotto) describes the four rare armor choices, the fight before the Logos and the rear shortcut. The [designer’s account](https://www.engadget.com/2008-02-28-tabula-rasa-dev-journal-sanctus-grotto.html) describes the jump into the hidden area. Client conversation 17663–17667 and objective text 17698–17705, 17727–17732 and 17742–17743 identify the steps.
+
+- Find the hidden path and locate the temple. Discover the entrance on the bridge, solve the puzzle and enter the chamber.
+- Defeat the Protector and both soldiers, retrieve the artifact, exit at the rear and return to Bowers.
+- **ESTIMATE 0.3** for objective order 1 → 3 → 2 → 4 → 5 → 8 → 7 → 6, positions and trigger sizes, pool 820054, Function 402 as the artifact, 150,000 XP and templates 120579–120582. See [reconstruction notes](descent-research.md) for the bridge height correction and remaining traversal checks.
 
 ## Divide
 
