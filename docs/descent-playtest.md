@@ -677,3 +677,15 @@ Another 62 checks passed including migration parity, attack animations, Descent 
 **Route survey.** The quarter-metre western search could not connect the verified ascent to the cave at (−97,200.66,−165). Allowing downward steps to 2.4 m also failed to reach the nearer region 17 shelf. Floors near (−81,196.43,−73) lie several metres below that shelf. No transfer or marker inferred from this result.
 
 **Assisted and normal playtests.** Neither performed for this encounter. Check the gun model and shot, simultaneous squad input, threat, wipe recovery and the frequency of additional waves. Keep normal combat separate.
+
+### Set 11q · Protector chamber · 28 December 2026
+
+**Automated only.** 63 data checks passed, including SQLite and MySQL operation parity, attack animations, rollback and export. Generated SQLite scripts upgraded, rolled back and reapplied across 32 compared tables, with integrity checks and 38 missions. MySQL execution remains pending.
+
+20 targeted Grotto checks passed. The chamber stayed empty before shutdown, after a mistake and after five correct words. The sixth brought one Elder and two Gunners into the squad copy on the spawn tick. The bridge guards remained outside this pool. Killing the Elder and one Gunner left one survivor through 46 simulated minutes. Killing the last Gunner recorded the clear. The pool stayed empty at 44 minutes and returned together at 45. Using the Function shrine twice from (254,170.93,−284) with argument 6 gave one Logos. This tests shrine acquisition independently of 1772.
+
+Both directions of the inner approach from (201,172.09,−284) to the shrine approach passed 107 floor samples each at 0.6 m half-width. The pool disc intersects one navigation polygon in region 131. Its sampled approach and clearance passed.
+
+**Assisted and normal playtests.** Neither run for the Protector. Test a wipe, re-entry, boss attacks, a guard killed last, a late arrival and the shrine after a clear. Check that the rear exit is reachable.
+
+**Western gap survey.** The route via navigation region 1 fails clearance at both tested seams. The walk from (−55,204.65,−53) to (−62,204.46,−59) passed, as did the walk from (−63.75,200.29,−69.5) to (−70,200.3,−73). Between these legs the ground drops 4.17 m across 10.64 m horizontally. Sampled arcs across the gap cleared the collision geometry. Actual jump speed, landing, the earlier link from the torch approach and onward travel remain unverified.

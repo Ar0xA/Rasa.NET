@@ -376,6 +376,12 @@ namespace Rasa.Managers
                 if (spawnPool.SpawnPolicy == Structures.World.MissionSpawnGroupPolicy.ScenarioControlled)
                     continue;
 
+                // Keep the Protector on the ordinary squad clear and refill clock.
+                // Until the bridge puzzle opens this copy's door the room stays empty.
+                if (spawnPool.DbId == 820054 && mapChannel.MapInfo.MapContextId == 1823 &&
+                    mapChannel.Temple?.Solved != true)
+                    continue;
+
                 // A scripted pool is not on a timer; nor is a pool set aside for a control point
                 // that no control point has (ControlPoints). A garrison is, while its side holds
                 // the point - and not while the other does, whatever its mode. Nor is one in a

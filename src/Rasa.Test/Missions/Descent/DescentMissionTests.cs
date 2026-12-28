@@ -119,6 +119,12 @@ namespace Rasa.Test.Missions.Descent
             Assert.AreEqual(6L, Count("spawnpool_patrol WHERE pool_id BETWEEN 820029 AND 820031"));
             Assert.AreEqual(2L, Count("mission_trigger WHERE mission_id=1771 AND objective_id=3"));
             Assert.AreEqual(12L, Count("mission_trigger WHERE mission_id=1773 AND objective_id=3 AND target_value=10"));
+            Assert.AreEqual(1L, Count("spawnpool p JOIN creature c ON c.id=p.creature_1_Id JOIN creature_action a ON a.id=c.action1 " +
+                "WHERE p.id=820054 AND p.map_context_id=1823 AND p.mode=0 AND c.id=820054 AND c.name_id=10179 AND c.class_id=25605 " +
+                "AND a.action_id=203 AND a.action_arg_id=1 AND p.creature_2_Id=820053 AND p.creature_2_min_count=2 AND p.creature_2_max_count=2"));
+            migrator.Migrate("20271227003600_Descent_holograms");
+            foreach (var table in new[] { "spawnpool", "creature", "creature_stat", "creature_action" })
+                Assert.AreEqual(0L, Count(table + " WHERE id=820054"));
             Assert.AreEqual(1L, Count("creature c JOIN creature_stat s ON s.id=c.id JOIN creature_action a ON a.id=c.action1 " +
                 "JOIN creature_appearance w ON w.id=c.id WHERE c.id=820053 AND c.class_id=25604 AND c.level=50 AND c.faction=0 " +
                 "AND s.health=13200 AND a.action_id=1 AND a.action_arg_id=116 AND w.slot_id=13 AND w.class_id=6238"));
