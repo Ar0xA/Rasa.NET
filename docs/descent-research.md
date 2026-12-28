@@ -1164,3 +1164,7 @@ The regression case runs removal while dead and uses the fixture character store
 Set 13p corrected the removal order but its test left the client in game. Client.Close sets ClientState.Disconnected and marks the player disconnected before the map worker calls RemovePlayer with logout enabled. RecoverBootcampEscorts required Ingame, so the first fix still left the two defeated recruits in the save after a real connection loss.
 
 The corrected test uses both flags and the logout path. It reproduced two restored recruits out of three when one had fallen. On a disconnected hospital return, clear the same defeat records as a manual return, then let the next login recreate the followers. Skip spawning replacements in the departing instance. Retain the active assignment, owner, scene, map and transfer checks. No change to Descent content or estimates.
+
+### Set 13r · Tunnel combat on the normal route · 28 December 2026
+
+The level 8 and 9 enemies visible to the level 2 recruit match the route group described in [world testing](world-testing.md#capture-the-flag-encounter-and-escort). World rows 510221 through 510226 cover levels 8 through 13. The level 2 bridge template 510216 is separate. The two deaths occurred near (226, 108, 100) and (245, 117, 76). Neither reset the objective. This run gives no basis to change the encounter levels or respawn times.

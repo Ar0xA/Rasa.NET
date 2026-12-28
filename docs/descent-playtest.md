@@ -1217,3 +1217,11 @@ After another fight, Corin logged out to character selection on the first bridge
 **Automated** The corrected test failed before the change with two escorts instead of three. All nine targeted recovery and reconnect cases passed after the change. A separate selection of death and logout tests passed 42 checks, including some overlap. Before the change the broader Bootcamp run passed 63 with one existing timing quarantine. The separate clean suite still covers older code.
 
 **Normal play** Resume from the original bridge save with the new server. Tizzik Gi remains alive. No assisted session or new normal Descent completion. All 39 checks remain open.
+
+### Set 13r · Normal hospital recovery and bridge checkpoint · 28 December 2026
+
+**Normal prerequisite play** Resumed the 13p save on 7f3a5ca1 with one surviving escort. Earned 478 XP and 17 credits fighting at the bridge. Died twice in the tunnel and selected Refugee Base Medic and Respawn each time. The first recovery cleared two escort defeats and the second cleared one. Three marked escorts followed Corin back to the bridge. The character stayed connected through both recoveries. No assisted session, GM commands, helper or edits to progress.
+
+**Stopped save** Logged out at (303.29, 120.53, 64.32). Verified 3,760 XP, 326 credits, Firearms rank 2, three points invested in Body, four armor pieces, 20 rounds loaded and no defeated escort records. Mission 1994 retained objectives 4 and 2 complete, 1 active and 3 pending. Tizzik Gi remains alive. All 39 Descent normal checks remain open.
+
+**Automated** On the updated binary 63 Capture the Flag, Calling for Reinforcements and Bootcamp chain checks passed with one existing escort timing quarantine. The separate earlier clean suite was still running.
