@@ -22,6 +22,39 @@ namespace Rasa.Test.Missions.Descent
     [TestClass]
     public class DescentMalRoutesTests
     {
+        internal static Vector3[] KathToFork() =>
+        [
+            new(-256.2f, 672.2f, -296.6f), new(-253.59996f, 672.2f, -297.99997f),
+            new(-247.99997f, 671.2f, -299.99997f), new(-246.39996f, 670.60004f, -300.39996f),
+            new(-245.99997f, 670.2f, -299.59998f), new(-245.99997f, 670.2f, -298.8f),
+            new(-246.79996f, 670.2f, -291.99997f), new(-247.19997f, 670f, -290.8f),
+            new(-267.19995f, 668.2f, -273.59998f), new(-282.8f, 668.2f, -267.99997f),
+            new(-321.59998f, 655f, -213.20001f), new(-323.59998f, 653.2f, -211.20001f),
+            new(-327.19998f, 651.2f, -209.20001f), new(-335.19998f, 648f, -205.20001f),
+            new(-395.2f, 623.2f, -188.40001f), new(-414.8f, 613.8f, -172.4f),
+            new(-418f, 611.60004f, -168.8f), new(-420f, 610.2f, -166.4f),
+            new(-419.6f, 609f, -165.2f), new(-412.8f, 606.4f, -150.8f),
+            new(-411.6f, 606.4f, -150.4f), new(-406.4f, 606.4f, -152.8f),
+            new(-398.4f, 607.60004f, -161.2f), new(-390.8f, 606.8f, -168.8f),
+            new(-386.8f, 606.8f, -170.8f), new(-380.8f, 607.2f, -171.2f),
+            new(-373.59998f, 607.4f, -171.2f), new(-353.59998f, 607.4f, -170f),
+            new(-300.8f, 600.8f, -163.2f), new(-299.59998f, 600.60004f, -163.2f),
+            new(-268.4f, 596.8f, -167f), new(-254.8f, 587.86f, -161f),
+            new(-278f, 579.465f, -125f), new(-306.8f, 518.8f, -10.000024f),
+            new(-307.99997f, 515.60004f, -2.4000244f), new(-308.39996f, 514.2f, 2.3999767f),
+            new(-308.39996f, 511.2f, 9.599976f), new(-306.8f, 489.80002f, 64.400055f),
+            new(-305.99997f, 485f, 72.80005f), new(-277f, 452.3595f, 108f),
+        ];
+
+        internal static Vector3[] ForkToLowerRoad() =>
+        [
+            new(-221.20001f, 416.6f, 74.400055f), new(-132f, 371.16537f, -4f),
+            new(8.399977f, 351.80002f, -50.399975f), new(101f, 353.86972f, -107f),
+            new(182.40007f, 356f, -124.79993f), new(251.59998f, 344.4f, -145.6f),
+            new(252.79997f, 343.4f, -145.2f), new(254.79997f, 342f, -144f),
+            new(256.8f, 338.6f, -137.2f),
+        ];
+
         [TestMethod]
         public void KathAndThe1471SoldiersHaveOverlandWalksToMalDysWithoutWaypointTravel()
         {
@@ -32,36 +65,10 @@ namespace Rasa.Test.Missions.Descent
 
             // The roads meet west of Mal Dys. Traverse the entire shared section
             // through Lower Resonator on foot, including the ridge near 936.
-            Vector3[] cato =
-            [
-                new(-256.2f, 672.2f, -296.6f), new(-253.59996f, 672.2f, -297.99997f),
-                new(-247.99997f, 671.2f, -299.99997f), new(-246.39996f, 670.60004f, -300.39996f),
-                new(-245.99997f, 670.2f, -299.59998f), new(-245.99997f, 670.2f, -298.8f),
-                new(-246.79996f, 670.2f, -291.99997f), new(-247.19997f, 670f, -290.8f),
-                new(-267.19995f, 668.2f, -273.59998f), new(-282.8f, 668.2f, -267.99997f),
-                new(-321.59998f, 655f, -213.20001f), new(-323.59998f, 653.2f, -211.20001f),
-                new(-327.19998f, 651.2f, -209.20001f), new(-335.19998f, 648f, -205.20001f),
-                new(-395.2f, 623.2f, -188.40001f), new(-414.8f, 613.8f, -172.4f),
-                new(-418f, 611.60004f, -168.8f), new(-420f, 610.2f, -166.4f),
-                new(-419.6f, 609f, -165.2f), new(-412.8f, 606.4f, -150.8f),
-                new(-411.6f, 606.4f, -150.4f), new(-406.4f, 606.4f, -152.8f),
-                new(-398.4f, 607.60004f, -161.2f), new(-390.8f, 606.8f, -168.8f),
-                new(-386.8f, 606.8f, -170.8f), new(-380.8f, 607.2f, -171.2f),
-                new(-373.59998f, 607.4f, -171.2f), new(-353.59998f, 607.4f, -170f),
-                new(-300.8f, 600.8f, -163.2f), new(-299.59998f, 600.60004f, -163.2f),
-                new(-268.4f, 596.8f, -167f), new(-254.8f, 587.86f, -161f),
-                new(-278f, 579.465f, -125f), new(-306.8f, 518.8f, -10.000024f),
-                new(-307.99997f, 515.60004f, -2.4000244f), new(-308.39996f, 514.2f, 2.3999767f),
-                new(-308.39996f, 511.2f, 9.599976f), new(-306.8f, 489.80002f, 64.400055f),
-                new(-305.99997f, 485f, 72.80005f), new(-277f, 452.3595f, 108f),
-            ];
+            var cato = KathToFork();
             Vector3[] lower =
             [
-                new(-221.20001f, 416.6f, 74.400055f), new(-132f, 371.16537f, -4f),
-                new(8.399977f, 351.80002f, -50.399975f), new(101f, 353.86972f, -107f),
-                new(182.40007f, 356f, -124.79993f), new(251.59998f, 344.4f, -145.6f),
-                new(252.79997f, 343.4f, -145.2f), new(254.79997f, 342f, -144f),
-                new(256.8f, 338.6f, -137.2f), new(261.19998f, 329.6f, -93.99992f),
+                .. ForkToLowerRoad(), new(261.19998f, 329.6f, -93.99992f),
                 new(266.8f, 331.2f, 2.3999767f), new(266.8f, 331.2f, 7.5999756f),
                 new(263.99997f, 330.6f, 13.999977f), new(233.59998f, 333f, 80.000046f),
                 new(224.54297f, 332.23483f, 119.734375f), new(340f, 331.40222f, 60f),
@@ -110,19 +117,7 @@ namespace Rasa.Test.Missions.Descent
             Assert.IsLessThan(.1f, Vector3.Distance(pad.Position, fromKath[^1]));
             Assert.IsLessThan(1f, Vector3.Distance(SpawnPoolManager.SpreadCentre(map, soldiers), toSoldiers[^1]));
 
-            var pool = map.SpawnPools.Single(p => p.DbId == 531166);
-            var centre = SpawnPoolManager.SpreadCentre(map, pool);
-
-            // Walk this section from its own endpoints. Resampling the whole
-            // approach changes the footfalls on the narrow rise near (45, -133).
-            Vector3[] bend =
-            [
-                new(8.399977f, 351.80002f, -50.399975f), new(44.400047f, 362.6f, -130.8f),
-                new(50, 360, -144), new(55.266712f, 358.16895f, -150.8f),
-                new(80.000046f, 357.4f, -131.2f), new(86.4f, 357.6f, -129.2f),
-                new(131.2f, 357.6f, -124.79993f), new(182.40007f, 356, -124.79993f)
-            ];
-
+            var bend = SouthernBend();
             // Under Bane control the road via 303 passes within mortar detection range.
             // Keep a second approach between the two lines of emplacements.
             Vector3[] crossing =
@@ -135,10 +130,10 @@ namespace Rasa.Test.Missions.Descent
                 fromKath, fromKath.Reverse().ToArray(), toSoldiers, toSoldiers.Reverse().ToArray(),
                 bend, bend.Reverse().ToArray(), crossing, crossing.Reverse().ToArray()
             ]);
-            CheckDetour(tracks[0], tracks[4]);
-            CheckDetour(tracks[1], tracks[5]);
-            var outward = CheckDetour(tracks[2], tracks[5]);
-            var back = CheckDetour(tracks[3], tracks[4]);
+            CheckDetour(map, tracks[0], tracks[4]);
+            CheckDetour(map, tracks[1], tracks[5]);
+            var outward = CheckDetour(map, tracks[2], tracks[5]);
+            var back = CheckDetour(map, tracks[3], tracks[4]);
 
             var defenders = map.SpawnPools.Where(p => p.DbId is 531136 or 531147 or 531148
                 or 592305 or 592306 or 592307 or 592308).ToArray();
@@ -150,8 +145,8 @@ namespace Rasa.Test.Missions.Descent
                 var gap = alternatives.Min(p => Vector2.Distance(new(p.X, p.Z), new(origin.X, origin.Z))) - defender.Radius;
                 Assert.IsTrue(gap >= AshenSpawnReach.Clearance, $"{defender.DbId} clearance {gap} m");
             }
-            CheckDetour(back, tracks[6]);
-            CheckDetour(outward, tracks[7]);
+            CheckDetour(map, back, tracks[6]);
+            CheckDetour(map, outward, tracks[7]);
 
             // The return follows the bend in the same direction as Kath's approach.
             // Check every sample for premature boarding before walking the rooms.
@@ -167,19 +162,31 @@ namespace Rasa.Test.Missions.Descent
             walk(merrick);
             Assert.IsLessThan(1f, Vector3.Distance(merrick, h.Client.Player.Position));
             Assert.IsNull(h.Client.PendingTransfer);
+        }
 
-            List<Vector3> CheckDetour(List<Vector3> road, List<Vector3> bypass)
-            {
-                var leave = road.FindIndex(p => Vector3.Distance(p, bypass[0]) < .3f);
-                var rejoin = road.FindIndex(p => Vector3.Distance(p, bypass[^1]) < .3f);
-                Assert.IsTrue(leave >= 0 && rejoin > leave, "Both ends must connect in walking order");
-                Assert.IsFalse(MovementChecks.ThroughGeometry(map.Cover, road[leave], bypass[0]));
-                Assert.IsFalse(MovementChecks.ThroughGeometry(map.Cover, bypass[^1], road[rejoin]));
-                var walk = road.Take(leave + 1).Concat(bypass).Concat(road.Skip(rejoin)).ToList();
-                var gap = walk.Min(p => Vector2.Distance(new(p.X, p.Z), new(centre.X, centre.Z))) - pool.Radius;
-                Assert.IsTrue(gap >= AshenSpawnReach.Clearance, $"531166 clearance {gap} m");
-                return walk;
-            }
+        // Walk this section from its own endpoints. Resampling the whole
+        // approach changes the footfalls on the narrow rise near (45, -133).
+        internal static Vector3[] SouthernBend() =>
+        [
+            new(8.399977f, 351.80002f, -50.399975f), new(44.400047f, 362.6f, -130.8f),
+            new(50, 360, -144), new(55.266712f, 358.16895f, -150.8f),
+            new(80.000046f, 357.4f, -131.2f), new(86.4f, 357.6f, -129.2f),
+            new(131.2f, 357.6f, -124.79993f), new(182.40007f, 356, -124.79993f)
+        ];
+
+        internal static List<Vector3> CheckDetour(MapChannel map, List<Vector3> road, List<Vector3> bypass)
+        {
+            var leave = road.FindIndex(p => Vector3.Distance(p, bypass[0]) < .3f);
+            var rejoin = road.FindIndex(p => Vector3.Distance(p, bypass[^1]) < .3f);
+            Assert.IsTrue(leave >= 0 && rejoin > leave, "Both ends must connect in walking order");
+            Assert.IsFalse(MovementChecks.ThroughGeometry(map.Cover, road[leave], bypass[0]));
+            Assert.IsFalse(MovementChecks.ThroughGeometry(map.Cover, bypass[^1], road[rejoin]));
+            var walk = road.Take(leave + 1).Concat(bypass).Concat(road.Skip(rejoin)).ToList();
+            var pool = map.SpawnPools.Single(p => p.DbId == 531166);
+            var centre = SpawnPoolManager.SpreadCentre(map, pool);
+            var gap = walk.Min(p => Vector2.Distance(new(p.X, p.Z), new(centre.X, centre.Z))) - pool.Radius;
+            Assert.IsTrue(gap >= AshenSpawnReach.Clearance, $"531166 clearance {gap} m");
+            return walk;
         }
 
         [TestMethod]

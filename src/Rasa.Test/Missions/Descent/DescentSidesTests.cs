@@ -273,7 +273,7 @@ namespace Rasa.Test.Missions.Descent
 
         [TestMethod]
         [DoNotParallelize]
-        public void FirstVisitAtDrillOnlyOffersLocalDiscoveriesAndAnOpenHospital()
+        public void FirstVisitAtDrillAllowsRecoveryAtLowerAndAWalkToDiscoverCato()
         {
             using var h = WildernessRuntimeTestHarness.Create();
             var map = DescentFortVirgilTests.Enter(h);
@@ -285,6 +285,7 @@ namespace Rasa.Test.Missions.Descent
                 var pad = new DynamicObject
                 {
                     Position = row.Position, MapContextId = row.MapContextId, Comment = row.Description,
+                    RuntimeMapChannel = row.MapContextId == 2047 ? map : null,
                     ObjectData = new WaypointInfo(row.Id, false, (WaypointType)row.Type)
                 };
                 if (row.MapContextId == 2047)
@@ -311,6 +312,38 @@ namespace Rasa.Test.Missions.Descent
                 Assert.AreEqual(304U, Hospitals.AvailableTo(player, 2047).Single().TeleporterId);
                 Hospitals.IsOpen = id => id != 306 && id != 304;
                 Assert.AreEqual(210U, Hospitals.AvailableTo(player, 2047).Single().TeleporterId);
+
+                // Only Drill is closed. Recover at Lower without a prior local return pad.
+                Hospitals.IsOpen = id => id != 306;
+                player.State = CharacterState.Dead;
+                PlayerDeath.ReviveMe(h.Client, null);
+                Assert.AreNotEqual(CharacterState.Dead, player.State);
+                var hospital = map.Teleporters[304].Position;
+                Assert.AreEqual(hospital + Vector3.UnitY * GmMapCommands.PadHeight, player.Position);
+
+                // Exit east, then climb the surveyed road via Kath. The shortest
+                // navmesh path cuts across a steep section near (-270, 100).
+                Vector3[] route =
+                [
+                    hospital, new(255.59998f, 331.4f, 15.199978f), new(263.19998f, 330.6f, 14.799976f),
+                    new(263.99997f, 330.6f, 13.999977f), new(266.8f, 331.2f, 7.5999756f),
+                    new(266.8f, 331.2f, 2.3999767f), new(261.19998f, 329.6f, -93.99992f),
+                    .. DescentMalRoutesTests.ForkToLowerRoad().Reverse(),
+                    .. DescentMalRoutesTests.KathToFork().Reverse(),
+                    new(-250.39996f, 671, -304.39996f), CatoToConnectionHub()[0]
+                ];
+                var bend = DescentMalRoutesTests.SouthernBend();
+                var tracks = DescentWalk.CheckLegs(map, [route, route.Reverse().ToArray(), bend.Reverse().ToArray(), bend]);
+                var climb = DescentMalRoutesTests.CheckDetour(map, tracks[0], tracks[2]);
+                DescentMalRoutesTests.CheckDetour(map, tracks[1], tracks[3]);
+                Assert.IsLessThan(1.1f, Vector3.Distance(player.Position, climb[0]));
+                foreach (var sample in climb)
+                    h.MoveTo(sample);
+                Assert.IsLessThan(2f, Vector3.Distance(player.Position, map.Teleporters[361].Position));
+                Assert.IsFalse(player.GainedWaypoints.Any(w => w.WaypointId == 361));
+                h.Objects.PlayerEnterWaypoint(map.Teleporters[361]);
+                Assert.IsTrue(player.GainedWaypoints.Any(w => w.WaypointId == 361));
+                Assert.IsNull(h.Client.PendingTransfer);
             }
             finally
             {

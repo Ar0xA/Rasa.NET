@@ -1102,3 +1102,11 @@ The client reached Merrick with 20 markers after the 108-sample final walk. The 
 **Assisted** No new client run. Set 13b used an available Drill and a seeded Cato discovery.
 
 **Normal** Pending. A player with no return discovery still needs a verified way uphill. The contested departure fix enforces the existing control rules without making a hospital trip part of the mission.
+
+### Set 13d · Recovery at Mal Dys Lower · 28 December 2026
+
+**Automated** The first-visit harness sets the character to dead at Drill with 305 and the off-map 418 known. Hospital 306 is closed. ReviveMe selects 304 and restores the character 1 m above the hospital position. The test checks the floor connection, walks east to the road and takes the southern bend past 531166 toward Kath. It verifies both directions on the client floor and server geometry. At Cato the waypoint worker grants 361 for the first time. No waypoint transfer is requested. The combined Sides, Mal Dys route, Descent mission and hospital discovery checks passed 23/23.
+
+**Assisted** No new client run. Set 13b started with 361 already known.
+
+**Normal** Pending. This recovery applies when Lower is open. It does not verify a climb from Drill itself, survival under fire or a normal playthrough of 1554. Do not require death or .unstuck during the mission.
