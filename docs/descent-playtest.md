@@ -763,3 +763,11 @@ The MySQL test creates and drops its own unique world database. Without the vari
 **Automated checks.** Seven focused checks passed, including a scratch obstruction probe. The client-floor test checks 0.6 m half-width, ramp transitions, server support and server collision both ways. The five-map audit now accepts 1461 via 211 to 361. All 1,027 declared legs passed. The overall audit still fails on the 1772 pool and two walks. The 1554 arrival still lacks a verified route. No new assisted or normal completion.
 
 - [ ] With both waypoints available, walk west from Maddox via X/Z (98.8, 587.8), climb the ramp through (104, 604) and use Antaeus Hollow 211 to Camp Cato 361. Follow the [surveyed bends](descent-research.md#set-11x--maddox-to-shaw--28-december-2026) via (−301.5, −270.9), (−335, −205), (−410, −177), (−380, −171), (−254.8, −161), (−278, −125) and (−304, 20) to Shaw. Check the timer starts at dispatch. Test travel without discovered waypoints separately.
+
+### Set 11y · Choosing Sides 1554 · 28 December 2026
+
+**Automated checks.** Ten focused checks passed on the final batch, including both officer choices through server wormhole selection and reload, the Shaw and Gangus floor tests, and a separate probe reproducing the Pools obstruction. All four Howling Maw walks passed both directions at 0.6 m half-width with ramp, support and server collision checks. The five-map survey passed all 1,031 declared legs with no missing legs. The overall survey still fails on the 1772 pool and two walks. The 1504 proximity risk remains. No assisted or normal playtest ran in this batch.
+
+- [ ] Leave the Refuge with the DNA sample and travel to Fort Virgil. Use wormhole 406 to reach Gangus 346. Verify both markers and walk to Sherk on one character.
+- [ ] On another character walk from 346 to 213, travel to discovered 252 and enter the bunker to talk to Welling. Verify inventory, the exclusive choice and the single radio reward. Check travel without discovered waypoints separately.
+- [ ] If arriving from Pools instead, check the pull near link 71 and find a safe route past X/Z (739.4, 595.5). The wormhole route does not cover this arrival.

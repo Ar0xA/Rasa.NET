@@ -801,3 +801,18 @@ A fresh world and an independent world stopped at 20271224000200_Abyss_recharger
 The five-map search tried 211 to 187 and hit a 56° slope. Reused the [Camp Cato survey](#inferno-route-and-abandonment-checks) from waypoint 361 and followed the lower road to Shaw. The new route uses the same corners in both directions. The bend at X/Z (−254.8, −161) passed both ways with ramp checks. At Antaeus Hollow the navmesh corner (98.8, 588) produced a knee obstruction near (102.1, 587.9). Moving the bend to (98.8, 587.8) cleared it. Restoring the original corner in a separate probe reproduced the obstruction.
 
 The 209 outbound samples from Maddox and 1,646 from Camp Cato cover about 107 m and 877 m respectively. Checked all six creature slots on map 2047 against 03900. The nearest of 69 faction-zero pool centres was 531158 at 260.34 m on the first walk and 592293 at 170.33 m on the second. Subtracting each pool radius still left over 100 m in 3D at every sample. Patrols, contested waypoints and normal combat need client checks. These are survey points only. No NPC, mission or map data changed.
+
+### Set 11y · Choosing Sides arrival · 28 December 2026
+
+The 03900 World has no direct map link from 2156 or 2047 to 2051. Both the generic route audit and the earlier harness selected the first link into 2051. Link 71 starts in Pools (1763), arriving at (1148.75, 247.5, 887.25). Its direct navmesh path to Sherk still fails the client floor at X/Z (739.4, 595.5). The hostile draw from 540170 near that arrival remains a separate risk.
+
+The teleporter rows, wormhole locks, Wormholes.IsOpen and DynamicObjectManager.SelectWormhole establish an available route from Fort Virgil 406 to Gangus Outpost 346 without prior discovery of 346. The server transfers to the destination position plus one metre vertically. The mission tests now register both world pads in the harness, select 346, verify the pending transfer coordinate and finish map loading before checking the sample on reload. The five-map survey uses 346 as the explicit 1554 arrival on 2051 and removes the old exception for 540170 on that itinerary. This does not certify link 71 or establish which route retail players took.
+
+| Walk | Forward samples | Length |
+| --- | ---: | ---: |
+| 346 to Sherk | 248 | 123.4 m |
+| 346 to 213 | 286 | 142.7 m |
+| 213 to Sherk | 101 | 49.8 m |
+| 252 to Welling | 140 | 69.8 m |
+
+Checked all six creature slots against 85 faction-zero pools. The closest centre in 3D was 531185 at 148.3 m on the Welling walk. Subtracting pool radii left over 100 m at each sample. Patrols and actual pulls remain untested. No new estimates or changes to world data.

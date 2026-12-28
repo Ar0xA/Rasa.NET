@@ -1,18 +1,12 @@
-using System.Collections.Generic;
-using System.IO;
 using System.Linq;
 using System.Numerics;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
-using Rasa.ClientData;
 using Rasa.Data;
 using Rasa.Managers;
-using Rasa.Navigation;
-using Rasa.Test.Missions.Ashen;
 using Rasa.Test.Missions.Wilderness;
 using static Rasa.Test.Missions.Marshes.MarshesFalconHoldTests;
 using static Rasa.Test.Missions.Marshes.MarshesPaludosTests;
 using E = Rasa.Test.Missions.Marshes.MarshesEscortsTests;
-using F = Rasa.Test.Missions.Marshes.MarshesClientFloorTests;
 using W = Rasa.Test.Missions.Wilderness.WildernessRanjaGorgeTests;
 
 namespace Rasa.Test.Missions.Descent
@@ -51,16 +45,8 @@ namespace Rasa.Test.Missions.Descent
         [DoNotParallelize]
         public void MaddoxToShawViaDiscoveredWaypointsHasClearApproaches()
         {
-            const string zone = "adv_foreas_valverde_descent";
-            using var meshes = new MeshLibrary(F.ClientData(), F.MeshCsv());
-            var geometry = MapGeometry.Load(Path.Combine(F.ClientData(), "maps", zone), meshes, 1);
             using var h = WildernessRuntimeTestHarness.Create();
             var map = DescentFortVirgilTests.Enter(h);
-            var files = NavMeshManager.LoadFiles(Path.Combine(F.RepositoryRoot(), "navmesh"), zone);
-            Assert.IsNotNull(files.Cover, files.CoverError);
-            Assert.IsNotNull(files.NavMesh, files.NavMeshError);
-            map.Cover = files.Cover;
-            map.NavMesh = files.NavMesh;
 
             var approach = MaddoxToAntaeus();
             var descent = CatoToShaw();
@@ -73,18 +59,7 @@ namespace Rasa.Test.Missions.Descent
                 Assert.IsLessThan(1f, Vector3.Distance(pad.Position, point));
             }
 
-            foreach (var leg in new[] { approach, descent, approach.Reverse().ToArray(), descent.Reverse().ToArray() })
-            {
-                var samples = new List<Vector3>();
-                var error = AshenFixBTests.ClientFloorLine(geometry, leg, leg[^1], halfWidth: .6f, track: samples, rampFoot: true);
-                Assert.IsNull(error, $"{leg[0]} to {leg[^1]}: {error}");
-                for (var i = 1; i < samples.Count; i++)
-                {
-                    Assert.IsTrue(MovementChecks.IsSupported(map, samples[i]), $"No support at {samples[i]}");
-                    Assert.IsFalse(MovementChecks.ThroughGeometry(map.Cover, samples[i - 1], samples[i]),
-                        $"Server collision from {samples[i - 1]} to {samples[i]}");
-                }
-            }
+            DescentWalk.CheckBothWays(map, approach, descent);
         }
 
         [TestMethod]
