@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
@@ -42,25 +43,45 @@ namespace Rasa.Test.Missions.Descent
 
         [TestMethod]
         [DoNotParallelize]
-        public void WildernessLinkTenLeadsToTheDivideWormholeWithoutAnotherTransfer()
+        public void TwinPillarsThroughDivideOffersTheRosterOnFirstDescentArrival()
         {
             using var h = WildernessRuntimeTestHarness.Create();
             var divide = PlateauInstanceMaps.LoadMap(h, 1148);
-            var links = h.World.MapLinkEntries.Where(l => l.Id == 10 || l.MapContextId == 1148)
+            var descent = LoadDescentWormhole(h, divide);
+            var links = h.World.MapLinkEntries.Where(l => l.MapContextId == 1220 || l.MapContextId == 1148)
                 .ToArray().Select(MapLink.FromEntry).ToDictionary(l => l.Id);
             h.Maps.MapLinks = () => links.Values;
             foreach (var link in links.Values)
                 CellManager.Instance.AddToWorld(h.Maps.MapChannelArray[link.MapContextId], link);
 
             var client = h.Client;
-            h.MoveTo(links[10].Position);
-            MapLinkManager.Instance.Worker(client.Player.MapChannel);
+            var pillars = h.World.TeleporterEntries.Single(t => t.Id == 51 && t.MapContextId == 1220).Position;
+            var approach = h.Map.NavMesh.FindPath(pillars, links[10].Position, out var reachesGate).Prepend(pillars).ToArray();
+            Assert.IsTrue(reachesGate);
+            // Skirt the sill and the two sides of the base exit before descending to the road.
+            for (int i = 0; i < approach.Length; i++)
+            {
+                var point = approach[i];
+                if (point.X is > -110 and < -107) approach[i].Z -= 6;
+                if (point.X is > -34 and < -29) approach[i].Z -= 4;
+                if (point.X is > -15 and < -11) approach[i].Z += 6;
+                if (point.X is > 31 and < 36) approach[i].Z += 2;
+            }
+            foreach (var sample in CheckApproach(h, h.Map, approach))
+            {
+                h.MoveTo(sample);
+                MapLinkManager.Instance.Worker(h.Map);
+                if (MapLinkManager.Contains(links[10], sample))
+                    break;
+                Assert.IsNull(client.PendingTransfer, $"Unexpected Wilderness transfer at {sample}");
+            }
             Assert.IsNotNull(client.PendingTransfer);
+            Assert.AreEqual(links[10].DestPosition, client.PendingTransfer.DestinationPosition);
             h.Maps.MapLoaded(client);
             Assert.AreSame(divide, client.Player.MapChannel);
             Assert.IsTrue(client.Player.InsideMapLinks.Contains(1));
             var start = client.Player.Position;
-            var target = h.World.TeleporterEntries.Single(t => t.Id == 343 && t.MapContextId == 1148).Position;
+            var target = divide.Teleporters[343].Position;
             var route = divide.NavMesh.FindPath(start, target, out var complete).Prepend(start).ToArray();
             Assert.IsTrue(complete);
 
@@ -73,9 +94,22 @@ namespace Rasa.Test.Missions.Descent
                     route[i].Z -= 4;
             }
 
-            var track = DescentWalk.CheckLegs(divide, [route]).Single();
+            foreach (var sample in CheckApproach(h, divide, route))
+            {
+                h.MoveTo(sample);
+                MapLinkManager.Instance.Worker(divide);
+                Assert.IsNull(client.PendingTransfer, $"Unexpected transfer at {sample}");
+            }
+            Assert.IsEmpty(client.Player.InsideMapLinks);
+            Assert.IsLessThan(2f, Vector3.Distance(client.Player.Position, target));
+            TakeFirstTrip(h, descent);
+        }
+
+        private static List<Vector3> CheckApproach(WildernessRuntimeTestHarness h, MapChannel map, Vector3[] route)
+        {
+            var track = DescentWalk.CheckLegs(map, [route]).Single();
             var enemies = h.World.CreatureEntries.Where(c => c.Faction == 0).Select(c => c.Id).ToHashSet();
-            var hostile = h.World.SpawnPoolEntries.Where(p => p.MapContextId == 1148).ToArray()
+            var hostile = h.World.SpawnPoolEntries.Where(p => p.MapContextId == map.MapInfo.MapContextId).ToArray()
                 .Where(p => new[] { p.Creature1Id, p.Creature2Id, p.Creature3Id, p.Creature4Id,
                     p.Creature5Id, p.Creature6Id }.Any(enemies.Contains)).ToArray();
             Assert.IsNotEmpty(hostile);
@@ -85,15 +119,7 @@ namespace Rasa.Test.Missions.Descent
                 var gap = track.Min(v => Vector2.Distance(new Vector2(v.X, v.Z), center)) - pool.Radius;
                 Assert.IsTrue(gap >= 20 + BehaviorManager.WanderZoneFallbackRadius, $"Hostile pool {pool.Id} within {gap} m");
             }
-
-            foreach (var sample in track)
-            {
-                h.MoveTo(sample);
-                MapLinkManager.Instance.Worker(divide);
-                Assert.IsNull(client.PendingTransfer, $"Unexpected transfer at {sample}");
-            }
-            Assert.IsEmpty(client.Player.InsideMapLinks);
-            Assert.IsLessThan(2f, Vector3.Distance(client.Player.Position, target));
+            return track;
         }
 
         [TestMethod]
@@ -102,23 +128,35 @@ namespace Rasa.Test.Missions.Descent
         {
             using var h = WildernessRuntimeTestHarness.Create();
             var divide = PlateauInstanceMaps.LoadMap(h, 1148);
-            var descent = PlateauInstanceMaps.LoadMap(h, 2047);
-            DescentSidesTests.LoadWormholes(h, (divide, 343), (descent, 406));
-            var client = h.Client;
             var start = h.World.TeleporterEntries.Single(t => t.Id == 249 && t.MapContextId == 1148).Position;
             EnterAt(h, divide, start);
+            var descent = LoadDescentWormhole(h, divide);
             var source = divide.Teleporters[343].Position;
             var path = divide.NavMesh.FindPath(start, source, out var complete);
             Assert.IsTrue(complete);
             var track = DescentWalk.CheckLegs(divide, [path.Prepend(start).ToArray()]).Single();
+            h.Objects.SelectWaypoint(h.Client, new SelectWaypointPacket { MapInstanceId = 2047, WaypointId = 406 });
+            Assert.IsNull(h.Client.PendingTransfer, "Too far from 343 at the dropship");
+            foreach (var point in track)
+                h.MoveTo(point);
+            TakeFirstTrip(h, descent);
+        }
+
+        private static MapChannel LoadDescentWormhole(WildernessRuntimeTestHarness h, MapChannel divide)
+        {
+            var descent = PlateauInstanceMaps.LoadMap(h, 2047);
+            DescentSidesTests.LoadWormholes(h, (divide, 343), (descent, 406));
+            return descent;
+        }
+
+        private static void TakeFirstTrip(WildernessRuntimeTestHarness h, MapChannel descent)
+        {
+            var client = h.Client;
+            var source = client.Player.MapChannel.Teleporters[343].Position;
             Assert.IsFalse(h.Objects.Wormholes.IsOpen(client.Player, 343, 348), "Arieki still locked");
             var destinations = h.World.TeleporterEntries.Where(t => t.MapContextId == 2047).Select(t => t.Id).ToArray();
             Assert.IsFalse(client.Player.GainedWaypoints.Any(w => destinations.Contains(w.WaypointId)));
             var select = new SelectWaypointPacket { MapInstanceId = 2047, WaypointId = 406 };
-            h.Objects.SelectWaypoint(client, select);
-            Assert.IsNull(client.PendingTransfer, "Too far from 343 at the dropship");
-            foreach (var point in track)
-                h.MoveTo(point);
             Assert.IsLessThan(2f, Vector3.Distance(client.Player.Position, source));
             var window = h.Objects.CreateListOfWormholes(client, 343);
             Assert.AreEqual(406U, window[2047].Waypoints.Single().WaypointId);

@@ -1179,3 +1179,11 @@ The client reached Merrick with 20 markers after the 108-sample final walk. The 
 **Normal** All 39 checks remain open. No assisted or normal client run. For 1468 and 1505 still verify client visuals, survival and kill credit during an ordinary fight. The harness moves the shooter and supplies the lethal step.
 
 **Regression status** The older full run on 4b0a8608 recorded 9,275 passes, five skips and ten failures. One failure came from using a temporary SDK pin of 10.0.403. A separate clean build of Set 13l with the committed SDK 10.0.404 passed the 17 targeted checks including SDK compatibility. All ten previously failing tests also passed when rerun by name and matched against the original report. The full rerun on Set 13l sources is still running with binaries built using 10.0.403.
+
+### Set 13m · Twin Pillars to the roster · 28 December 2026
+
+**Automated** All 20 Fort Virgil, wormhole and first-selection cases passed on SDK 10.0.404. Starting at waypoint 51, the harness walked through link 10 and took 343 → 406 without a prior Descent discovery. No 1496 call preceded arrival. After the harness supplied the deferred arrival flag, loading Descent delivered one optional call and acceptance succeeded.
+
+**Private protocol setup** The initial console registration attempt left no user and login failed. Registration through the private account endpoint succeeded. The bot created one new character and received 1990 in Bootcamp. After shutdown and restart with registration disabled, the same character received 1990 again. Both sessions reported GM commands off. No GM commands, edited saves or mission grants were used.
+
+**Normal** All 39 Descent checks remain open. The new character has yet to accept 1990. No assisted Descent client run this batch.
