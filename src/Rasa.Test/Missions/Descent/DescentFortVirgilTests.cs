@@ -4,6 +4,7 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Rasa.Data;
 using Rasa.Game;
 using Rasa.Managers;
+using Rasa.Packets.MapChannel.Client;
 using Rasa.Packets.Mission.Server;
 using Rasa.Structures;
 using Rasa.Test.Missions.Ashen;
@@ -35,6 +36,66 @@ namespace Rasa.Test.Missions.Descent
             CellManager.Instance.AddToWorld(client);
             h.Drain();
             return map;
+        }
+
+        [TestMethod]
+        [DoNotParallelize]
+        public void RosterCallsOnceAfterGangusArrivalAndRetriesAnUnansweredCallOnReentry()
+        {
+            using var h = WildernessRuntimeTestHarness.Create();
+            var map = Enter(h);
+            var client = h.Client;
+            var maw = DescentSidesTests.TakeGangusWormhole(h);
+            Assert.AreSame(maw, client.Player.MapChannel);
+            void CheckCalls(int count)
+            {
+                var calls = h.Drain().OfType<DispenseRadioMissionPacket>().Where(p => p.MissionId == 1496).ToArray();
+                Assert.HasCount(count, calls);
+                Assert.IsFalse(calls.Any(p => p.ForceDialog));
+            }
+
+            h.Manager.OfferArrivalMissions(client);
+            CheckCalls(0);
+            h.Objects.SelectWaypoint(client, new SelectWaypointPacket { MapInstanceId = 2047, WaypointId = 406 });
+            Assert.IsNotNull(client.PendingTransfer);
+            // The harness omits AssignPlayer. Supply the deferred arrival it would
+            // schedule during a transfer, then let MapLoaded finish the arrival.
+            client.MissionArrivalPending = true;
+            ManifestationManager.Instance.FinishArrival(client);
+            Assert.IsTrue(client.MissionArrivalPending);
+            CheckCalls(0);
+            h.Maps.MapLoaded(client);
+            Assert.AreSame(map, client.Player.MapChannel);
+            Assert.IsFalse(client.MissionArrivalPending);
+            CheckCalls(1);
+            ManifestationManager.Instance.FinishArrival(client);
+            CheckCalls(0);
+
+            Rasa.Structures.Char.CharacterMissionOfferEntry Pending()
+            {
+                using var unit = h.CreateChar();
+                return unit.MissionOffers.Read(client.Player.Id, 1496);
+            }
+            var original = Pending();
+            h.UtcNow = h.UtcNow.AddMinutes(1);
+            // Closing the radio window sends no acceptance. Walking within the
+            // circle or leaving it must not retrigger the offer.
+            var inside = Wormhole + new Vector3(0, 0, 14);
+            var outside = Wormhole + new Vector3(0, 0, 16);
+            client.MissionAreaService.RecordAcceptedMovement(client, client.Player.Position, inside);
+            client.MissionAreaService.RecordAcceptedMovement(client, inside, outside);
+            CheckCalls(0);
+            client.MissionAreaService.RecordAcceptedMovement(client, outside, inside);
+            CheckCalls(1);
+            var reminder = Pending();
+            Assert.AreEqual(original.OfferId, reminder.OfferId);
+            Assert.AreEqual(original.SourceKey, reminder.SourceKey);
+            Assert.AreEqual(original.Version, reminder.Version);
+            Assert.AreEqual(original.ExpiresAtUtc, reminder.ExpiresAtUtc);
+            Assert.IsTrue(h.Manager.TryAcceptRadioMission(client, 1496));
+            h.Drain();
+            h.Manager.OfferArrivalMissions(client);
+            CheckCalls(0);
         }
 
         [TestMethod]

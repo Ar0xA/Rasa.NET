@@ -188,7 +188,8 @@ SQLite upgrade, rollback and reapplication matched 28 tables with 18, 16 and 18 
 
 ## Set 5c · Normal play, Operation Wolves Den
 
-- [ ] Return the armor on one character and report the note on another. After the Seismic payout check for exactly one immediate radio offer, 1550 → 1489 or 1488 → 1490 respectively. Check the marker and ten-minute timer on acceptance.
+- [ ] 1489. Return the armor and finish 1550. Verify exactly one immediate call for 1489. Leave the call unanswered and enter the tunnel area. Verify the reminder, marker and ten-minute timer on acceptance.
+- [ ] 1490. On another character report only the note and finish 1488. Verify exactly one immediate call for 1490. Repeat the tunnel check and verify the timer on acceptance.
 - [ ] Relog during the timer. Let it expire, return to the tunnel entrance and retry. Also check abandonment and re-entry to Descent. Confirm no duplicate while active or after completion.
 - [ ] Time the run from each final keyboard to Karloff at (121, 258, 463) under friendly and contested control. Record combat near (-20, 241, 145). Talk before expiry and wait beyond the deadline before claiming.
 - [ ] Check the four armor previews, full bag handling and a single payout. Check the extra fixed rifle on 1489 only. The branch mapping and rifle template are estimates.
@@ -214,7 +215,7 @@ Follow-up after assisted runs. Both paths now assert that an omitted selection l
 
 ## Set 6a · Normal play, Beacon in the Night
 
-- [ ] Find Field Sergeant Tick near Crowley at (124, 382.6, 588.1). Check visibility, offer, decline and reoffer at levels 45 and 46. Verify the four weapon previews.
+- [ ] 1467. Find Field Sergeant Tick near Crowley at (124, 382.6, 588.1). Check visibility, offer, decline and reoffer at levels 45 and 46. Verify the four weapon previews.
 - [ ] Choose a different first switch on each run. Try Virgil's west approach (-573.07, 715.13, 83.07), Mal Dys Upper (544, 470.15, 302.7), Lower (259.2, 333.1, 54.4) and Drill (105.6, 240.75, 208). Check the marker, label, activation prompt, collision, proximity to the capture point and line of sight. Compare AFS and Bane control.
 - [ ] Activate one switch, relog and check the remaining markers and switches. Check that another player can still use their own switch and control ownership stays unchanged. Abandon and retry.
 - [ ] Return to Tick. Test a full inventory, retry and confirm one selected weapon, 140000 XP and 7050 credits. Check whether the cryogenic grenade launcher matches the intended RPG.
@@ -237,7 +238,7 @@ The final Virgil's position passed after the intermediate position failed the re
 
 ## Set 6b · Normal play, Drill Instructors
 
-- [ ] Find Captain Maddox near Crowley at (132,382.6,588.1). Check offer and decline at levels 45 and 46. Verify all four module previews and kill markers.
+- [ ] 1468. Find Captain Maddox near Crowley at (132,382.6,588.1). Check offer and decline at levels 45 and 46. Verify all four module previews and kill markers.
 - [ ] Find Vaasti northwest of Drill, Maalev at Upper, Kai Zul south of Lower and Gissa on the approach to Virgil's. Compare the [estimated positions](descent-research.md#1468-implementation--20271227001400_descent_drill) with the compass, actual paths and marker radii. Watch Maalev complete a loop.
 - [ ] Approach each from the associated waypoint under AFS and Bane ownership. Check access from the Lower hospital and whether nearby garrisons interfere. Expect additional combat near (-505,715,162) on the way from 299 to Gissa.
 - [ ] Kill a regular Hunter, a technician and a summoned pet. Check no named credit. Repeat a named kill and relog halfway. Check all four names independently, abandon and retry, then verify one payout and the selected module with room and with a full bag.
@@ -254,7 +255,7 @@ The client order and reverse order both passed. The cases start with opposite ow
 
 ## Set 6c · Normal play, Destroying Dystopia
 
-- [ ] Check Specialist Crowley at Antaeus Hollow before 1470 and after each branch. Verify the offer, decline and reoffer, objective label and four reward previews.
+- [ ] 1563. Check Specialist Crowley at Antaeus Hollow before 1470 and after each branch. Verify the offer, decline and reoffer, objective label and four reward previews.
 - [ ] Visit Mal Dys from waypoint 301. Check three patrols near (585,483,414), (648,487,460) and (578,495,514). Watch each complete a loop. Check the armor, name, movement and difficulty of the Kael under both ownership states. Repeat the approach during 1467 and 1468.
 - [ ] Check a Thrax Soldier gives no credit. Kill seven Guards, relog and check the count. Test abandonment separately. Time refills, record any competition for kills and confirm completion only on kill 15.
 - [ ] Return to Crowley with a full bag, free space and retry. Confirm a single payout and the selected reward. Record XP and credit balance changes.
@@ -294,7 +295,7 @@ See the [floor survey](descent-research.md#inferno-route-and-abandonment-checks)
 
 ## Set 7a · Normal play, Raging Inferno
 
-- [ ] Accept 1461 from Captain Maddox at Antaeus Hollow. Record the route to Shaw at (-170, -113) in X/Z. The [Camp Cato bends](descent-research.md#inferno-route-and-abandonment-checks) cover the lower approach.
+- [ ] 1461. Accept from Captain Maddox at Antaeus Hollow. Record the route to Shaw at (-170, -113) in X/Z. The [Camp Cato bends](descent-research.md#inferno-route-and-abandonment-checks) cover the lower approach.
 - [ ] Speak with Shaw. Verify the ten-minute timer starts here and expires cleanly on a separate attempt. Check that the two placeholder objectives stay hidden and two reinforcements follow. Test a second player taking the same route, abandoning and retrying. Check for stragglers and duplicate soldiers after relogging.
 - [ ] Reach Richardson at (27, -299) before entering the door. Check that both followers disappear and one reward is paid. Test sprinting ahead separately.
 
@@ -316,7 +317,7 @@ The final targeted run passed 81 checks without skips. The additional route prob
 
 ## Set 7b · Normal play, Inferno at the Outpost
 
-- [ ] Accept 1528 from Richardson outside the gate. Check that the entrance marker appears on Descent. Enter with a squad and confirm the objective changes on arrival.
+- [ ] 1528. Accept from Richardson outside the gate. Check that the entrance marker appears on Descent. Enter with a squad and confirm the objective changes on arrival.
 - [ ] Check that Kayle's marker appears only inside. Walk ten metres into the hall and talk to Kayle. Verify the four supplies, credits and XP, then check exit and reentry.
 
 ### Set 7b · Assisted play
@@ -502,7 +503,7 @@ The first automated approach from Hatch reached the exit cylinder and transferre
 
 ### Normal play pending
 
-- [ ] 1556. Once enabled, verify two squad members can progress separately. Kill a soldier and watch for a replacement after 30 seconds. Try taking cover while another player is planting charges. Verify the last person taking cover ends the fight. Return through the tunnels after the blasts and re-enter the copy. Check 1552 and 1557 with a squad member doing 1556.
+- [ ] 1556. Verify two squad members can progress separately. Kill a soldier and watch for a replacement after 30 seconds. Try taking cover while another player is planting charges. Verify the last person taking cover ends the fight. Return through the tunnels after the blasts and re-enter the copy. Check 1552 and 1557 with a squad member doing 1556.
 
 ### Automated verification only
 
@@ -541,6 +542,8 @@ SQLite upgrade from 02800, rollback and reapply matched 30 tracked tables and re
 The five-map readiness and regression run passed 122 checks. Three focused migration and squad checks passed after the fixture fix. Existing route gaps for 1461 and 1554 and the proximity risk for 1504 remain. A separate grid survey reached (290, 201.56, -183) from the medic using individually checked segments in both directions. Check the interaction spot and sight lines before choosing a new Bowers location. MySQL execution and the full suite remain pending.
 
 ## Set 11b · Il Spiritu Sanctus Grotto · World 03000
+
+- [ ] 1770. Accept from Ford, reach the entrance on foot and verify the marker changes on entry. Follow the medic route to Bowers and verify one payout. In a separate attempt let the ten-minute search expire and check the retry.
 
 **Automated checks.** All 58 final targeted checks passed without skips, including five-map readiness. An earlier build saved the deadline but failed to expire the search and projected the exterior marker inside the Grotto. Giving the mission a scene on 1823 with an explicit exterior marker on 2047 corrected both. The tests pin the marker change, an untimed eleven-minute wait before entry, an active search at 599.999 seconds and failure at 600 seconds with no rewards. Death, revival, exit, re-entry and reload preserve the original deadline. A squadmate without the assignment gets no credit. Finding Bowers stops the clock. A failed debrief and retry pay once.
 
@@ -692,7 +695,7 @@ Both directions of the inner approach from (201,172.09,−284) to the shrine app
 
 ### Set 11r · 1772 The Secret of Sanctus Grotto · 28 December 2026
 
-- [ ] Normal play through Bowers, the hidden path, temple and rear exit. Confirm markers, puzzle, all three enemies, prior Function ownership, wipe recovery and single payout.
+- [ ] 1772. Play through Bowers, the hidden path, temple and rear exit. Confirm markers, puzzle, all three enemies, prior Function ownership, wipe recovery and single payout.
 - Assisted play remains pending. Earlier assisted 1771 and 1773 results do not cover 1772.
 
 **Automated only.** On isolated SQLite 03800 the harness moved in 1 m increments across area boundaries and repositioned between them. It supplied 1771 history and puzzle inputs directly. Both closed gates withheld credit. Killing the Elder first left both guards required. Function shrine use advanced the objective. Abandon and reaccept after clear recognized both existing facts. All four choices passed failed-save recovery, payout, reload and duplicate rejection. The mission now references 820054 as a public spawn. The 11q squad timer result is superseded. With one guard alive the group stayed depleted. After the last death it remained empty at 119,999 ms and refilled at 120,000 ms.
@@ -1110,3 +1113,11 @@ The client reached Merrick with 20 markers after the 108-sample final walk. The 
 **Assisted** No new client run. Set 13b started with 361 already known.
 
 **Normal** Pending. This recovery applies when Lower is open. It does not verify a climb from Drill itself, survival under fire or a normal playthrough of 1554. Do not require death or .unstuck during the mission.
+
+### Set 13e · Arrival and tunnel radio reminders · 28 December 2026
+
+**Automated** The 1496 regression test uses the Gangus wormhole round trip. The harness omits AssignPlayer, so the test sets its deferred arrival flag during transfer. It checks silence in Howling Maw and during loading, one optional call on Descent arrival, silence while walking inside or leaving the circle, and one reminder on reentry a minute later. It compares the offer ID, source, version and expiry before acceptance and checks silence while active. Both Wolves paths verify the correct branch and reward preview at the tunnel after payout and after a fresh arrival. All 169 focused radio, Descent and Marshes checks passed without skips.
+
+**Assisted** No new client run. The old 1496 client observation remains separate from the pending-offer regression.
+
+**Normal** All 39 enabled IDs now have one numbered checklist entry each, cross-checked against the mission cross-reference and World 04000. All remain open. The private real-client database has five GM accounts and the helper enables invisibility and immunity on login. The prior character also has altered equipment. The other inspected Descent snapshots likewise contain GM accounts. No ordinary first-arrival save was established. Check both ignoring and declining the icon on a clean profile. Verify only one usable reminder, acceptance, the full route and one payout.

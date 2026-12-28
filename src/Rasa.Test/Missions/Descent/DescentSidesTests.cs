@@ -64,7 +64,7 @@ namespace Rasa.Test.Missions.Descent
             new(-1124.4f, 237.09384f, -671.4f),
         ];
 
-        private static MapChannel TakeGangusWormhole(WildernessRuntimeTestHarness h)
+        internal static MapChannel TakeGangusWormhole(WildernessRuntimeTestHarness h)
         {
             var descent = h.Client.Player.MapChannel;
             Assert.AreEqual(2047U, descent.MapInfo.MapContextId);

@@ -89,6 +89,22 @@ namespace Rasa.Game.Missions
                 MatchesPredecessor(Snapshot(existing), unit))
             {
                 var duplicate = Snapshot(existing);
+                // Dismissing a radio call sends no cancellation. An authored area
+                // reminder can redisplay an arrival or follow-up call without replacing
+                // its authorization, changing its source or extending its lifetime.
+                if (!forceDialog && source.Kind == MissionOfferSourceKind.ServerEvent &&
+                    source.Key.StartsWith("area.enter:", StringComparison.Ordinal) &&
+                    duplicate.Source.Kind == MissionOfferSourceKind.ServerEvent &&
+                    (duplicate.Source.Key == MissionOfferSourceDefinition.MapArrivalKey ||
+                     MissionOfferSourceDefinition.TryParseMissionRewarded(duplicate.Source.Key, out _)))
+                {
+                    RegisterCreationGuard(client, definition, duplicate, unit);
+                    return () =>
+                    {
+                        if (duplicate.Session.IsCurrent(client))
+                            _missions.PublishRadioOffer(client, definition, forceDialog: false);
+                    };
+                }
                 if (duplicate.Source != source)
                     throw new GameplayRejectionException("A different offer already occupies this mission's pending slot.");
                 RegisterCreationGuard(client, definition, duplicate, unit);

@@ -166,10 +166,14 @@ namespace Rasa.Test.Missions.Descent
                     preview.FixedReward.FixedItems.Select(item => item.ItemTemplateId).ToArray());
             }
             CheckPreview(offer);
+            EnterTunnel();
+            CheckPreview(h.Drain().OfType<DispenseRadioMissionPacket>().Single(p => p.MissionId == id || p.MissionId == other));
             h.Client.InvalidateMissionSession();
             W.Reload(h);
             h.Drain();
             h.Manager.OfferArrivalMissions(h.Client);
+            CheckPreview(h.Drain().OfType<DispenseRadioMissionPacket>().Single(p => p.MissionId == id || p.MissionId == other));
+            EnterTunnel();
             CheckPreview(h.Drain().OfType<DispenseRadioMissionPacket>().Single(p => p.MissionId == id || p.MissionId == other));
             Assert.IsFalse(h.Manager.TryAcceptRadioMission(h.Client, other));
             Assert.IsTrue(h.Manager.TryAcceptRadioMission(h.Client, id));
