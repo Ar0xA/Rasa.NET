@@ -268,6 +268,64 @@ namespace Rasa.Test.Missions.Descent
         }
 
         [TestMethod]
+        [DataRow(false)]
+        [DataRow(true)]
+        public void AcceptingAfterClearingTheChamberUsesOnlyTheCurrentClear(bool respawnBeforeAccept)
+        {
+            using var h = WildernessRuntimeTestHarness.Create();
+            DescentFortVirgilTests.Enter(h);
+            PlateauInstanceMaps.LoadMap(h, 1823);
+            var copy = PlateauInstanceMaps.ThroughTheDoor(h, 1823);
+            var player = h.Client.Player;
+            player.MissionHistory[1771] = MissionState.Completed;
+            GrottoTemple.CatchUp(copy);
+            foreach (var piece in GrottoTemple.Solution)
+                copy.Temple.Press(piece.SignClass, player.EntityId);
+
+            Creature[] Defenders() => Alive(copy).Where(c => c.SpawnPool?.DbId == 820054).ToArray();
+            void Clear()
+            {
+                h.MoveTo(new(232, 171, -284));
+                var group = Defenders();
+                Assert.HasCount(3, group);
+                foreach (var creature in group)
+                    AshenScavengerTests.KillForGood(h, copy, creature);
+                SpawnPoolManager.Instance.SpawnPoolWorker(copy, 1000);
+                Assert.IsEmpty(Defenders());
+            }
+
+            h.MoveTo(new(232, 171, -284));
+            SpawnPoolManager.Instance.SpawnPoolWorker(copy, 1000);
+            Clear();
+            Assert.IsFalse(player.Missions.ContainsKey(Mission));
+            if (respawnBeforeAccept)
+            {
+                SpawnPoolManager.Instance.SpawnPoolWorker(copy, 120000);
+                Assert.HasCount(3, Defenders());
+            }
+
+            Accept(h, Npc(copy, 510194), Mission);
+            var objectives = player.Missions[Mission].Objectives;
+            void Enter(uint id, Vector3 at, int steps)
+            {
+                Assert.AreEqual(MissionObjectiveState.Incomplete, objectives[id].State);
+                CrossArea(h.Client, h.MoveTo, at, steps);
+            }
+            Enter(1, new(-21, 184, -48), 12);
+            Enter(3, new(30, 176, -286), 24);
+            Enter(2, new(100, 167, -286), 16);
+            Enter(4, new(198, 172, -286), 10);
+            if (respawnBeforeAccept)
+            {
+                Assert.AreEqual(MissionObjectiveState.Incomplete, objectives[5].State);
+                Clear();
+            }
+            Assert.AreEqual(MissionObjectiveState.Completed, objectives[5].State);
+            Assert.AreEqual(MissionObjectiveState.Incomplete, objectives[8].State);
+            Assert.IsFalse(player.Logos.Contains(402));
+        }
+
+        [TestMethod]
         [DataRow(0)]
         [DataRow(1)]
         [DataRow(2)]

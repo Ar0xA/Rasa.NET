@@ -894,3 +894,9 @@ A first assisted protocol run saw all three defender IDs again after killing the
 The regression follows pool 820054 across both returns with objective 5 active. It checks the same two living entity IDs, the open cavern and the reprogrammed stalkers on the first return. After closing the empty copy and reloading the character, the replacement retains the journal, resets the puzzle and requires another solve before the three defenders appear. All ten DescentSecretTests passed. No changes to mission data, estimates or server defaults.
 
 The repeat run confirmed initial state 5 for the dead Protector and 18 for both surviving Gunners. Scope entity lookups to each map visit. The replacement reused all three earlier defender IDs for signs. The transfer packets and server log independently confirmed instance 2 closed and instance 3 opened.
+
+### Set 12i · Clearing the chamber before accepting 1772 · 28 December 2026
+
+DescentSecretV1 associates objective 5 with clearing pool 820054. DescentProtectorV1 configures a 120-second respawn with one Protector and two Gunners. MissionApplication.ClearedSpawnPools reads the current copy's pools with a nonzero ClearedAtUtcMs. A past kill alone cannot establish that the chamber is still clear.
+
+Two new cases clear all three before speaking to Bowers. With the chamber empty, crossing area 4 advances straight to Function. After a respawn before acceptance, 5 remains active until the second group dies. Neither path grants Logos 402 automatically. These are checks of the implemented rules. The original whole-group interpretation and reward estimates remain at confidence 0.3.

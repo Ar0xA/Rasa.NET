@@ -874,3 +874,9 @@ Isolated loopback protocol client, level 50, GM teleports and kills. Only the di
 - Solved the six signs again, cleared three fresh defenders, claimed Function and turned in. The packet log showed 1772 in the journal after each transfer and completions in order 1, 3, 2, 4, 5, 8, 7, 6. One reward event. SQLite confirmed rewarded history, Logos 402 and one item 120579. Credits rose by 12,500 plus four smaller gains totaling 21. XP stayed at 103,410,000 at the level cap.
 
 This run used 29 in-map jumps and four GM kills. Normal movement, combat and uncapped XP remain unverified here.
+
+### Set 12i · Assisted solo late acceptance of 1772 · 28 December 2026
+
+One isolated protocol client stayed in Grotto 2. With 1771 complete, the character solved all six signs and killed the Protector and both Gunners before accepting 1772 from Bowers. The journal gained 1772 at 47.894 seconds, 7.383 seconds after the final kill. Objectives 4 and 5 completed together at 74.084 seconds. Function completed separately at 89.404 seconds. The client finished in order 1, 3, 2, 4, 5, 8, 7, 6.
+
+One reward event. SQLite confirmed rewarded history, Logos 402 and item 120579. Credits rose by 12,500 plus three smaller gains totaling 15. XP stayed at the level cap. The run used invisibility, immunity, 15 in-map jumps and three GM kills. The respawn variant passed in the harness only. A second player's late acceptance, squad wipe and normal combat still need separate client trials.
