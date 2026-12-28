@@ -1076,3 +1076,11 @@ Run 121755-A resumed at 2/20. After Bane takeover the client collected 15 more a
 The client reached Merrick with 20 markers after the 108-sample final walk. The saved position matched the endpoint within 1 cm. The markers were consumed, one completion was recorded and the client received 9,400 credits and template 36359. Elapsed 9 min 35 s.
 
 **Normal play** Pending. Check the original road and the alternate crossing under changing ownership, including pursuing enemies. Verify discovery, survival, passage use and hand-in without assistance.
+
+### Set 13a · Choosing Sides from Ezekiel · 28 December 2026
+
+**Automated** The new 1554 test takes 943 → 942, enters the Refuge exit on foot, checks the rim and reloads the sample. It walks to Drill, verifies refusal without discovery of 186, then checks the known waypoint, hub passage 384 → 363, tunnel to 406 and transfer to Gangus 346. One sample remains after reload in Howling Maw. Expecting arrival on 384 instead of 363 failed the scratch test. The restored Sides, Refuge, Reinforcements and mission checks passed 14/14.
+
+**Assisted** Both isolated clients started from a prior 1552 save at Ezekiel. Waypoint 186 was added to the test save, Drill was set to AFS ownership, and invisibility and immunity were on. Neither used GM movement. Run 124819-A stopped at Fort Virgil with one sample and newly discovered waypoint 305 saved. Run 124942-A completed the full route to Sherk in 3 min 50 s. The client received one item announcement for 117042 on each of 2156, 2047 and 2051. Sherk received the sample and the radio turn-in paid 4,800 credits. The inventory comparison confirmed all four reward stacks and no leftover sample. One rewarded history row and flag 1554001 = 1 were saved.
+
+**Normal** Pending. Verify the route with natural waypoint discovery, control changes and combat. The first-visit route without 186 remains open. Set 12u covers the Welling branch from the wormhole.

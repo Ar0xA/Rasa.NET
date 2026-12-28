@@ -84,7 +84,7 @@ namespace Rasa.Test.Missions.Descent
                 h.Objects.Teleporters.Add(id, pad);
             }
             h.Objects.Wormholes.Load(h.World.WormholeLockEntries.AsNoTracking().ToArray());
-            h.MoveTo(descent.Teleporters[406].Position);
+            Assert.IsLessThan(2f, Vector3.Distance(h.Client.Player.Position, descent.Teleporters[406].Position));
             h.Objects.SelectWaypoint(h.Client, new SelectWaypointPacket { MapInstanceId = 2051, WaypointId = 346 });
             Assert.IsNotNull(h.Client.PendingTransfer);
             Assert.AreEqual(maw.Teleporters[346].Position + Vector3.UnitY, h.Client.PendingTransfer.DestinationPosition);
@@ -246,6 +246,100 @@ namespace Rasa.Test.Missions.Descent
         }
 
         [TestMethod]
+        [DoNotParallelize]
+        public void EzekielsSampleSurvivesTheRefugeExitAndTravelViaDiscoveredFortVirgil()
+        {
+            using var h = WildernessRuntimeTestHarness.Create();
+            var descent = DescentFortVirgilTests.Enter(h);
+            PlateauInstanceMaps.LoadMap(h, 2156);
+            var links = h.World.MapLinkEntries.AsNoTracking().Where(l => l.Id == 820101 || l.Id == 820102)
+                .ToArray().Select(MapLink.FromEntry).ToDictionary(l => l.Id);
+            h.Maps.MapLinks = () => links.Values;
+            foreach (var link in links.Values)
+                CellManager.Instance.AddToWorld(h.Maps.MapChannelArray[link.MapContextId], link);
+
+            var refuge = PlateauInstanceMaps.ThroughTheDoor(h, 2156);
+            var giver = Npc(refuge, 820044);
+            AshenRuntime.SeedCompleted(h, 1552);
+            Accept(h, giver, 1554);
+            var player = h.Client.Player;
+            Assert.AreEqual(1U, W.Held(h, 117042));
+            var (_, leaveSanctuary) = DescentMalRoutesTests.LoadPassages(h, refuge, 942, 943);
+            h.MoveTo(giver.Position);
+            MapLinkManager.Instance.Worker(refuge);
+            Assert.IsFalse(player.InsideMapLinks.Contains(820102));
+            leaveSanctuary(943, 942);
+
+            var exit = links[820102];
+            var tunnel = refuge.Teleporters[942].Position;
+            Assert.AreEqual(tunnel + Vector3.UnitY, player.Position);
+            foreach (var sample in Track(refuge, tunnel, exit.Position))
+            {
+                h.MoveTo(sample);
+                MapLinkManager.Instance.Worker(refuge);
+                if (MapLinkManager.Contains(exit, sample)) break;
+                Assert.IsNull(h.Client.PendingTransfer);
+            }
+            Assert.IsNotNull(h.Client.PendingTransfer);
+            h.Maps.MapLoaded(h.Client);
+            h.Drain();
+            Assert.AreSame(descent, player.MapChannel);
+            Assert.AreEqual(exit.DestPosition, player.Position);
+            MapLinkManager.Instance.Worker(descent);
+            Assert.IsNull(h.Client.PendingTransfer);
+            W.Reload(h);
+            Assert.AreEqual(1U, W.Held(h, 117042));
+            Assert.IsEmpty(h.Manager.BuildStatusSnapshot(player)[1554].ObjectivesList.SelectMany(o => o.IndicatorList));
+
+            foreach (uint id in new uint[] { 305, 186 })
+            {
+                var row = h.World.TeleporterEntries.Single(t => t.Id == id && t.MapContextId == 2047);
+                Assert.AreEqual((byte)WaypointType.Waypoint, row.Type);
+                var pad = new DynamicObject
+                {
+                    Position = row.Position, Rotation = row.Rotation, MapContextId = row.MapContextId,
+                    RuntimeMapChannel = descent, DynamicObjectType = DynamicObjectType.Waypoint,
+                    ObjectData = new WaypointInfo(id, false, WaypointType.Waypoint)
+                };
+                descent.Teleporters.Add(id, pad);
+                h.Objects.Teleporters.Add(id, pad);
+            }
+            foreach (var sample in Track(descent, exit.DestPosition, descent.Teleporters[305].Position))
+            {
+                h.MoveTo(sample);
+                MapLinkManager.Instance.Worker(descent);
+                Assert.IsNull(h.Client.PendingTransfer);
+            }
+
+            // Drill is available here. The destination must already be known.
+            var select = new SelectWaypointPacket { MapInstanceId = 2047, WaypointId = 186 };
+            h.Objects.SelectWaypoint(h.Client, select);
+            Assert.IsNull(h.Client.PendingTransfer);
+            player.GainedWaypoints.Add(new Rasa.Structures.Char.CharacterTeleporterEntry(player.Id, 186, (byte)WaypointType.Waypoint));
+            h.Objects.SelectWaypoint(h.Client, select);
+            Assert.IsNotNull(h.Client.PendingTransfer);
+            h.Objects.TeleportAcknowledge(h.Client);
+            Assert.AreEqual(descent.Teleporters[186].Position + Vector3.UnitY, player.Position);
+
+            var (walk, ride) = DescentMalRoutesTests.LoadPassages(h, descent, 363, 384);
+            ride(384, 363);
+            var wormhole = h.World.TeleporterEntries.Single(t => t.Id == 406 && t.MapContextId == 2047);
+            walk(wormhole.Position);
+            Assert.IsLessThan(1f, Vector3.Distance(wormhole.Position, player.Position));
+            Assert.AreEqual(1U, W.Held(h, 117042));
+            TakeGangusWormhole(h);
+            W.Reload(h);
+            Assert.AreEqual(1U, W.Held(h, 117042));
+
+            static IReadOnlyList<Vector3> Track(MapChannel map, Vector3 start, Vector3 destination)
+            {
+                var path = map.NavMesh.FindPath(start, destination, out var complete);
+                Assert.IsTrue(complete, $"No walk from {start} to {destination}");
+                return DescentWalk.CheckLegs(map, [path.Prepend(start).ToArray()]).Single();
+            }
+        }
+
+        [TestMethod]
         [DataRow(1U, 510142U, 510144U)]
         [DataRow(2U, 510144U, 510142U)]
         public void OnlyOneOfficerReceivesTheData(uint step, uint chosen, uint other)
@@ -264,6 +358,7 @@ namespace Rasa.Test.Missions.Descent
             Assert.IsEmpty(h.Manager.BuildStatusSnapshot(h.Client.Player)[1554].ObjectivesList.SelectMany(o => o.IndicatorList));
             PlateauInstanceMaps.ThroughTheDoor(h, 2047);
             Assert.IsEmpty(h.Manager.BuildStatusSnapshot(h.Client.Player)[1554].ObjectivesList.SelectMany(o => o.IndicatorList));
+            h.MoveTo(h.World.TeleporterEntries.Single(t => t.Id == 406).Position);
             var maw = TakeGangusWormhole(h);
             W.Reload(h);
             var officer = Npc(maw, chosen);

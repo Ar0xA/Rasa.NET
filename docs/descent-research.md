@@ -1040,3 +1040,11 @@ For stacked markers use LootInfo template 111208, GotLoot class 26470 and Update
 **Alternate crossing** From (260.92, 329.56, −96.75) take X/Z (276, −25), (276, 15), (285, 55), (340, 65) and (355, 67). Rejoin at (439.58, 329.43, 60). This skips the stop at 303. Comparing both directions against 69 faction-zero pools across all six creature slots gave a minimum horizontal clearance of 20.80 m after subtracting pool radii. The test checks the seven nearest defenders and the joins on both walks. The first candidate that cleared the two mortars came within 10.22 m of 531147, so checking the full group mattered.
 
 **Defender alerts** The crossing still comes within 16.4 m horizontally of point 37. ControlPoints.Alerts.cs checks horizontal distance and the kit uses the default DefenderAlertRadius of 40 m. Several defenders selected the client together shortly after it entered that radius. A route can avoid direct detection by an individual mortar and still alert the garrison. No spawn, ownership or combat rules changed.
+
+### Set 13a · Choosing Sides from Ezekiel to Gangus · 28 December 2026
+
+**Route evidence** The Set 12u assisted clients travelled to 406 by GM command. The world rows and client floors support a route through the Refuge and Fort Virgil. From Ezekiel take 943 → 942, then follow the tunnel to the pond at (−181, 0.555, 128). Link 820102 returns the player to (254, 146.36, 220) on the rim. The local passage arrives a metre above the pad. Use the pad itself for the start of the floor check.
+
+**Waypoint requirement** From the rim the navmesh and client floor connect to Drill Resonator 305. Select Fort Virgil waypoint 186 if already discovered. DynamicObjectManager.SelectWaypoint checks destination discovery and availability. At Fort Virgil the automatic route directly to 406 stops on the wrong level. Use the Connection Hub entrance 384 on the upper floor to reach 363 in the tunnel, then walk to 406. The Gangus wormhole option 346 has a separate unlock check.
+
+**Limits** The test character had no discovery for 186 before setup. A direct navmesh query from the rim to 406 stopped near (74.4, 263, −41.6). This does not establish that overland travel is impossible. No new placements, unlocks or historical estimates were added.
