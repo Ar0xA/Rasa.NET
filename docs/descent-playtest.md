@@ -1163,3 +1163,11 @@ The client reached Merrick with 20 markers after the 108-sample final walk. The 
 **Automated** The harness starts at Foreas Base pad 249 with no gained Descent destinations. A remote selection fails. After walking the sampled route to 343, the window lists 406 while travel to 348 remains locked. No 1496 call appears before loading. The harness supplies the deferred arrival flag normally set by AssignPlayer. MapLoaded sends one optional call and acceptance succeeds. All 25 Fort Virgil, Choosing Sides and world wormhole checks passed. The clean build separately passed the Divide and Gangus arrival tests.
 
 **Normal** Pending. The harness supplies the starting position. A player arriving on foot from Wilderness still needs to reach Foreas Base. The first automatic paths from links 10 and 11 failed client clearance or navigation checks. No new assisted client run.
+
+### Set 13k · Wilderness entry and Hunter shields · 28 December 2026
+
+**Automated route** Starting at the source of Wilderness link 10, the harness entered Divide and walked to within 2 m of 343. It left return gate 1 without transferring again. The adjusted path passed floor, cover, server support and hostile pool checks. The trip to link 10 within Wilderness remains open.
+
+**Automated migration** On 04000 the world-wide Hunter guard failed at Kai Zul. Sarbuk was unarmed as well. On 04100 the original guard passed. SQLite and socket-only MySQL 8.4.13 both passed fresh migration, rollback to Abyss and upgrade. The round trip also checks that an existing alternative weapon survives upgrading and rolling back 04100. Replaying the SQLite statements twice per direction produced no duplicates. Ten Drill and Hunter tests and five Inferno tests passed. The provider comparison initially failed on the earlier SQLite-only Fort Virgil rollback. All 62 cases passed after checking the exact extra SQL restoring three coordinates and retaining comparison of every shared operation.
+
+**Normal** All 39 checks remain open. No new assisted or normal client run. For 1468 and 1505 verify shield draw and reflection during combat on 04100, then confirm kill credit. Earlier assisted kills predate the shield fix.

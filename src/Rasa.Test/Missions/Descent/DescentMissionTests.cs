@@ -88,8 +88,12 @@ namespace Rasa.Test.Missions.Descent
         {
             string EncodingBinding() => world.Database.SqlQueryRaw<string>(
                 "SELECT bindings AS Value FROM mission_scene_binding WHERE mission_id=1471 AND content_revision='descent_1_16_5'").Single();
+            const string HunterWeapons = "creature_appearance WHERE id IN (820027,820039) AND slot_id=13";
             void CheckZone()
             {
+                foreach (var id in new[] { 820027, 820039 })
+                    Assert.AreEqual(1L, Count(HunterWeapons + $" AND id={id} AND Class_id=10171 AND color=1"));
+                Assert.AreEqual(2L, Count(HunterWeapons));
                 StringAssert.Contains(EncodingBinding(), "\"creatureIds\":[820018,531024],\"spawnPoolIds\":[820018,531137,531143,531151,531152,531161,531168]");
                 var enabled = world.MissionContentDefinitionEntries.AsNoTracking()
                     .Where(d => d.ContentRevision == Revision && d.Enabled).Select(d => d.MissionId).ToArray();
@@ -148,6 +152,16 @@ namespace Rasa.Test.Missions.Descent
                 "AND a.action_id=203 AND a.action_arg_id=1 AND p.creature_2_Id=820053 AND p.creature_2_min_count=2 AND p.creature_2_max_count=2"));
             Assert.AreEqual(8L, Count("mission_trigger WHERE mission_id=1772"));
             Assert.AreEqual(1L, Count("mission_area WHERE mission_id=1772 AND area_id=2 AND extent_y=2"));
+            migrator.Migrate("20271227004000_Descent_encodings");
+            Assert.AreEqual(0L, Count(HunterWeapons));
+            world.Database.ExecuteSqlRaw("INSERT INTO creature_appearance (id,slot_id,Class_id,color) VALUES (820027,13,3782,7)");
+            migrator.Migrate("20271227004100_Descent_hunter_shields");
+            Assert.AreEqual(2L, Count(HunterWeapons));
+            Assert.AreEqual(1L, Count(HunterWeapons + " AND id=820039 AND Class_id=10171"));
+            migrator.Migrate("20271227004000_Descent_encodings");
+            Assert.AreEqual(1L, Count(HunterWeapons));
+            Assert.AreEqual(1L, Count(HunterWeapons + " AND id=820027 AND Class_id=3782 AND color=7"));
+            world.Database.ExecuteSqlRaw("DELETE FROM " + HunterWeapons + " AND id=820027 AND Class_id=3782 AND color=7");
             migrator.Migrate("20271227003900_Descent_bridge");
             StringAssert.Contains(EncodingBinding(), "\"creatureIds\":[820018]");
             Assert.IsFalse(EncodingBinding().Contains("spawnPoolIds"));

@@ -42,6 +42,62 @@ namespace Rasa.Test.Missions.Descent
 
         [TestMethod]
         [DoNotParallelize]
+        public void WildernessLinkTenLeadsToTheDivideWormholeWithoutAnotherTransfer()
+        {
+            using var h = WildernessRuntimeTestHarness.Create();
+            var divide = PlateauInstanceMaps.LoadMap(h, 1148);
+            var links = h.World.MapLinkEntries.Where(l => l.Id == 10 || l.MapContextId == 1148)
+                .ToArray().Select(MapLink.FromEntry).ToDictionary(l => l.Id);
+            h.Maps.MapLinks = () => links.Values;
+            foreach (var link in links.Values)
+                CellManager.Instance.AddToWorld(h.Maps.MapChannelArray[link.MapContextId], link);
+
+            var client = h.Client;
+            h.MoveTo(links[10].Position);
+            MapLinkManager.Instance.Worker(client.Player.MapChannel);
+            Assert.IsNotNull(client.PendingTransfer);
+            h.Maps.MapLoaded(client);
+            Assert.AreSame(divide, client.Player.MapChannel);
+            Assert.IsTrue(client.Player.InsideMapLinks.Contains(1));
+            var start = client.Player.Position;
+            var target = h.World.TeleporterEntries.Single(t => t.Id == 343 && t.MapContextId == 1148).Position;
+            var route = divide.NavMesh.FindPath(start, target, out var complete).Prepend(start).ToArray();
+            Assert.IsTrue(complete);
+
+            // The shortest path clips knee-high obstacles on the ridge and at the base entrance.
+            for (int i = 0; i < route.Length; i++)
+            {
+                if (Vector3.Distance(route[i], new Vector3(-623.6f, 155.8f, 598.8f)) < 1)
+                    route[i].Z += 8;
+                if (Vector3.Distance(route[i], new Vector3(-168, 101, 355.2f)) < 1)
+                    route[i].Z -= 4;
+            }
+
+            var track = DescentWalk.CheckLegs(divide, [route]).Single();
+            var enemies = h.World.CreatureEntries.Where(c => c.Faction == 0).Select(c => c.Id).ToHashSet();
+            var hostile = h.World.SpawnPoolEntries.Where(p => p.MapContextId == 1148).ToArray()
+                .Where(p => new[] { p.Creature1Id, p.Creature2Id, p.Creature3Id, p.Creature4Id,
+                    p.Creature5Id, p.Creature6Id }.Any(enemies.Contains)).ToArray();
+            Assert.IsNotEmpty(hostile);
+            foreach (var pool in hostile)
+            {
+                var center = new Vector2(pool.Position.X, pool.Position.Z);
+                var gap = track.Min(v => Vector2.Distance(new Vector2(v.X, v.Z), center)) - pool.Radius;
+                Assert.IsTrue(gap >= 20 + BehaviorManager.WanderZoneFallbackRadius, $"Hostile pool {pool.Id} within {gap} m");
+            }
+
+            foreach (var sample in track)
+            {
+                h.MoveTo(sample);
+                MapLinkManager.Instance.Worker(divide);
+                Assert.IsNull(client.PendingTransfer, $"Unexpected transfer at {sample}");
+            }
+            Assert.IsEmpty(client.Player.InsideMapLinks);
+            Assert.IsLessThan(2f, Vector3.Distance(client.Player.Position, target));
+        }
+
+        [TestMethod]
+        [DoNotParallelize]
         public void FirstTripFromDivideOffersTheRosterWithoutAriekiOrDescentDiscovery()
         {
             using var h = WildernessRuntimeTestHarness.Create();

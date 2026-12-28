@@ -230,18 +230,30 @@ namespace Rasa.Test.Missions.Content
         [DataRow(typeof(Rasa.Migrations.SqliteWorld.Descent_secret), typeof(Rasa.Migrations.MySqlWorld.Descent_secret))]
         [DataRow(typeof(Rasa.Migrations.SqliteWorld.Descent_bridge), typeof(Rasa.Migrations.MySqlWorld.Descent_bridge))]
         [DataRow(typeof(Rasa.Migrations.SqliteWorld.Descent_encodings), typeof(Rasa.Migrations.MySqlWorld.Descent_encodings))]
+        [DataRow(typeof(Rasa.Migrations.SqliteWorld.Descent_hunter_shields), typeof(Rasa.Migrations.MySqlWorld.Descent_hunter_shields))]
         public void PairedWorldDataUsesTheSameOperationsForSqliteAndMySql(Type sqliteType, Type mySqlType)
         {
             var sqlite = (Migration)Activator.CreateInstance(sqliteType);
             var mysql = (Migration)Activator.CreateInstance(mySqlType);
-            foreach (var (left, right) in new[]
+            foreach (var (left, right, rollback) in new[]
             {
-                (sqlite.UpOperations, mysql.UpOperations),
-                (sqlite.DownOperations, mysql.DownOperations)
+                (sqlite.UpOperations, mysql.UpOperations, false),
+                (sqlite.DownOperations, mysql.DownOperations, true)
             })
             {
-                Assert.AreEqual(left.Count, right.Count);
-                for (var index = 0; index < left.Count; index++)
+                // SQLite alone restores widened Single coordinates after the common V1 rollback.
+                var restoreCoordinates = rollback && sqlite is Rasa.Migrations.SqliteWorld.Descent_fort_virgil;
+                Assert.AreEqual(right.Count + (restoreCoordinates ? 1 : 0), left.Count);
+                if (restoreCoordinates)
+                {
+                    var correction = (SqlOperation)left[^1];
+                    Assert.AreEqual(
+                        "UPDATE spawnpool SET pos_z=-665.0999755859375 WHERE id=510153 AND map_context_id=2047 AND pos_x=-315.5 AND pos_y=737.4 AND pos_z=-665.1; " +
+                        "UPDATE spawnpool SET pos_z=-660.7000122070312 WHERE id=510154 AND map_context_id=2047 AND pos_x=-315.5 AND pos_y=737.4 AND pos_z=-660.7; " +
+                        "UPDATE spawnpool SET pos_x=-319.8999938964844, pos_z=-665.0999755859375 WHERE id=510157 AND map_context_id=2047 AND pos_x=-319.9 AND pos_y=737.4 AND pos_z=-665.1;",
+                        Regex.Replace(correction.Sql.Trim(), @"\s+", " "));
+                }
+                for (var index = 0; index < right.Count; index++)
                 {
                     Assert.AreEqual(left[index].GetType(), right[index].GetType());
                     switch (left[index])
