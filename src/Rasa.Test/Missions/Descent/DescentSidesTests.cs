@@ -245,9 +245,37 @@ namespace Rasa.Test.Missions.Descent
             Assert.IsNull(h.Client.PendingTransfer);
         }
 
+        // The Cato road connects across a break in the navmesh near Z = -396.
+        // Follow the ramp up to the hub without going through waypoint 186.
+        private static Vector3[] CatoToConnectionHub() =>
+        [
+            new(-248.42883f, 672.62f, -323.39874f), new(-259.59998f, 672.2f, -319.19998f),
+            new(-273.99997f, 673.8f, -320.8f), new(-278.39996f, 674.4f, -322.8f),
+            new(-282.8f, 674.60004f, -325.59998f), new(-284.39996f, 673.8f, -326.8f),
+            new(-287.19998f, 672.60004f, -333.59998f), new(-290.8f, 674f, -344.4f),
+            new(-291.19998f, 674.2f, -346.8f), new(-286.8f, 673.4f, -393.6f),
+            new(-285.59998f, 673.2f, -395.2f), new(-284.9f, 672.85f, -397.1f),
+            new(-282.8f, 672.2f, -404.4f), new(-281.19998f, 676f, -415.2f),
+            new(-279.99997f, 676.8f, -418.4f), new(-278.39996f, 677.60004f, -421.6f),
+            new(-273.59998f, 676.2f, -426.4f), new(-270.39996f, 675.8f, -426.8f),
+            new(-255.99997f, 679.8f, -424f), new(-254.39996f, 681.8f, -421.2f),
+            new(-251.59996f, 683.60004f, -407.6f), new(-253.19997f, 688f, -400.8f),
+            new(-255.99997f, 690f, -399.2f), new(-268.79996f, 691.4f, -396.8f),
+            new(-273.19995f, 694f, -397.2f), new(-275.59998f, 695.4f, -397.6f),
+            new(-277.59998f, 697.8f, -400.8f), new(-280.39996f, 698.2f, -414.8f),
+            new(-280.8f, 698.2f, -419.2f), new(-279.59998f, 702f, -462f),
+            new(-277.19995f, 718.8f, -511.19995f), new(-276.79996f, 721.60004f, -518.8f),
+            new(-273.59998f, 738.60004f, -579.6f), new(-273f, 737.2f, -590f),
+            new(-288.39996f, 737.2f, -616f), new(-289.19998f, 737.2f, -616.8f),
+            new(-306.8f, 737.2f, -628.8f), new(-354.8f, 737.2f, -649.6f),
+            new(-365.98438f, 737.2f, -663.9922f),
+        ];
+
         [TestMethod]
+        [DataRow(186U)]
+        [DataRow(361U)]
         [DoNotParallelize]
-        public void EzekielsSampleSurvivesTheRefugeExitAndTravelViaDiscoveredFortVirgil()
+        public void EzekielsSampleSurvivesTheRefugeExitAndTravelViaDrill(uint destinationId)
         {
             using var h = WildernessRuntimeTestHarness.Create();
             var descent = DescentFortVirgilTests.Enter(h);
@@ -291,7 +319,7 @@ namespace Rasa.Test.Missions.Descent
             Assert.AreEqual(1U, W.Held(h, 117042));
             Assert.IsEmpty(h.Manager.BuildStatusSnapshot(player)[1554].ObjectivesList.SelectMany(o => o.IndicatorList));
 
-            foreach (uint id in new uint[] { 305, 186 })
+            foreach (uint id in new uint[] { 305, 186, 361 })
             {
                 var row = h.World.TeleporterEntries.Single(t => t.Id == id && t.MapContextId == 2047);
                 Assert.AreEqual((byte)WaypointType.Waypoint, row.Type);
@@ -312,21 +340,32 @@ namespace Rasa.Test.Missions.Descent
             }
 
             // Drill is available here. The destination must already be known.
-            var select = new SelectWaypointPacket { MapInstanceId = 2047, WaypointId = 186 };
+            var select = new SelectWaypointPacket { MapInstanceId = 2047, WaypointId = destinationId };
             h.Objects.SelectWaypoint(h.Client, select);
             Assert.IsNull(h.Client.PendingTransfer);
-            player.GainedWaypoints.Add(new Rasa.Structures.Char.CharacterTeleporterEntry(player.Id, 186, (byte)WaypointType.Waypoint));
+            player.GainedWaypoints.Add(new Rasa.Structures.Char.CharacterTeleporterEntry(player.Id, destinationId, (byte)WaypointType.Waypoint));
             h.Objects.SelectWaypoint(h.Client, select);
             Assert.IsNotNull(h.Client.PendingTransfer);
             h.Objects.TeleportAcknowledge(h.Client);
-            Assert.AreEqual(descent.Teleporters[186].Position + Vector3.UnitY, player.Position);
+            Assert.AreEqual(descent.Teleporters[destinationId].Position + Vector3.UnitY, player.Position);
 
-            var (walk, ride) = DescentMalRoutesTests.LoadPassages(h, descent, 363, 384);
+            IReadOnlyList<Vector3> approach = null;
+            if (destinationId == 361)
+            {
+                var route = CatoToConnectionHub();
+                approach = DescentWalk.CheckLegs(descent, [route, route.Reverse().ToArray()])[0];
+                // The waypoint delivers the player one metre above the pad.
+                Assert.IsLessThan(2f, Vector3.Distance(player.Position, approach[0]));
+                h.MoveTo(approach[0]);
+            }
+            var (walk, ride) = DescentMalRoutesTests.LoadPassages(h, descent, 363, 384, initialApproach: approach);
             ride(384, 363);
             var wormhole = h.World.TeleporterEntries.Single(t => t.Id == 406 && t.MapContextId == 2047);
             walk(wormhole.Position);
             Assert.IsLessThan(1f, Vector3.Distance(wormhole.Position, player.Position));
             Assert.AreEqual(1U, W.Held(h, 117042));
+            if (destinationId == 361)
+                Assert.IsFalse(player.GainedWaypoints.Any(w => w.WaypointId == 186));
             TakeGangusWormhole(h);
             W.Reload(h);
             Assert.AreEqual(1U, W.Held(h, 117042));

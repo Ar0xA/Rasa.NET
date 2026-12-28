@@ -1084,3 +1084,11 @@ The client reached Merrick with 20 markers after the 108-sample final walk. The 
 **Assisted** Both isolated clients started from a prior 1552 save at Ezekiel. Waypoint 186 was added to the test save, Drill was set to AFS ownership, and invisibility and immunity were on. Neither used GM movement. Run 124819-A stopped at Fort Virgil with one sample and newly discovered waypoint 305 saved. Run 124942-A completed the full route to Sherk in 3 min 50 s. The client received one item announcement for 117042 on each of 2156, 2047 and 2051. Sherk received the sample and the radio turn-in paid 4,800 credits. The inventory comparison confirmed all four reward stacks and no leftover sample. One rewarded history row and flag 1554001 = 1 were saved.
 
 **Normal** Pending. Verify the route with natural waypoint discovery, control changes and combat. The first-visit route without 186 remains open. Set 12u covers the Welling branch from the wormhole.
+
+### Set 13b · Choosing Sides via Camp Cato · 28 December 2026
+
+**Automated** Both 1554 cases check refusal at Drill before discovery, then allow the selected destination (Fort Virgil 186 or Cato 361). The Cato case follows the road to 384. Both check passage to 363 and the sample after travel to Gangus and reload. Giving both cases only 186 in a scratch run correctly failed the Cato transfer. After restoring the selected discovery, the Sides, Refuge, Reinforcements and mission checks passed 15/15.
+
+**Assisted** Run 125735-A completed 1554 from Ezekiel to Sherk in 4 min 56 s. The save started with 361 seeded and 418 retained. The client gained Drill 305 and never gained 186. Invisibility and immunity were on and Drill was set to AFS. No GM travel was used. All five Cato road checkpoints matched. The client received one sample announcement on each of 2156, 2047 and 2051. Sherk took the sample and the radio paid 4,800 credits once. The saved inventory showed all four reward stack changes and no extra sample. History recorded one reward and flag 1554001 was 1.
+
+**Normal** Pending. This covers a player who already knows Cato and can use Drill. First-visit recovery without a known return destination and access under hostile control remain open.
