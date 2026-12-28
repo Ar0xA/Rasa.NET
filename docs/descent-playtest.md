@@ -1121,3 +1121,15 @@ The client reached Merrick with 20 markers after the 108-sample final walk. The 
 **Assisted** No new client run. The old 1496 client observation remains separate from the pending-offer regression.
 
 **Normal** All 39 enabled IDs now have one numbered checklist entry each, cross-checked against the mission cross-reference and World 04000. All remain open. The private real-client database has five GM accounts and the helper enables invisibility and immunity on login. The prior character also has altered equipment. The other inspected Descent snapshots likewise contain GM accounts. No ordinary first-arrival save was established. Check both ignoring and declining the icon on a clean profile. Verify only one usable reminder, acceptance, the full route and one payout.
+
+### Set 13f · Filling the Duty Roster on f29e7d1a · 28 December 2026
+
+**Assisted real client** Muted client on private loopback, World 04000. The copied level 50 character had altered equipment and started at 406 by editing the test save. The helper's automatic GM mode was off. The private Auth row was set to 0, but the game still reported account level 10. Only two automatic flag queries appeared in the GM command log. No GM travel, assignment, invisibility or immunity was used.
+
+- Arrival showed two radio icons. Ignoring the call and walking out past Z −720 and back to −731 left two. Opening them identified 1631 and 1496. Declining both removed both icons. The 1496 offer remained pending at version 3. Crossing the same boundary again displayed just one radio icon for 1496. Accepting consumed version 3 and saved version 4.
+- Walked to Arvis, took 363 → 384, spoke with Chen, Reynolds and North, then opened Montefell's menu. Both 1406 and the 1496 turn-in were available. Selected 1496 and reward 1. The save gained 3,450 credits, one 33749 and one rewarded history entry. Reopening Montefell showed 1406 alone. The same deltas remained after disconnect. XP was unverified at the cap.
+- The helper stalled on direct lines at the tunnel wall, stairs, upper hub and hospital. The bends recorded in the research notes allowed the character to finish on foot.
+
+**Automated** Added checks for a second acceptance of the consumed offer and retry after payout and reload. The same offer ID is consumed once. The repeated request leaves its version unchanged. The Fort Virgil, Descent mission, Abyss migration and scratch comparison run passed 8/8. The older full run is separate.
+
+**Normal** Pending. The seeded starting position and character history exclude this run from normal coverage.

@@ -71,12 +71,12 @@ namespace Rasa.Test.Missions.Descent
             ManifestationManager.Instance.FinishArrival(client);
             CheckCalls(0);
 
-            Rasa.Structures.Char.CharacterMissionOfferEntry Pending()
+            Rasa.Structures.Char.CharacterMissionOfferEntry ReadRosterOffer()
             {
                 using var unit = h.CreateChar();
                 return unit.MissionOffers.Read(client.Player.Id, 1496);
             }
-            var original = Pending();
+            var original = ReadRosterOffer();
             h.UtcNow = h.UtcNow.AddMinutes(1);
             // Closing the radio window sends no acceptance. Walking within the
             // circle or leaving it must not retrigger the offer.
@@ -87,14 +87,19 @@ namespace Rasa.Test.Missions.Descent
             CheckCalls(0);
             client.MissionAreaService.RecordAcceptedMovement(client, outside, inside);
             CheckCalls(1);
-            var reminder = Pending();
+            var reminder = ReadRosterOffer();
             Assert.AreEqual(original.OfferId, reminder.OfferId);
             Assert.AreEqual(original.SourceKey, reminder.SourceKey);
             Assert.AreEqual(original.Version, reminder.Version);
             Assert.AreEqual(original.ExpiresAtUtc, reminder.ExpiresAtUtc);
             Assert.IsTrue(h.Manager.TryAcceptRadioMission(client, 1496));
+            var consumed = ReadRosterOffer();
+            Assert.AreEqual(original.OfferId, consumed.OfferId);
+            Assert.IsFalse(h.Manager.TryAcceptRadioMission(client, 1496));
+            Assert.AreEqual(consumed.Version, ReadRosterOffer().Version);
             h.Drain();
             h.Manager.OfferArrivalMissions(client);
+            client.MissionAreaService.RecordAcceptedMovement(client, outside, inside);
             CheckCalls(0);
         }
 
@@ -130,6 +135,12 @@ namespace Rasa.Test.Missions.Descent
             FailedTurnInPaysNothing(h, general, 1496, 0);
             W.CompleteAndCheckReward(h, general, 1496, 0, 60000, 3450);
             Assert.AreEqual(1, h.Drain().OfType<MissionRewardedPacket>().Count(p => p.MissionId == 1496));
+            W.Reload(h);
+            h.Drain();
+            h.Manager.OfferArrivalMissions(h.Client);
+            h.Client.MissionAreaService.RecordAcceptedMovement(h.Client, outside, inside);
+            Assert.AreEqual(0, Calls());
+            Assert.IsFalse(h.Manager.TryAcceptRadioMission(h.Client, 1496));
         }
 
         [TestMethod]
