@@ -65,7 +65,7 @@ namespace Rasa.Test.Missions.Descent
                 var entries = evidence.Where(e => e.MissionId == missionId).ToArray();
                 Assert.AreEqual(1.0, entries.Single(e => e.SourceKind == MissionEvidenceSourceKind.Client).Confidence);
                 var estimates = entries.Where(e => e.SourceKind == MissionEvidenceSourceKind.Reconstruction).ToArray();
-                Assert.HasCount(missionId == 1772 ? 2 : 1, estimates);
+                Assert.HasCount(missionId is 1471 or 1772 ? 2 : 1, estimates);
                 foreach (var estimate in estimates)
                 {
                     Assert.AreEqual(0.3, estimate.Confidence);
@@ -86,8 +86,11 @@ namespace Rasa.Test.Missions.Descent
 
         internal static void VerifyRoundTrip(WorldContext world)
         {
+            string EncodingBinding() => world.Database.SqlQueryRaw<string>(
+                "SELECT bindings AS Value FROM mission_scene_binding WHERE mission_id=1471 AND content_revision='descent_1_16_5'").Single();
             void CheckZone()
             {
+                StringAssert.Contains(EncodingBinding(), "\"creatureIds\":[820018,531024],\"spawnPoolIds\":[820018,531137,531143,531151,531152,531161,531168]");
                 var enabled = world.MissionContentDefinitionEntries.AsNoTracking()
                     .Where(d => d.ContentRevision == Revision && d.Enabled).Select(d => d.MissionId).ToArray();
                 CollectionAssert.AreEquivalent(MissionIds, enabled);
@@ -145,6 +148,10 @@ namespace Rasa.Test.Missions.Descent
                 "AND a.action_id=203 AND a.action_arg_id=1 AND p.creature_2_Id=820053 AND p.creature_2_min_count=2 AND p.creature_2_max_count=2"));
             Assert.AreEqual(8L, Count("mission_trigger WHERE mission_id=1772"));
             Assert.AreEqual(1L, Count("mission_area WHERE mission_id=1772 AND area_id=2 AND extent_y=2"));
+            migrator.Migrate("20271227003900_Descent_bridge");
+            StringAssert.Contains(EncodingBinding(), "\"creatureIds\":[820018]");
+            Assert.IsFalse(EncodingBinding().Contains("spawnPoolIds"));
+            Assert.AreEqual(0L, Count("mission_evidence WHERE mission_id=1471 AND evidence_id=4"));
             migrator.Migrate("20271227003800_Descent_secret");
             Assert.AreEqual(1L, Count("mission_area WHERE mission_id=1772 AND area_id=2 AND extent_y=6"));
             Assert.AreEqual(0L, Count("mission_evidence WHERE mission_id=1772 AND evidence_id=4"));

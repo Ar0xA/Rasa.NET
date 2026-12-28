@@ -27,6 +27,22 @@ namespace Rasa.Test.Missions
     public class MissionQualifiedLootTests
     {
         [TestMethod]
+        public void OptionalPoolRestrictionSurvivesSerializationAndRejectsMissingSources()
+        {
+            var pools = new List<uint> { 7 };
+            var drop = new MissionItemDropDefinition([3], 1, 1220, 100, 1, pools);
+            pools.Clear();
+            var json = JsonSerializer.Serialize(drop, MissionContentCodec.Options);
+            var restored = JsonSerializer.Deserialize<MissionItemDropDefinition>(json, MissionContentCodec.Options);
+            Assert.IsTrue(restored.AllowsPool(7));
+            Assert.IsFalse(restored.AllowsPool(8));
+            Assert.IsFalse(restored.AllowsPool(0));
+            Assert.ThrowsExactly<NotSupportedException>(() => ((IList<uint>)restored.SpawnPoolIds).Clear());
+            foreach (var invalid in new[] { Array.Empty<uint>(), new uint[] { 0 }, new uint[] { 7, 7 } })
+                Assert.ThrowsExactly<ArgumentException>(() => new MissionItemDropDefinition([3], 1, 1220, 100, 1, invalid));
+        }
+
+        [TestMethod]
         public void DropMetadataSnapshotsSourcesAndRoundTripsWithRequiredFields()
         {
             var sources = new List<uint> { 3 };
@@ -36,6 +52,8 @@ namespace Rasa.Test.Missions
             Assert.ThrowsExactly<NotSupportedException>(() => ((IList<uint>)drop.CreatureIds).Add(5));
             var json = JsonSerializer.Serialize(drop, MissionContentCodec.Options);
             var restored = JsonSerializer.Deserialize<MissionItemDropDefinition>(json, MissionContentCodec.Options);
+            Assert.IsFalse(json.Contains("spawnPoolIds"));
+            Assert.IsTrue(restored.AllowsPool(0));
             CollectionAssert.AreEqual(new uint[] { 3 }, restored.CreatureIds.ToArray());
             Assert.AreEqual(100, restored.ChancePercent);
             Assert.AreEqual(1U, restored.Quantity);

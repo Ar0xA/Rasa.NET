@@ -1038,3 +1038,13 @@ Neither client received a movement correction after the wormhole. Each recorded 
 **Assisted movement only** Run 114958-A used one GM move to Kath, invisibility and immunity. The original road reached 936 at sample 4,268 of 4,271. The client took 936 → 937, stepped off and returned via 937 → 936. The two passage intervals were 3,100 and 3,001 ms. Both server moves matched the destinations. It then walked all 6,283 samples to the mission soldier pool without further corrections. All 52 intermediate checkpoints matched. The saved position on 2047 was within 1 cm of (491.73, 470.11655, 332.67). Elapsed 15 min 15 s. No mission taken.
 
 **Normal** Pending. Verify the alternate bend on foot during ordinary travel, contested ownership, the 1471 collection and return to Merrick. None of the assisted runs establishes normal survival or completion.
+
+### Set 12x · Mal Dys genetic markers · 28 December 2026
+
+**Automated** The 1471 runtime test rejected a kill at road pool 531166. All six Upper Resonator garrisons yielded markers under Bane control. The original 820018 soldiers yielded markers through Bane → AFS → Bane. Replacing a qualifying source with the road pool before pickup blocked the claim. Restoring the source allowed pickup. Eight markers survived abandon, reload and reaccept. Both soldier types stopped yielding markers at 20. Merrick consumed the markers and awarded 280,000 XP and 9,400 credits.
+
+**Database** SQLite and disposable MySQL 8.4 passed fresh install, rollback to the original 1471 binding on 03900, downgrade to Abyss and upgrade. The separate SQLite comparison covered 32 tables through up, down and up again.
+
+**Assisted** Pending on 04000. Check a road kill and city kills in the protocol client under both ownership states, reconnect with partial progress and verify the collection cap.
+
+**Normal** Pending. Travel to Mal Dys, engage the soldiers during ordinary control changes, collect 20 and return to Merrick without assistance.

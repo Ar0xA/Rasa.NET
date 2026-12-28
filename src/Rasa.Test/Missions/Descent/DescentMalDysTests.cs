@@ -55,7 +55,26 @@ namespace Rasa.Test.Missions.Descent
                 var site = points.ById(36);
                 var garrison = map.SpawnPools.Single(pool => pool.DbId == 531168);
                 var soldiers = map.SpawnPools.Single(pool => pool.DbId == 820018);
+                uint[] guards = [531137, 531143, 531151, 531152, 531161, 531168];
                 uint held = 0;
+                void Collect(uint creature, uint pool)
+                {
+                    var loot = AshenScavengerTests.Kill(h, map, creature, [pool]);
+                    Assert.IsTrue(Holds(loot, 111208), $"Missing marker from {pool}");
+                    Assert.AreEqual(pool, loot.SourceSpawnPoolId);
+                    if (held == 1 && pool == guards[0])
+                    {
+                        // A qualifying roll must still match its source when claimed.
+                        loot.SourceSpawnPoolId = 531166;
+                        PickUp(h, loot);
+                        Assert.AreEqual(held, W.Held(h, 111208));
+                        Assert.IsTrue(Holds(loot, 111208));
+                        loot.SourceSpawnPoolId = pool;
+                    }
+                    PickUp(h, loot);
+                    Assert.AreEqual(++held, W.Held(h, 111208));
+                }
+
                 foreach (var owner in new[] { ControlPoints.Bane, ControlPoints.Afs, ControlPoints.Bane })
                 {
                     points.SetOwner(site, owner, null);
@@ -63,19 +82,36 @@ namespace Rasa.Test.Missions.Descent
                     Assert.IsTrue(garrison.IsGarrison);
                     Assert.AreEqual(owner == ControlPoints.Afs, garrison.Suspended);
                     Assert.IsFalse(soldiers.Suspended);
-                    Spawn(map, 531168, 820018);
+                    Spawn(map, [.. guards, 820018]);
                     // Pool 531168 arrives by dropship. Advance its landing before checking the guards.
                     for (int phase = 0; phase < 6; phase++)
                         h.Objects.DropshipsWorker(map, 30000);
                     Assert.AreEqual(owner == ControlPoints.Bane,
                         Living(map).Any(c => c.SpawnPool == garrison && c.DbId == 531024));
-                    var loot = AshenScavengerTests.Kill(h, map, 820018, [820018]);
-                    Assert.IsTrue(Holds(loot, 111208));
-                    PickUp(h, loot);
+                    Collect(820018, 820018);
+                    if (owner == ControlPoints.Bane)
+                        foreach (var pool in guards)
+                            Collect(531024, pool);
+                    else
+                    {
+                        Assert.IsTrue(h.Manager.TryAbandon(h.Client, 1471));
+                        W.Reload(h);
+                        Assert.AreEqual(8U, W.Held(h, 111208));
+                        Accept(h, Npc(map, 510155), 1471);
+                    }
                     W.Reload(h);
-                    Assert.AreEqual(++held, W.Held(h, 111208));
+                    Assert.AreEqual(held, W.Held(h, 111208));
                     Assert.IsFalse(h.Client.Player.Missions[1471].Completeable);
                 }
+
+                foreach (var pool in guards.Take(5))
+                    Collect(531024, pool);
+                Assert.AreEqual(20U, W.Held(h, 111208));
+                Assert.IsTrue(h.Client.Player.Missions[1471].Completeable);
+                Assert.IsFalse(Holds(AshenScavengerTests.Kill(h, map, 531024, [531168]), 111208));
+                Assert.IsFalse(Holds(AshenScavengerTests.Kill(h, map, 820018, [820018]), 111208));
+                W.CompleteAndCheckReward(h, Npc(map, 510155), 1471, 0, 280000, 9400);
+                Assert.AreEqual(0U, W.Held(h, 111208));
             }
             finally
             {

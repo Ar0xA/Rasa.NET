@@ -415,6 +415,7 @@ namespace Rasa.Managers
             loot.Map = mapChannel;
             loot.Corpse = creature;
             loot.SourceCreatureDbId = creature.DbId;
+            loot.SourceSpawnPoolId = creature.SpawnPool?.DbId ?? 0;
             loot.CharacterId = owner.Player.Id;
             loot.AccountId = owner.AccountEntry?.Id ?? 0;
             loot.UnitOfWorkFactory = _gameUnitOfWorkFactory;

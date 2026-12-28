@@ -47,8 +47,7 @@ namespace Rasa.Game.Missions.Persistence
                 foreach (var binding in mission.Items.Values.OrderBy(binding => binding.ItemKey, StringComparer.Ordinal))
                 {
                     if (binding.Drop == null || binding.Drop.ChancePercent == 0 ||
-                        binding.Drop.MapContextId != client.Player.MapContextId ||
-                        !binding.Drop.CreatureIds.Contains(loot.SourceCreatureDbId))
+                        !AllowsSource(client, loot, binding.Drop))
                         continue;
                     var candidate = new QualifiedDrop(client.Player.Id, log, binding, 0);
                     if (!IsCurrentAssignment(client, candidate, missions, unit))
@@ -104,8 +103,11 @@ namespace Rasa.Game.Missions.Persistence
         }
 
         private static bool MatchesSource(Client client, LootDispenser loot, MissionItemBinding binding) =>
-            IsCurrentSource(client, loot) && binding.Drop.MapContextId == client.Player.MapContextId &&
-            binding.Drop.CreatureIds.Contains(loot.SourceCreatureDbId);
+            IsCurrentSource(client, loot) && AllowsSource(client, loot, binding.Drop);
+
+        private static bool AllowsSource(Client client, LootDispenser loot, MissionItemDropDefinition drop) =>
+            drop.MapContextId == client.Player.MapContextId && drop.CreatureIds.Contains(loot.SourceCreatureDbId) &&
+            drop.AllowsPool(loot.SourceSpawnPoolId);
 
         private static bool IsCurrentSource(Client client, LootDispenser loot)
         {
@@ -211,6 +213,29 @@ namespace Rasa.Game.Missions.Persistence
             private Dictionary<uint, uint> _classes;
             private HashSet<uint> _entityClasses;
 
+            private Dictionary<uint, Rasa.Structures.World.SpawnPoolEntry> _pools;
+
+            internal bool ValidPools(MissionItemDropDefinition drop)
+            {
+                if (drop.SpawnPoolIds == null)
+                    return true;
+                if (_unit.Spawnpools == null)
+                    return false;
+                _pools ??= _unit.Spawnpools.Get().ToDictionary(p => p.Id);
+                var covered = new HashSet<uint>();
+                foreach (var id in drop.SpawnPoolIds)
+                {
+                    if (!_pools.TryGetValue(id, out var pool) || pool.MapContextId != drop.MapContextId)
+                        return false;
+                    var slots = new[] { pool.Creature1Id, pool.Creature2Id, pool.Creature3Id,
+                        pool.Creature4Id, pool.Creature5Id, pool.Creature6Id };
+                    if (!slots.Any(drop.CreatureIds.Contains))
+                        return false;
+                    covered.UnionWith(slots);
+                }
+                return drop.CreatureIds.All(covered.Contains);
+            }
+
             internal WorldReferences(IWorldUnitOfWork unit)
             {
                 _unit = unit;
@@ -272,6 +297,8 @@ namespace Rasa.Game.Missions.Persistence
             {
                 if (MissionItemValidation.BindingError(binding) is { } error)
                     throw new MissionRuleException($"Mission {mission.MissionId}: {error}");
+                if (!references.ValidPools(binding.Drop))
+                    throw new MissionRuleException($"Mission {mission.MissionId}: item {binding.ItemKey} has an invalid source pool or creature.");
                 if (!maps.Contains(binding.Drop.MapContextId) || binding.Drop.CreatureIds.Any(id => !creatures.Contains(id)))
                     throw new MissionRuleException($"Mission {mission.MissionId}: item {binding.ItemKey} has a missing drop source or map.");
                 if (!templates.Contains(binding.ItemTemplateId) ||

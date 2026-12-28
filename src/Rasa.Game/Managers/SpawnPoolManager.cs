@@ -1360,7 +1360,8 @@ namespace Rasa.Managers
                     {
                         var drop = binding.Drop;
 
-                        if (drop == null || drop.ChancePercent == 0 || drop.MapContextId != mapContextId || !drop.CreatureIds.Any(creatures.Contains))
+                        if (drop == null || drop.ChancePercent == 0 || drop.MapContextId != mapContextId ||
+                            !drop.AllowsPool(pool.DbId) || !drop.CreatureIds.Any(creatures.Contains))
                             continue;
 
                         if (!log.Objectives.TryGetValue(drop.ObjectiveId, out var objective) || objective.State != MissionObjectiveState.Completed)

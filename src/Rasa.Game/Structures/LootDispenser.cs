@@ -64,6 +64,7 @@ namespace Rasa.Structures
         /// corpse's.
         /// </summary>
         internal uint SourceCreatureDbId { get; set; }
+        internal uint SourceSpawnPoolId { get; set; }
 
         /// <summary>
         /// The gibblet the loot was left on when its corpse went with loot still on it
