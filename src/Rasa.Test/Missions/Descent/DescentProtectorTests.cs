@@ -29,10 +29,10 @@ namespace Rasa.Test.Missions.Descent
             Assert.AreEqual(new Vector3(244, 170.93f, -284), pool.Position);
             Assert.AreEqual(4, (int)pool.Radius);
 
-            void Tick(int count)
+            void Tick(int count, int elapsed = 1000)
             {
                 h.MoveTo(new(232, 170.93f, -284));
-                SpawnPoolManager.Instance.SpawnPoolWorker(copy, 1000);
+                SpawnPoolManager.Instance.SpawnPoolWorker(copy, elapsed);
                 Assert.AreEqual(count, Alive(copy).Count(c => c.SpawnPool == pool));
                 Assert.IsFalse(Alive(template).Any(c => c.SpawnPool?.DbId == 820054));
             }
@@ -59,7 +59,7 @@ namespace Rasa.Test.Missions.Descent
             Assert.HasCount(2, guards);
             AshenScavengerTests.KillForGood(h, copy, guards[0]);
             h.UtcNow = h.UtcNow.AddMinutes(46);
-            Tick(1);
+            Tick(1, 120000);
             Assert.AreEqual(0L, pool.ClearedAtUtcMs);
             AshenScavengerTests.KillForGood(h, copy, guards[1]);
             Assert.IsTrue(pool.ClearedAtUtcMs > 0);
@@ -82,10 +82,12 @@ namespace Rasa.Test.Missions.Descent
                 Assert.AreEqual(1, h.Client.Player.Logos.Count(id => id == 402));
             }
 
-            h.UtcNow = h.UtcNow.AddMinutes(44);
-            Tick(0);
-            h.UtcNow = h.UtcNow.AddMinutes(1);
-            Tick(3);
+            // Mission 1772 registers the group as a public spawn. Its own
+            // cooldown runs from the last death, even in a squad instance.
+            Assert.AreEqual(120000L, pool.RespawnTime);
+            Assert.AreEqual(0L, pool.UpdateTimer);
+            Tick(0, 119999);
+            Tick(3, 1);
             Assert.AreEqual(0L, pool.ClearedAtUtcMs);
             Assert.AreEqual(1, Alive(copy).Count(c => c.SpawnPool == pool && c.DbId == 820054));
         }

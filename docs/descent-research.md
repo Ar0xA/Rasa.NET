@@ -754,3 +754,14 @@ Client objective 17728 requires the Forean Temple Protector and his holographic 
 **ESTIMATE 0.3** Pair name 10179 with Elder class 25605. Its mesh 38239 uses skeleton 13895 with animation families 864 and 931 for Forean lightning 203/1. Follow the Velon Hollow Elder precedent and action 750026 for range and cooldown. Use the local Warnet Queen's level 50, health, armor and damage range. Put two 820053 Gunners with the Elder in a 4 m radius at (244,170.93,−284), ahead of the Logos. The automatic pool waits for the solved puzzle, then uses squad refill timing. Pool 820054 identifies this encounter separately from the same Gunners on the bridge. Use the whole pool clear for objective 5.
 
 Map class 25593 places a dispenser base at (258.5,170.9,−283.9). LogosPreloader already supplies Function, row 402 at (258.4453,173.60647,−283.98047). Client class 25817 names Function and usabledata specifies argument 6. **ESTIMATE 0.3** Associate objective 8 with acquiring Function. Verify pre-owned Logos and return after a squad clear when wiring mission progress.
+
+### Set 11r · The Secret of Sanctus Grotto · 28 December 2026
+
+Mission 1772 uses client conversation 17663–17667 and objective pairs 17698–17705, 17727–17732 and 17742–17743. The [archived Vault walkthrough](https://web.archive.org/web/20080723153725/http://tabularasavault.ign.com/wiki/index.php/Sanctus_Grotto) puts Bowers at the beginning and end, gives 12,500 credits and describes four rare armor choices. Its checklist places retrieval before the Protector, while the detailed walkthrough has the player defeat the group, take the Logos and leave by the rear shortcut. [TaRapedia](https://tabularasa.fandom.com/wiki/The_Secret_of_Sanctus_Grotto) supports level 50, credits and puzzle order. No better evidence for the exact triggers or XP surfaced.
+
+ESTIMATE 0.3 for each reconstruction below.
+
+- Allow Bowers to offer on entry independently of 1770. Use 1 → 3 → 2 → 4 → 5 → 8 → 7 → 6, including the entrance discovery absent from the walkthrough. Check the squad field at the colossus and the solved puzzle inside the doorway. Use proximity on return before the reward conversation.
+- Use the six area centers, heights and radii recorded in DescentSecretV1 from client geometry. The first bridge span runs above another surface near x=154. Use the upper floor at y=167.7. The rear stair turns north at x=351.
+- Require the whole Protector group 820054 per text 17728. Treat the chamber Function shrine 402 as the artifact. Allow an already cleared group in this copy and prior Logos ownership to satisfy their respective steps.
+- Use 150,000 XP by comparison with the other Grotto missions. Choose templates 120579–120582 for the adjacent matching level 50 rare Stealth legs and Motor Assist, Reflective and Hazmat vests.

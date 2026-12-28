@@ -689,3 +689,16 @@ Both directions of the inner approach from (201,172.09,−284) to the shrine app
 **Assisted and normal playtests.** Neither run for the Protector. Test a wipe, re-entry, boss attacks, a guard killed last, a late arrival and the shrine after a clear. Check that the rear exit is reachable.
 
 **Western gap survey.** The route via navigation region 1 fails clearance at both tested seams. The walk from (−55,204.65,−53) to (−62,204.46,−59) passed, as did the walk from (−63.75,200.29,−69.5) to (−70,200.3,−73). Between these legs the ground drops 4.17 m across 10.64 m horizontally. Sampled arcs across the gap cleared the collision geometry. Actual jump speed, landing, the earlier link from the torch approach and onward travel remain unverified.
+
+### Set 11r · 1772 The Secret of Sanctus Grotto · 28 December 2026
+
+- [ ] Normal play through Bowers, the hidden path, temple and rear exit. Confirm markers, puzzle, all three enemies, prior Function ownership, wipe recovery and single payout.
+- Assisted play remains pending. Earlier assisted 1771 and 1773 results do not cover 1772.
+
+**Automated only.** On isolated SQLite 03800 the harness moved in 1 m increments across area boundaries and repositioned between them. It supplied 1771 history and puzzle inputs directly. Both closed gates withheld credit. Killing the Elder first left both guards required. Function shrine use advanced the objective. Abandon and reaccept after clear recognized both existing facts. All four choices passed failed-save recovery, payout, reload and duplicate rejection. The mission now references 820054 as a public spawn. The 11q squad timer result is superseded. With one guard alive the group stayed depleted. After the last death it remained empty at 119,999 ms and refilled at 120,000 ms.
+
+**Readiness remains open.** The 39-mission scan reported four failures on 1772. Three walks lack continuous evidence from Bowers to the colossus, from there to the bridge and from the rear stairs back to Bowers. The pool scan considers only zero-radius stops and arrival for region connectivity, leaving region 131 outside that set. A separate client-floor walk checked the sole spawn polygon from the anchor through (242.6,171.13,−280.4) to the shrine approach. Eleven measured paths passed both directions with 0.6 m lateral clearance from the bridge at (30,176.06,−286) through the chamber and up to (352,212.31,−190). This does not prove a continuous playable route. Earlier missing legs on 1461 and 1554 and the 1504 aggro risk remain.
+
+**Migration and regression checks.** The first upgrade failed a foreign key when an action referenced the next objective before it existed. Creating the objectives first fixed it. SQLite upgrade, rollback and re-upgrade reproduced 39 → 38 → 39 definitions and identical snapshots across 32 tables. A deliberate substitution of 403 for Function 402 failed the trigger check. The correct pin passed. The combined run passed 74 tests including paired provider operations, migration, inventory, indicator and Grotto cases. Actual MySQL execution and the full suite remain pending.
+
+The rear path continues from (352,212.31,−190) to (352,212.58,−172). A separate walk from (352,199,−164) joins the entrance route at (328,202.68,−169). The drop between those two walks needs verification before using it as a shortcut.

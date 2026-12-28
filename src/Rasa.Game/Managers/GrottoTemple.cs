@@ -172,6 +172,13 @@ namespace Rasa.Managers
                 _lastAlarm = now;
         }
 
+        internal static bool AllowsArea(MapChannel map, uint area) => area switch
+        {
+            1 => map.Temple != null,
+            4 => map.Temple?.Solved == true,
+            _ => true
+        };
+
         internal int Progress { get; private set; }
         internal bool Solved => Progress == Solution.Count;
 

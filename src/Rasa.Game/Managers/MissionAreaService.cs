@@ -100,6 +100,11 @@ namespace Rasa.Managers
                             area.MapContextId != client.Player.MapChannel.MapInfo.MapContextId)
                             continue;
 
+                        // A return through the rear exit must not bypass the two
+                        // squad gates on the approach to the Sanctus chamber.
+                        if (missionLog.MissionId == 1772 && !GrottoTemple.AllowsArea(client.Player.MapChannel, areaId))
+                            continue;
+
                         if (entered(area))
                             events.Add((missionLog.MissionId, areaId));
                     }
