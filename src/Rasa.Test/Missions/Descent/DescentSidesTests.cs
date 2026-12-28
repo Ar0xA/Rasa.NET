@@ -64,13 +64,10 @@ namespace Rasa.Test.Missions.Descent
             new(-1124.4f, 237.09384f, -671.4f),
         ];
 
-        internal static MapChannel TakeGangusWormhole(WildernessRuntimeTestHarness h)
+        internal static void LoadWormholes(WildernessRuntimeTestHarness h, params (MapChannel Map, uint Id)[] pads)
         {
-            var descent = h.Client.Player.MapChannel;
-            Assert.AreEqual(2047U, descent.MapInfo.MapContextId);
-            var maw = PlateauInstanceMaps.LoadMap(h, 2051);
             // These maps loaded after the harness initialized its teleporters.
-            foreach (var (map, id) in new[] { (descent, 406U), (maw, 346U) })
+            foreach (var (map, id) in pads)
             {
                 var row = h.World.TeleporterEntries.Single(t => t.Id == id && t.MapContextId == map.MapInfo.MapContextId);
                 Assert.AreEqual((byte)WaypointType.Wormhole, row.Type);
@@ -84,6 +81,14 @@ namespace Rasa.Test.Missions.Descent
                 h.Objects.Teleporters.Add(id, pad);
             }
             h.Objects.Wormholes.Load(h.World.WormholeLockEntries.AsNoTracking().ToArray());
+        }
+
+        internal static MapChannel TakeGangusWormhole(WildernessRuntimeTestHarness h)
+        {
+            var descent = h.Client.Player.MapChannel;
+            Assert.AreEqual(2047U, descent.MapInfo.MapContextId);
+            var maw = PlateauInstanceMaps.LoadMap(h, 2051);
+            LoadWormholes(h, (descent, 406), (maw, 346));
             Assert.IsLessThan(2f, Vector3.Distance(h.Client.Player.Position, descent.Teleporters[406].Position));
             h.Objects.SelectWaypoint(h.Client, new SelectWaypointPacket { MapInstanceId = 2051, WaypointId = 346 });
             Assert.IsNotNull(h.Client.PendingTransfer);

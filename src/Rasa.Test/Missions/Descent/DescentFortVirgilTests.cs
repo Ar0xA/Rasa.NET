@@ -22,20 +22,62 @@ namespace Rasa.Test.Missions.Descent
     {
         private static readonly Vector3 Wormhole = new(-349.69f, 713.75f, -741.15f);
 
-        internal static MapChannel Enter(WildernessRuntimeTestHarness h)
+        internal static MapChannel Enter(WildernessRuntimeTestHarness h) =>
+            EnterAt(h, PlateauInstanceMaps.LoadMap(h, 2047), Wormhole);
+
+        private static MapChannel EnterAt(WildernessRuntimeTestHarness h, MapChannel map, Vector3 start)
         {
-            var map = PlateauInstanceMaps.LoadMap(h, 2047);
             var client = h.Client;
             CellManager.Instance.RemoveFromWorld(client);
             client.Player.MapChannel.ClientList.Remove(client);
             client.Player.MapChannel = map;
             client.Player.RuntimeMapChannel = map;
-            client.Player.MapContextId = 2047;
+            client.Player.MapContextId = map.MapInfo.MapContextId;
             map.ClientList.Add(client);
-            h.MoveTo(Wormhole);
+            h.MoveTo(start);
             CellManager.Instance.AddToWorld(client);
             h.Drain();
             return map;
+        }
+
+        [TestMethod]
+        [DoNotParallelize]
+        public void FirstTripFromDivideOffersTheRosterWithoutAriekiOrDescentDiscovery()
+        {
+            using var h = WildernessRuntimeTestHarness.Create();
+            var divide = PlateauInstanceMaps.LoadMap(h, 1148);
+            var descent = PlateauInstanceMaps.LoadMap(h, 2047);
+            DescentSidesTests.LoadWormholes(h, (divide, 343), (descent, 406));
+            var client = h.Client;
+            var start = h.World.TeleporterEntries.Single(t => t.Id == 249 && t.MapContextId == 1148).Position;
+            EnterAt(h, divide, start);
+            var source = divide.Teleporters[343].Position;
+            var path = divide.NavMesh.FindPath(start, source, out var complete);
+            Assert.IsTrue(complete);
+            var track = DescentWalk.CheckLegs(divide, [path.Prepend(start).ToArray()]).Single();
+            Assert.IsFalse(h.Objects.Wormholes.IsOpen(client.Player, 343, 348), "Arieki still locked");
+            var destinations = h.World.TeleporterEntries.Where(t => t.MapContextId == 2047).Select(t => t.Id).ToArray();
+            Assert.IsFalse(client.Player.GainedWaypoints.Any(w => destinations.Contains(w.WaypointId)));
+            var select = new SelectWaypointPacket { MapInstanceId = 2047, WaypointId = 406 };
+            h.Objects.SelectWaypoint(client, select);
+            Assert.IsNull(client.PendingTransfer, "Too far from 343 at the dropship");
+            foreach (var point in track)
+                h.MoveTo(point);
+            Assert.IsLessThan(2f, Vector3.Distance(client.Player.Position, source));
+            var window = h.Objects.CreateListOfWormholes(client, 343);
+            Assert.AreEqual(406U, window[2047].Waypoints.Single().WaypointId);
+            h.Objects.SelectWaypoint(client, select);
+            Assert.IsNotNull(client.PendingTransfer);
+            Assert.AreEqual(descent.Teleporters[406].Position + Vector3.UnitY, client.PendingTransfer.DestinationPosition);
+            Assert.IsFalse(h.Drain().OfType<DispenseRadioMissionPacket>().Any(p => p.MissionId == 1496));
+
+            // AssignPlayer normally marks this during transfer.
+            client.MissionArrivalPending = true;
+            h.Maps.MapLoaded(client);
+            Assert.AreSame(descent, client.Player.MapChannel);
+            var offer = h.Drain().OfType<DispenseRadioMissionPacket>().Single(p => p.MissionId == 1496);
+            Assert.IsFalse(offer.ForceDialog);
+            Assert.IsTrue(h.Manager.TryAcceptRadioMission(client, 1496));
         }
 
         [TestMethod]

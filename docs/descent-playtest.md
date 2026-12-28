@@ -1157,3 +1157,9 @@ The client reached Merrick with 20 markers after the 108-sample final walk. The 
 **Automated** Reproduced the old suite's eighth failure with the eleven-waypoint expectation. The updated title, Descent mission and Choosing Sides tests passed 18/18. The clean build separately passed all nine waypoint title tests. The full rerun is pending.
 
 **Normal** Reviewed 67 private Descent database copies. None contained a character linked to a player-level game account. Copies may share the same characters. No new client run, no changed privileges and no normal check closed. The next route to test starts at Divide 343.
+
+### Set 13j · First arrival from Divide · 28 December 2026
+
+**Automated** The harness starts at Foreas Base pad 249 with no gained Descent destinations. A remote selection fails. After walking the sampled route to 343, the window lists 406 while travel to 348 remains locked. No 1496 call appears before loading. The harness supplies the deferred arrival flag normally set by AssignPlayer. MapLoaded sends one optional call and acceptance succeeds. All 25 Fort Virgil, Choosing Sides and world wormhole checks passed. The clean build separately passed the Divide and Gangus arrival tests.
+
+**Normal** Pending. The harness supplies the starting position. A player arriving on foot from Wilderness still needs to reach Foreas Base. The first automatic paths from links 10 and 11 failed client clearance or navigation checks. No new assisted client run.
