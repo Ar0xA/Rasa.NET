@@ -904,3 +904,13 @@ Two new cases clear all three before speaking to Bowers. With the chamber empty,
 ### Set 12j · Shared chamber and personal progress · 28 December 2026
 
 DescentSecretV1 separates the current instance's pool clear (5) from each character's acquisition of Logos 402 (8) and the two exit crossings (7 and 6). The new LateMemberUsesCurrentChamberClearButNeedsOwnFunction case keeps the leader on 1772 while the guest accepts and completes the exit route. The leader still has 7 active, needs both crossings and can collect the reward only once. After the leader turns in, the guest's journal is still active and ready for turn-in. All 13 DescentSecretTests passed. No gameplay values or estimates changed.
+
+### Set 12k · Squad revival and the selected target · 28 December 2026
+
+The first assisted Gunner trial showed hits with zero final damage and the immune flag set in PerformRecovery. ChatCommandsManager.ImmuneCommand uses the selected actor and falls back to the player. The bot still had an NPC selected after accepting 1772. Its reply named the NPC. The corrected probe sends ClearTargetId with an empty tuple before disabling immunity and checks the player reply. The earlier run cannot establish Gunner damage or survival.
+
+PlayerDeath.ReviveMe resolves the squad entrance in Sanctus Grotto. The extended harness puts both members on objective 5 before the Protector dies. After both die it checks a named graveyard for the leader and the default destination for the guest. Both return to (438, 234.95, −168) in the original copy with 5 still active. The same two Gunners survive and clearing them advances both journals to 8. All 13 DescentSecretTests passed. No gameplay estimates changed.
+
+The separate simulated fatal fall produced UpdateHealth(0), ActorKilled and PlayerDead with hospital 36 at the entrance. The observer had relied on a creature StateChange to flag death, so it never requested revival in that attempt. PlayerDeath.AtZero sends the hospital list through PlayerDead to the affected client. The revised disposable observer listens for PlayerDead and Revived. FallDamage.DamageFor uses 5% of maximum health per metre beyond 10 m. The assisted command supplies a drop distance directly to Apply and cannot validate a physical jump or landing.
+
+DynamicObjectManager.TryLockForUse refused the leader while the guest held shrine 2946. The server log identified the holder and the wire reply matched PmCannotPerformActionNow (14). The regression now checks that only the first user advances and the other can retry in the same copy. The protocol run separately verified retry after reconnecting.

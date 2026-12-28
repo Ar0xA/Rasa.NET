@@ -100,6 +100,18 @@ namespace Rasa.Test.Missions.Descent
             Assert.AreEqual(MissionObjectiveState.Incomplete, player.Missions[Mission].Objectives[5].State);
             Tick();
             Assert.HasCount(3, Group());
+            using var mate = replace ? null : new Mate(h, copy, player.Position);
+            if (mate != null)
+            {
+                mate.Client.MissionAreaService = new MissionAreaService(() => h.Manager);
+                mate.Accept(Npc(copy, 510194), Mission);
+                CrossArea(mate.Client, mate.Beside, new(-21, 184, -48), 12);
+                CrossArea(mate.Client, mate.Beside, new(30, 176, -286), 24);
+                CrossArea(mate.Client, mate.Beside, new(100, 167, -286), 16);
+                CrossArea(mate.Client, mate.Beside, new(198, 172, -286), 10);
+                mate.Beside(player.Position);
+                Assert.AreEqual(MissionObjectiveState.Incomplete, mate.Of(Mission, 5));
+            }
             AshenScavengerTests.KillForGood(h, copy, Group().Single(c => c.DbId == 820054));
             Tick();
             Assert.HasCount(2, Group());
@@ -140,10 +152,11 @@ namespace Rasa.Test.Missions.Descent
             }
             else
             {
-                using var mate = new Mate(h, copy, player.Position);
+                var gunners = Group().Select(c => c.EntityId).OrderBy(id => id).ToArray();
                 var squad = new[] { h.Client, mate.Client };
                 foreach (var client in squad)
                 {
+                    Assert.AreEqual(MissionObjectiveState.Incomplete, client.Player.Missions[Mission].Objectives[5].State);
                     client.Player.Attributes[Attributes.Health].Current = 0;
                     PlayerDeath.AtZero(copy, client.Player, null);
                     Assert.AreEqual(CharacterState.Dead, client.Player.State);
@@ -155,10 +168,11 @@ namespace Rasa.Test.Missions.Descent
                     foreach (var client in squad)
                     {
                         var grave = PlayerDeath.GraveyardsFor(copy, client.Player).Single();
-                        PlayerDeath.ReviveMe(client, (int)grave.Id);
+                        PlayerDeath.ReviveMe(client, client == h.Client ? (int)grave.Id : null);
                         Assert.AreNotEqual(CharacterState.Dead, client.Player.State);
                         Assert.AreEqual(new Vector3(438, 234.95f, -168), client.Player.Position);
                         Assert.AreSame(copy, client.Player.MapChannel);
+                        Assert.AreEqual(MissionObjectiveState.Incomplete, client.Player.Missions[Mission].Objectives[5].State);
                     }
                 }
                 finally
@@ -167,15 +181,40 @@ namespace Rasa.Test.Missions.Descent
                 }
                 Tick();
                 Assert.IsTrue(copy.CavernDoor.IsDestroyed);
-                Assert.HasCount(2, Group());
+                CollectionAssert.AreEqual(gunners, Group().Select(c => c.EntityId).OrderBy(id => id).ToArray());
+                mate.Beside(player.Position);
             }
 
             Assert.AreEqual(MissionObjectiveState.Incomplete, player.Missions[Mission].Objectives[5].State);
             foreach (var enemy in Group())
                 AshenScavengerTests.KillForGood(h, copy, enemy);
             Tick();
+            if (mate != null)
+            {
+                mate.Settle(copy);
+                Assert.AreEqual(MissionObjectiveState.Incomplete, mate.Of(Mission, 8));
+            }
             Assert.AreEqual(MissionObjectiveState.Incomplete, player.Missions[Mission].Objectives[8].State);
-            PlateauTrinityBridgeLogosTests.UseShrine(h, copy, copy.DynamicObjects.OfType<Logos>().Single(l => l.Id == 402));
+            var shrine = copy.DynamicObjects.OfType<Logos>().Single(l => l.Id == 402);
+            if (mate != null)
+            {
+                // Both players reach Function together. The second use must wait for the first channel.
+                mate.Beside(shrine.Position);
+                h.MoveTo(shrine.Position);
+                foreach (var client in new[] { mate.Client, h.Client })
+                    h.Objects.RequestUseObjectPacket(client, new RequestUseObjectPacket
+                    {
+                        EntityId = shrine.EntityId, ActionId = ActionId.UseObject, ActionArgId = DynamicObjectManager.LogosUseArgId
+                    });
+                Assert.AreSame(mate.Client.Player, shrine.UsedBy);
+                ActorActionManager.Instance.DoWork(copy, 10001);
+                mate.Settle(copy);
+                Assert.AreEqual(MissionObjectiveState.Incomplete, mate.Of(Mission, 7));
+                Assert.IsFalse(player.Logos.Contains(402));
+                Assert.AreEqual(MissionObjectiveState.Incomplete, player.Missions[Mission].Objectives[8].State);
+            }
+            PlateauTrinityBridgeLogosTests.UseShrine(h, copy, shrine);
+            Assert.AreEqual(MissionObjectiveState.Incomplete, player.Missions[Mission].Objectives[7].State);
             Enter(new(351, 186, -265), 11);
             Enter(new(312, 204, -183), 7);
             var captain = Npc(copy, 510194);

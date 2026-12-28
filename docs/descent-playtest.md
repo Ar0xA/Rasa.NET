@@ -888,3 +888,13 @@ Two level-50 protocol clients started near link 820103 in isolated Descent. Both
 Both journals completed 1, 3, 2, 4, 5, 8, 7, 6. The guest received the reward 133 ms before the leader. Each had one reward event, one rewarded history record, Logos 402, one item 120579 and a 12,500-credit payment. The leader gained 15 additional credits. Neither character gained XP at the cap.
 
 Assistance included starting positions set in the disposable database, invisibility, immunity, 16 leader and nine guest jumps within maps, and three GM kills by the leader. This run covers late entry and acceptance by an existing party member. Squad wipe, normal combat and normal travel remain open.
+
+### Set 12k · Assisted 1772 squad wipe · 28 December 2026
+
+Two level-50 protocol clients entered the same isolated copy, accepted 1772 and reached objective 5. The leader killed the Protector first. After clearing both clients' NPC selections and confirming immunity was off, the probe applied simulated fall damage (29.95 m). The guest received 13 nonzero Gunner hits totaling 4,825 against 28,350 armor. Both players survived that interval. A second simulated fall (30 m) forced both deaths. Neither death packet named an attacker.
+
+Both players were dead before either revived. Both requested the default destination, returned to hospital 36 at (438, 234.95, −168) and kept objective 5. On returning to the chamber, both saw the Protector dead and the original Gunners 3003 and 3004 alive. The leader killed those two and both journals advanced to Function.
+
+This was an assisted recovery test with teleports, temporary invisibility and immunity, GM kills and simulated falls. It does not establish normal combat difficulty, physical fall damage or unassisted recovery.
+
+**Competing shrine requests.** The guest started using Function first and finished the mission. The leader received UserActionFailed (80, 6, 14), remained on 8 and could not finish on the first attempt. Resuming the saved journal in a separate copy of the stopped test environment, the leader used Function again and completed the exit without repeating the encounter. Each character received one 12,500-credit payout, one item 120579, Logos 402 and one rewarded history record. The leader also gained 13 credits from combat. Both were at the XP cap.
