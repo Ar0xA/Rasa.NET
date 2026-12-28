@@ -911,3 +911,22 @@ The worker regression checks the 30,000 ms threshold independently of network an
 The western run used seven GM jumps in total, including the remaining five crate approaches. It stopped after objective 1. Packet counters ran from one through six and SQLite recorded seven parts in both the inventory and the assignment ledger. This includes Hatch's reference sample.
 
 **Automated checks.** All 66 selected Holding Point, reinforcement, group credit, Rivasa, Fault Lever and Descent passage checks passed. Two harness characters collected their own parts and exchanged them with Hatch. The first took cover while the second still held five detonators. The eastern soldier returned on schedule, the western soldier remained in place, and the final character taking cover withdrew both. A two-client protocol run of this scenario remains open.
+
+### Set 12m · Assisted paired Holding Point run · 28 December 2026
+
+Two level-50 clients formed a party in Descent and used 820101 to enter Refuge 2. The guest had seeded 1552 history. Each character used invisibility, immunity and 17 in-map jumps. The first paired run stopped short after the observer reacted to the other player's action. The repeat waited for each character's own counter.
+
+Both counters advanced from one through six independently on each client. The assignment ledger showed each player accumulating seven parts including the sample, exchanging them for six detonators and spending them one by one. The leader took cover before the guest planted the last charge. One visible soldier remained until 814 ms after the guest's crossing. Each client completed 1, 3, 2, 4 and received 9,600 credits and one Leech Gun (115842). Neither retained extra parts or detonators. Normal squad combat remains open.
+
+**Solo approach and cover.** Resumed the Set 12l seven-part save in a separate isolated kit. The character returned the parts to Hatch, walked from Hatch to the junction in 62.196 seconds, used GM jumps to reach the six charge sites and returned to the junction by GM jump. The reverse walk took 62.124 seconds. Cover completed 4.852 seconds into that walk, followed by the turn-in at Hatch. Both walks ran with visibility and death enabled and immunity off. Neither saw an attack recovery or knockback. The run used eight jumps overall and paid one Leech Gun.
+
+**Solo crate walks.** Each round trip below started and ended at (−206, 11.97, −75) and included one crate interaction. The clients were visible, vulnerable and able to die. They used GM jumps to reach the junction and skipped other travel. Sets 12l and 12m together cover all six branches across separate assisted runs.
+
+| Crate | Seconds | Knockbacks | Soldier attack recoveries targeting the player |
+| --- | ---: | ---: | ---: |
+| 4 | 62.4 | 1 | 2 |
+| 5 | 50.0 | 0 | 1 |
+| 2 | 55.1 | 0 | 0 |
+| 3 | 49.4 | 1 | 2 |
+
+The first crate 2 attempt recorded a knockback during use, followed by six more attacks. It earned crate credit but the observer stopped before the return walk. A second attempt stopped after the movement helper approached the crate at X = −257, three metres beyond the survey endpoint. The successful run walked back to X = −260 in half-metre steps before following the reverse path. The successful crate 2 round trip did not reproduce the earlier attacks.

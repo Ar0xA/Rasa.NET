@@ -77,7 +77,9 @@ namespace Rasa.Test.Missions.Descent
         }
 
         [TestMethod]
-        public void TakingCoverKeepsReinforcementsForTheRunnerStillPlanting()
+        [DataRow(false)]
+        [DataRow(true)]
+        public void TakingCoverKeepsReinforcementsForTheRunnerStillPlanting(bool leaderTurnsInEarly)
         {
             using var h = WildernessRuntimeTestHarness.Create();
             var map = Enter(h);
@@ -133,6 +135,15 @@ namespace Rasa.Test.Missions.Descent
             Assert.AreNotSame(east, Soldier(820047));
             Assert.AreSame(west, Soldier(820046));
 
+            if (leaderTurnsInEarly)
+            {
+                W.CompleteAndCheckReward(h, hatch, 1556, 2, 280000, 9600);
+                mate.Settle(map);
+                CheckWaves(map, 2);
+                Assert.AreEqual(5U, mate.Held(111201));
+                Assert.AreEqual(0U, mate.Held(115842));
+            }
+
             for (int i = 2; i <= 6; i++)
                 mate.Use(map, Site(map, mate.Client.Player.Id, $"charge-{i}"), 1);
             Assert.AreEqual(0U, mate.Held(111201));
@@ -147,7 +158,21 @@ namespace Rasa.Test.Missions.Descent
             CheckWaves(map, 0);
             Tick(30000);
             CheckWaves(map, 0);
-            Assert.IsTrue(h.Client.Player.Missions[1556].Completeable);
+
+            mate.Beside(hatch.Position);
+            Assert.IsTrue(h.Manager.CompleteOfferedMission(mate.Client, hatch.EntityId, 1556, 3));
+            mate.Settle(map);
+            Assert.IsFalse(h.Manager.CompleteOfferedMission(mate.Client, hatch.EntityId, 1556, 3));
+            Assert.AreEqual(1U, mate.Held(115843));
+            Assert.AreEqual(0U, W.Held(h, 115843));
+            if (!leaderTurnsInEarly)
+            {
+                Assert.IsTrue(h.Client.Player.Missions[1556].Completeable);
+                W.CompleteAndCheckReward(h, hatch, 1556, 2, 280000, 9600);
+            }
+            Assert.AreEqual(1U, W.Held(h, 115842));
+            Assert.AreEqual(0U, mate.Held(115842));
+            CheckWaves(map, 0);
         }
 
         [TestMethod]
