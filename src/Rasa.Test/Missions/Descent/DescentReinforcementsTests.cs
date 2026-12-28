@@ -1,12 +1,18 @@
+using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Numerics;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Rasa.ClientData;
 using Rasa.Data;
 using Rasa.Managers;
+using Rasa.Navigation;
+using Rasa.Test.Missions.Ashen;
 using Rasa.Test.Missions.Wilderness;
 using static Rasa.Test.Missions.Marshes.MarshesFalconHoldTests;
 using static Rasa.Test.Missions.Marshes.MarshesPaludosTests;
 using E = Rasa.Test.Missions.Marshes.MarshesEscortsTests;
+using F = Rasa.Test.Missions.Marshes.MarshesClientFloorTests;
 using W = Rasa.Test.Missions.Wilderness.WildernessRanjaGorgeTests;
 
 namespace Rasa.Test.Missions.Descent
@@ -14,6 +20,73 @@ namespace Rasa.Test.Missions.Descent
     [TestClass]
     public class DescentReinforcementsTests
     {
+        internal static Vector3[] MaddoxToAntaeus() =>
+        [
+            new(132.37f, 382.6f, 589.21f), new(131.2f, 382.6f, 589.6f), new(129.2f, 382.6f, 589.6f),
+            new(116.8f, 382.6f, 587.6f), new(107.6f, 382.6f, 587.6f), new(98.8f, 382.6f, 587.8f),
+            new(99.2f, 382.6f, 589.6f), new(101.6f, 382.6f, 596.4f), new(104.0f, 386.8f, 604.0f),
+            new(106.0f, 387.8f, 604.0f), new(121.2f, 393.4f, 598.8f), new(125.2f, 393.6f, 599.6f),
+            new(126.0f, 393.6f, 600.4f), new(126.8f, 393.4f, 603.2f), new(129.5f, 392.6f, 629.7f),
+        ];
+
+        internal static Vector3[] CatoToShaw() =>
+        [
+            new(-248.4f, 672.884f, -323.4f), new(-301.5f, 668.2f, -270.9f), new(-294.0f, 668.2f, -268.0f),
+            new(-293.2f, 668.2f, -267.6f), new(-293.2f, 668.2f, -260.4f), new(-294.25f, 664.806f, -237.95f),
+            new(-323.6f, 653.2f, -211.2f), new(-327.2f, 651.2f, -209.2f), new(-335.0f, 648.003f, -205.0f),
+            new(-395.2f, 623.2f, -188.4f), new(-398.48f, 619.779f, -183.925f), new(-410.0f, 615.594f, -177.0f),
+            new(-414.8f, 613.8f, -172.4f), new(-418.0f, 611.6f, -168.8f), new(-420.0f, 610.2f, -166.4f),
+            new(-419.6f, 609.0f, -165.2f), new(-412.4f, 606.0f, -155.2f), new(-410.8f, 606.2f, -155.2f),
+            new(-390.8f, 606.8f, -168.8f), new(-386.8f, 606.8f, -170.8f), new(-380.8f, 607.2f, -171.2f),
+            new(-380.0f, 607.378f, -171.2f), new(-373.6f, 607.4f, -171.2f), new(-268.4f, 596.8f, -166.0f),
+            new(-254.8f, 587.86f, -161.0f), new(-278.0f, 579.465f, -125.0f), new(-278.4f, 579.4f, -124.8f),
+            new(-306.8f, 518.8f, -10.0f), new(-308.0f, 515.6f, -2.4f), new(-308.4f, 514.2f, 2.4f),
+            new(-308.4f, 511.2f, 9.6f), new(-308.0f, 510.4f, 11.6f), new(-305.6f, 506.2f, 20.0f),
+            new(-304.0f, 505.8f, 20.0f), new(-303.2f, 505.6f, 20.0f), new(-301.2f, 505.4f, 19.6f),
+            new(-296.8f, 505.2f, 16.0f), new(-290.0f, 504.0f, 9.6f), new(-286.0f, 500.8f, 5.6f),
+            new(-279.6f, 497.0f, -0.8f), new(-170.0f, 441.2f, -113.2f),
+        ];
+
+        [TestMethod]
+        [DoNotParallelize]
+        public void MaddoxToShawViaDiscoveredWaypointsHasClearApproaches()
+        {
+            const string zone = "adv_foreas_valverde_descent";
+            using var meshes = new MeshLibrary(F.ClientData(), F.MeshCsv());
+            var geometry = MapGeometry.Load(Path.Combine(F.ClientData(), "maps", zone), meshes, 1);
+            using var h = WildernessRuntimeTestHarness.Create();
+            var map = DescentFortVirgilTests.Enter(h);
+            var files = NavMeshManager.LoadFiles(Path.Combine(F.RepositoryRoot(), "navmesh"), zone);
+            Assert.IsNotNull(files.Cover, files.CoverError);
+            Assert.IsNotNull(files.NavMesh, files.NavMeshError);
+            map.Cover = files.Cover;
+            map.NavMesh = files.NavMesh;
+
+            var approach = MaddoxToAntaeus();
+            var descent = CatoToShaw();
+            Assert.IsLessThan(3f, Vector3.Distance(Npc(map, 820024).Position, approach[0]));
+            Assert.IsLessThan(3f, Vector3.Distance(Npc(map, 820032).Position, descent[^1]));
+            foreach (var (id, point) in new[] { (211U, approach[^1]), (361U, descent[0]) })
+            {
+                var pad = h.World.TeleporterEntries.Single(t => t.Id == id && t.MapContextId == 2047);
+                Assert.AreEqual((byte)WaypointType.Waypoint, pad.Type);
+                Assert.IsLessThan(1f, Vector3.Distance(pad.Position, point));
+            }
+
+            foreach (var leg in new[] { approach, descent, approach.Reverse().ToArray(), descent.Reverse().ToArray() })
+            {
+                var samples = new List<Vector3>();
+                var error = AshenFixBTests.ClientFloorLine(geometry, leg, leg[^1], halfWidth: .6f, track: samples, rampFoot: true);
+                Assert.IsNull(error, $"{leg[0]} to {leg[^1]}: {error}");
+                for (var i = 1; i < samples.Count; i++)
+                {
+                    Assert.IsTrue(MovementChecks.IsSupported(map, samples[i]), $"No support at {samples[i]}");
+                    Assert.IsFalse(MovementChecks.ThroughGeometry(map.Cover, samples[i - 1], samples[i]),
+                        $"Server collision from {samples[i - 1]} to {samples[i]}");
+                }
+            }
+        }
+
         [TestMethod]
         public void DeadlineStartsAtShawAndReleasesBothSoldiers()
         {

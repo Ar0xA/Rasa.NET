@@ -757,3 +757,9 @@ dotnet test src/Rasa.Test --filter 'FullyQualifiedName~DescentMissionTests|Fully
 ```
 
 The MySQL test creates and drops its own unique world database. Without the variable it reports inconclusive. A scratch expectation of 3 m failed against the actual 2 m bridge extent. Restoring 2 m gave two passes and the expected MySQL skip without the socket. No assisted or normal playtest ran in this batch.
+
+### Set 11x · Raging Inferno 1461 · 28 December 2026
+
+**Automated checks.** Seven focused checks passed, including a scratch obstruction probe. The client-floor test checks 0.6 m half-width, ramp transitions, server support and server collision both ways. The five-map audit now accepts 1461 via 211 to 361. All 1,027 declared legs passed. The overall audit still fails on the 1772 pool and two walks. The 1554 arrival still lacks a verified route. No new assisted or normal completion.
+
+- [ ] With both waypoints available, walk west from Maddox via X/Z (98.8, 587.8), climb the ramp through (104, 604) and use Antaeus Hollow 211 to Camp Cato 361. Follow the [surveyed bends](descent-research.md#set-11x--maddox-to-shaw--28-december-2026) via (−301.5, −270.9), (−335, −205), (−410, −177), (−380, −171), (−254.8, −161), (−278, −125) and (−304, 20) to Shaw. Check the timer starts at dispatch. Test travel without discovered waypoints separately.

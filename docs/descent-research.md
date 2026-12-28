@@ -795,3 +795,9 @@ The zone cross-reference now includes all 39 enabled Descent revision IDs in 039
 The remote heads still matched development 633781a7 and abyss_quests fa02104c. Used the MySQL 8.4 line from compose.mysql.yml with Community Server 8.4.13 on a private Unix socket, networking and X Protocol disabled. Applied the EF world migrations directly. Server startup does not apply them.
 
 A fresh world and an independent world stopped at 20271224000200_Abyss_recharger_geometry then upgraded to 20271227003900_Descent_bridge produced the same 658 migration IDs. Compared sorted MySQL result rows for descent_1_16_5 in all 19 tables with content_revision. All 1,194 rows matched. SQLite at 03900 matched the per-table counts. This comparison excludes unversioned rows such as NPCs and teleporters. The shared rollback test separately checks selected world changes. No content estimates or migration changes.
+
+### Set 11x · Maddox to Shaw · 28 December 2026
+
+The five-map search tried 211 to 187 and hit a 56° slope. Reused the [Camp Cato survey](#inferno-route-and-abandonment-checks) from waypoint 361 and followed the lower road to Shaw. The new route uses the same corners in both directions. The bend at X/Z (−254.8, −161) passed both ways with ramp checks. At Antaeus Hollow the navmesh corner (98.8, 588) produced a knee obstruction near (102.1, 587.9). Moving the bend to (98.8, 587.8) cleared it. Restoring the original corner in a separate probe reproduced the obstruction.
+
+The 209 outbound samples from Maddox and 1,646 from Camp Cato cover about 107 m and 877 m respectively. Checked all six creature slots on map 2047 against 03900. The nearest of 69 faction-zero pool centres was 531158 at 260.34 m on the first walk and 592293 at 170.33 m on the second. Subtracting each pool radius still left over 100 m in 3D at every sample. Patrols, contested waypoints and normal combat need client checks. These are survey points only. No NPC, mission or map data changed.
