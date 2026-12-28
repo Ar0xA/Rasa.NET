@@ -1058,3 +1058,21 @@ Neither client received a movement correction after the wormhole. Each recorded 
 Run 121755-A resumed at 2/20. After Bane takeover the client collected 15 more around the six garrisons and three from the original group. One further original soldier gave no marker. Across both runs, 20 marker loot packets matched 20 pickups and counter values 1 through 20 in order. The saved stack and counter reached 20 and the mission was ready to turn in. Merrick (package 1457) paid 9,400 credits and choice 1 of 4 (template 36359). The saved stack was gone and one completion was recorded. XP stayed at the level 50 threshold of 103,410,000. The 280,000 XP reward is covered by the automated test.
 
 **Normal** Pending. These runs bypassed the offer, travel, combat and natural ownership changes. Check the return to Merrick and whether players can identify qualifying soldiers in the game client.
+
+### Set 12z · Soldier road to Merrick · 28 December 2026
+
+**Automated** The terrain test follows the southern detour and applies passage proximity checks from the soldier area through all three rooms. It checks boarding distance, hold, arrival, acknowledgement, return suppression and arrival within one metre of Merrick. Substituting 939 for the expected 941 landing in a scratch build failed at arrival. Restoring 941 passed. The alternate Lower crossing also passed the floor, body clearance, support and collision checks both ways.
+
+**Visible assisted trials** Each used a GM move to the start, then enabled visibility, damage and death. No mission progressed. The two Lower trials forced Bane ownership of point 37.
+
+| Run | Segment | Result |
+| --- | --- | --- |
+| 122614-A | Ridge by 531169, 311 samples each way | Nearest sampled soldiers at 19.64 and 18.96 m. No targeting or damage. |
+| 122813-A | Lower road via 303, 910 samples each way | Seven mortar hits from 592305 and eight from 592307. No displacement or death. |
+| 123022-A | Alternate crossing, 622 samples each way | Nearest sampled mortar about 22 m both ways. Several defenders targeted the client. No health loss, mortar recovery against the player or movement correction. |
+
+**Protected assisted return** Run 122207-A staged 20 markers at the soldiers. The first replay stopped at 937 because the script counted the start and end packets as two trips. The trace confirmed one transfer. After correcting that check, run 123448-A restarted from the soldier save with invisibility and immunity. It walked the southern bend and the original Lower road via 303. All 31 outdoor checkpoints matched. The only server moves were 936 → 937, 938 → 939 and 940 → 941 after holds of 3,101, 3,100 and 3,099 ms. No GM travel was used during the replay.
+
+The client reached Merrick with 20 markers after the 108-sample final walk. The saved position matched the endpoint within 1 cm. The markers were consumed, one completion was recorded and the client received 9,400 credits and template 36359. Elapsed 9 min 35 s.
+
+**Normal play** Pending. Check the original road and the alternate crossing under changing ownership, including pursuing enemies. Verify discovery, survival, passage use and hand-in without assistance.
