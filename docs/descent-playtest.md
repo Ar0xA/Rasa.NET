@@ -1171,3 +1171,11 @@ The client reached Merrick with 20 markers after the 108-sample final walk. The 
 **Automated migration** On 04000 the world-wide Hunter guard failed at Kai Zul. Sarbuk was unarmed as well. On 04100 the original guard passed. SQLite and socket-only MySQL 8.4.13 both passed fresh migration, rollback to Abyss and upgrade. The round trip also checks that an existing alternative weapon survives upgrading and rolling back 04100. Replaying the SQLite statements twice per direction produced no duplicates. Ten Drill and Hunter tests and five Inferno tests passed. The provider comparison initially failed on the earlier SQLite-only Fort Virgil rollback. All 62 cases passed after checking the exact extra SQL restoring three coordinates and retaining comparison of every shared operation.
 
 **Normal** All 39 checks remain open. No new assisted or normal client run. For 1468 and 1505 verify shield draw and reflection during combat on 04100, then confirm kill credit. Earlier assisted kills predate the shield fix.
+
+### Set 13l · Hunter combat on 04100 · 28 December 2026
+
+**Automated** All 16 targeted checks passed. The clean build also passed the four mission cases. Kai Zul drew and reflected in both control point ownership sequences for 1468. Sarbuk did so before or after the soldiers in 1505. Rear shots landed without reflection. The existing kill helper then triggered objective progression and the missions paid out. The squad member still had to reach Dockery for personal credit.
+
+**Normal** All 39 checks remain open. No assisted or normal client run. For 1468 and 1505 still verify client visuals, survival and kill credit during an ordinary fight. The harness moves the shooter and supplies the lethal step.
+
+**Regression status** The older full run on 4b0a8608 recorded 9,275 passes, five skips and ten failures. One failure came from using a temporary SDK pin of 10.0.403. A separate clean build of Set 13l with the committed SDK 10.0.404 passed the 17 targeted checks including SDK compatibility. All ten previously failing tests also passed when rerun by name and matched against the original report. The full rerun on Set 13l sources is still running with binaries built using 10.0.403.

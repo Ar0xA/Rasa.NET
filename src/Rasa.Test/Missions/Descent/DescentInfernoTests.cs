@@ -140,7 +140,10 @@ namespace Rasa.Test.Missions.Descent
                 Assert.HasCount(3, attackers);
                 void Defeat(Creature target)
                 {
-                    h.MoveTo(target.Position);
+                    if (target == boss)
+                        DescentDrillTests.CheckHunterInCombat(h, copy, target);
+                    else
+                        h.MoveTo(target.Position);
                     AshenScavengerTests.KillForGood(h, copy, target);
                     SpawnPoolManager.Instance.SpawnPoolWorker(copy, 0);
                     h.Drain();

@@ -6,6 +6,7 @@ using Rasa.Data;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Rasa.Game;
 using Rasa.Managers;
+using Rasa.Packets.MapChannel.Server;
 using Rasa.Structures;
 using Rasa.Structures.World;
 using Rasa.Test.Missions.Wilderness;
@@ -20,6 +21,43 @@ namespace Rasa.Test.Missions.Descent
     public class DescentDrillTests
     {
         private static readonly uint[] Pools = { 820025, 820026, 820027, 820028 };
+
+        internal static void CheckHunterInCombat(WildernessRuntimeTestHarness h, MapChannel map, Creature hunter)
+        {
+            var player = h.Client.Player;
+            Assert.AreEqual(HunterShield.ShieldWeaponClass, (uint)hunter.AppearanceData[EquipmentData.Weapon].Class);
+            Assert.IsFalse(HunterShield.IsUp(hunter));
+            h.MoveTo(hunter.Position + 3 * AbilityManager.FacingOf(hunter));
+            Assert.IsTrue(BehaviorManager.Instance.TrySetActionFighting(hunter, player.EntityId));
+            Assert.IsTrue(hunter.WeaponDrawn);
+            Assert.IsTrue(HunterShield.IsUp(hunter));
+            var shield = hunter.ActiveEffects.Values.Single(e => e.TypeId == HunterShield.TypeId);
+            void Shoot() => MissileManager.Instance.MissileTrigger(map, new Missile
+            {
+                Source = player,
+                TargetActor = hunter,
+                TargetEntityId = hunter.EntityId,
+                DamageA = 90,
+                DamageType = DamageType.Physical,
+                ActionId = ActionId.WeaponAttack,
+                ActionArgId = 1,
+                CritChance = 0
+            });
+            h.Drain();
+            Shoot();
+            var reflection = h.Drain().OfType<ShieldDroneReflectPacket>().Single();
+            Assert.AreEqual(player.EntityId, reflection.DamageTargetId);
+            Assert.AreEqual(shield.EffectId, reflection.EffectId);
+
+            // The same shot from behind must land without a reflection.
+            h.MoveTo(hunter.Position - 3 * AbilityManager.FacingOf(hunter));
+            int Remaining() => hunter.Attributes[Attributes.Health].Current + hunter.Attributes[Attributes.Armor].Current;
+            var before = Remaining();
+            Shoot();
+            Assert.IsTrue(Remaining() < before);
+            Assert.IsTrue(HunterShield.IsUp(hunter));
+            Assert.IsFalse(h.Drain().OfType<ShieldDroneReflectPacket>().Any());
+        }
 
         [TestMethod]
         public void AbandoningDrillPreservesConcurrentGuardAndBeaconProgress()
@@ -95,7 +133,10 @@ namespace Rasa.Test.Missions.Descent
                 void Kill(uint id)
                 {
                     var target = Alive(map).Single(c => c.DbId == id);
-                    h.MoveTo(target.Position);
+                    if (id == 820027)
+                        CheckHunterInCombat(h, map, target);
+                    else
+                        h.MoveTo(target.Position);
                     AshenScavengerTests.KillForGood(h, map, target);
                     killed.Add(id);
                     foreach (var pool in Pools)
