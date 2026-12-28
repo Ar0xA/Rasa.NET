@@ -35,9 +35,10 @@ namespace Rasa.Test.Missions.Descent
         }
 
         [TestMethod]
-        [DataRow(false)]
-        [DataRow(true)]
-        public void ProtectorObjectiveResumesAfterWipeOrCopyReplacement(bool replace)
+        [DataRow(false, false)]
+        [DataRow(true, false)]
+        [DataRow(true, true)]
+        public void ProtectorObjectiveResumesAfterWipeOrCopyReplacement(bool replace, bool returnBeforeExpiry)
         {
             using var h = WildernessRuntimeTestHarness.Create();
             DescentFortVirgilTests.Enter(h);
@@ -103,6 +104,20 @@ namespace Rasa.Test.Missions.Descent
             Tick();
             Assert.HasCount(2, Group());
 
+            if (returnBeforeExpiry)
+            {
+                var survivors = Group().Select(c => c.EntityId).OrderBy(id => id).ToArray();
+                var original = copy;
+                PlateauInstanceMaps.ThroughTheDoor(h, 2047);
+                copy = PlateauInstanceMaps.ThroughTheDoor(h, 1823);
+                Assert.AreSame(original, copy);
+                Assert.IsTrue(copy.CavernDoor.IsDestroyed);
+                Assert.IsTrue(copy.StalkersReprogrammed);
+                Tick();
+                CollectionAssert.AreEqual(survivors, Group().Select(c => c.EntityId).OrderBy(id => id).ToArray());
+                Assert.AreEqual(MissionObjectiveState.Incomplete, player.Missions[Mission].Objectives[5].State);
+            }
+
             if (replace)
             {
                 PlateauInstanceMaps.ThroughTheDoor(h, 2047);
@@ -112,6 +127,7 @@ namespace Rasa.Test.Missions.Descent
                 var old = copy;
                 copy = PlateauInstanceMaps.ThroughTheDoor(h, 1823);
                 Assert.AreNotSame(old, copy);
+                Assert.AreEqual(MissionObjectiveState.Incomplete, player.Missions[Mission].Objectives[5].State);
                 SpawnPoolManager.Instance.SpawnPoolWorker(copy, 1000);
                 Assert.IsTrue(copy.StatueField.IsDestroyed);
                 Assert.IsFalse(copy.StalkersReprogrammed);

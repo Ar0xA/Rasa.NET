@@ -864,3 +864,13 @@ Landings are X, Y, Z. The western starts were (−63.75, 204.21, −57). With Sp
 - All five health readings were 20,000 with accelerated recovery. No environmental damage message appeared. Normal fall damage and hostile pulls remain unverified.
 
 **Automated checks.** Eight landing, cave route and Excavations checks passed. The new targeting trace connects the two walking legs through a forward drop.
+
+### Set 12h · Assisted 1772 return and replacement · 28 December 2026
+
+Isolated loopback protocol client, level 50, GM teleports and kills. Only the disposable server used an 18-second empty-instance timeout. The default keeps empty copies until reset.
+
+- Solved the six signs in Grotto 2 and killed the Protector first. Crossed 820104 to Descent, paused 1.5 seconds and walked through 820103. About seven seconds elapsed between crossings. Grotto 2 streamed Protector 2707 dead (5) and Gunners 2708 and 2709 idle (18). Objective 5 stayed active.
+- Exited again and paused 25 seconds before approaching 820103. About 31 seconds elapsed between crossings. Grotto 3 opened with objective 5 still active.
+- Solved the six signs again, cleared three fresh defenders, claimed Function and turned in. The packet log showed 1772 in the journal after each transfer and completions in order 1, 3, 2, 4, 5, 8, 7, 6. One reward event. SQLite confirmed rewarded history, Logos 402 and one item 120579. Credits rose by 12,500 plus four smaller gains totaling 21. XP stayed at 103,410,000 at the level cap.
+
+This run used 29 in-map jumps and four GM kills. Normal movement, combat and uncapped XP remain unverified here.

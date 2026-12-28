@@ -886,3 +886,11 @@ Cross-checked the 1771 targeting marker in DescentExcavationsV1, console 10422, 
 The earlier isolated targeting drop started at X = 113, Z = −73. Connecting that point directly from (114, 174.06, −74) clipped the knee-height check. The surveyed descent toward (113, 172.61, −72) passes through (113.49, 173.30, −72.99). Targeting that point in the client produced a settled position of (113.53, 173.43, −73.07). The new trace starts there. The lower walk joins the valley at (115, 161.93, −73).
 
 The client helper omitted two close targets near Z = −84 and −81. A straight line through the first bend failed the 0.6 m side-clearance check. Keep the surveyed turns and check the two legs separately at (112, 175.53, −83.5), where the client also stopped. The sampled clearance at the bend depends on the line and sampling interval. The check covers only the sampled route. No gameplay estimates changed.
+
+### Set 12h · Protector state on returning to Sanctus Grotto · 28 December 2026
+
+A first assisted protocol run saw all three defender IDs again after killing the Protector and taking links 820104 and 820103. The original death produced UpdateHealth (0 of 34650) and StateChange [5]. Leaving view removed the entity from the observer. On return CreatureManager sends ActorInfo inside CreatePhysicalEntity. ActorInfoPacket writes the current state list first, so a client that watches only subsequent StateChange messages can mistake a corpse for a live defender. The disposable observer now records initial states for classes 25604 and 25605.
+
+The regression follows pool 820054 across both returns with objective 5 active. It checks the same two living entity IDs, the open cavern and the reprogrammed stalkers on the first return. After closing the empty copy and reloading the character, the replacement retains the journal, resets the puzzle and requires another solve before the three defenders appear. All ten DescentSecretTests passed. No changes to mission data, estimates or server defaults.
+
+The repeat run confirmed initial state 5 for the dead Protector and 18 for both surviving Gunners. Scope entity lookups to each map visit. The replacement reused all three earlier defender IDs for signs. The transfer packets and server log independently confirmed instance 2 closed and instance 3 opened.
