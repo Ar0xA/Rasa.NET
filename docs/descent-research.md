@@ -990,3 +990,11 @@ The direct path through (740, 248.8, 596.8) fails near (739.4, 595.5). Moving th
 The original 94-point navmesh route from link 71 in Howling Maw to Sherk (510142) includes a step near X/Z (440.4, 35.2) with no floor within 1.1 m up and a 59° climb near (433.1, 23.6). Sampling the client terrain and placed meshes identified a passable line from (466, 62) via (429, 37) to (383.6, −1.2). The return slope near (863.7, 735.7) is avoided via (884, 716).
 
 Small changes to the route affect where the continuous walk samples the floor. A shorter ridge crossing passed outward but caught a knee-height obstruction near (1122, 885) on return. Keeping both (713, 621) and (714, 596) passed in both directions. The southern bends include (−4, −142), (−15, −250), (−282, −710), (−338, −771), (−359, −792) and (−510, −1008). The test records the full sequence and uses the existing 0.6 m half-width and server support and collision checks. This is one tested line through existing geometry. No changes to spawns, map links, navigation or quest data.
+
+### Set 12u · First visit from Gangus to Welling · 28 December 2026
+
+A player arriving via wormhole 346 can walk to Welling without unlocking waypoint 252. The original 23-point navmesh route exceeded the 1.1 m climb limit near (−1006.8, −839.7). The return encountered a 58° slope near (−800.7, −1040.8). Bends at (−800, −1045) and (−1019, −828) passed the continuous client floor and server support and collision checks both ways. The floor track measured 747.55 m with 1,467 samples each way.
+
+Checked all six creature slots in the isolated world copy. Of 85 pools with faction-zero creatures on 2051, pool 531185 was closest to this walk. Its centre was 148.31 m away in 3D, leaving 135.11 m after subtracting the radius. The alternate Pools to Sherk line crossed the radius of 531174 by 11.19 m. These are geometric measurements. Patrols, control-point ownership and actual pulls need separate checks. Keep 406 → 346 primary for both officers.
+
+Wormhole 346 stores Y 199.80078 and the navmesh corner uses 199.8. The route assertion allows 1 cm between these coordinates. The transfer still checks the exact stored destination plus the server's 1 m arrival offset.

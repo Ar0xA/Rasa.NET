@@ -8,6 +8,8 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Rasa.Data;
 using Rasa.Game;
 using Rasa.Packets.MapChannel.Client;
+using Rasa.Packets.MapChannel.Server;
+using Rasa.Packets.Mission.Server;
 using static Rasa.Test.Missions.Marshes.MarshesPaludosTests;
 using static Rasa.Test.Missions.Marshes.MarshesFalconHoldTests;
 using W = Rasa.Test.Missions.Wilderness.WildernessRanjaGorgeTests;
@@ -44,6 +46,22 @@ namespace Rasa.Test.Missions.Descent
                 new(-1158.168f, 239.06f, -730.1172f), new(-1130.4f, 239.2f, -696),
                 new(-1129.6f, 239.2f, -694.4f), new(-1124.4f, 237.094f, -671.4f)
             ]
+        ];
+
+        // A first visit to Howling Maw need not depend on Moroyo waypoint 252.
+        private static Vector3[] GangusToWelling() =>
+        [
+            new(-613.375f, 199.8f, -1090.2188f), new(-631.99994f, 200.8f, -1074.8f),
+            new(-641.6f, 200.40001f, -1068.4f), new(-649.6f, 200.2f, -1053.6001f),
+            new(-650.39996f, 200.8f, -1052.8f), new(-710.8f, 200f, -1034f),
+            new(-712.8f, 200f, -1033.6f), new(-719.6f, 199.40001f, -1036.4f),
+            new(-729.6f, 199.2f, -1040f), new(-774f, 200.8f, -1041.6f),
+            new(-776f, 201f, -1043.6001f), new(-778f, 201.40001f, -1043.6001f),
+            new(-800f, 206.44911f, -1045f), new(-849.2f, 214.8f, -1007.6f),
+            new(-947.6f, 227.6f, -889.6f), new(-1019f, 238.27588f, -828f),
+            new(-1126f, 234.2f, -755.6f), new(-1128f, 235f, -753.19995f),
+            new(-1130f, 239.2f, -740f), new(-1127.6f, 238.6f, -691.99994f),
+            new(-1124.4f, 237.09384f, -671.4f),
         ];
 
         private static MapChannel TakeGangusWormhole(WildernessRuntimeTestHarness h)
@@ -113,7 +131,7 @@ namespace Rasa.Test.Missions.Descent
             using var h = WildernessRuntimeTestHarness.Create();
             var maw = PlateauInstanceMaps.LoadMap(h, 2051);
             PlateauInstanceMaps.LoadMap(h, 1763);
-            var links = h.World.MapLinkEntries.AsNoTracking().Where(l => l.Id == 71 || l.Id == 108)
+            var links = h.World.MapLinkEntries.AsNoTracking().Where(l => l.MapContextId == 1763 || l.MapContextId == 2051)
                 .ToArray().Select(MapLink.FromEntry).ToDictionary(l => l.Id);
             h.Maps.MapLinks = () => links.Values;
             foreach (var link in links.Values)
@@ -202,7 +220,29 @@ namespace Rasa.Test.Missions.Descent
                 MapLinkManager.Instance.Worker(maw);
                 Assert.IsNull(h.Client.PendingTransfer);
             }
-            Assert.IsFalse(player.InsideMapLinks.Contains(108));
+            Assert.IsEmpty(player.InsideMapLinks);
+
+            // The return walk ends when the player first crosses 108, before
+            // reaching the centre of the arrival volume used by the floor check.
+            foreach (var sample in tracks[1])
+            {
+                h.MoveTo(sample);
+                MapLinkManager.Instance.Worker(maw);
+                if (MapLinkManager.Contains(links[108], sample))
+                    break;
+
+                Assert.IsNull(h.Client.PendingTransfer);
+                Assert.IsEmpty(player.InsideMapLinks);
+            }
+            Assert.IsNotNull(h.Client.PendingTransfer);
+            h.Maps.MapLoaded(h.Client);
+            h.Drain();
+            Assert.AreEqual(1763u, player.MapContextId);
+            Assert.IsTrue(player.MapChannel.IsSquadInstance);
+            Assert.AreEqual(links[108].DestPosition, player.Position);
+            Assert.IsTrue(player.InsideMapLinks.Contains(71));
+            MapLinkManager.Instance.Worker(player.MapChannel);
+            Assert.IsNull(h.Client.PendingTransfer);
         }
 
         [TestMethod]
@@ -221,17 +261,44 @@ namespace Rasa.Test.Missions.Descent
             Assert.IsTrue(h.Manager.TryAbandon(h.Client, 1554));
             Assert.AreEqual(0U, W.Held(h, 117042));
             Accept(h, giver, 1554);
+            Assert.IsEmpty(h.Manager.BuildStatusSnapshot(h.Client.Player)[1554].ObjectivesList.SelectMany(o => o.IndicatorList));
             PlateauInstanceMaps.ThroughTheDoor(h, 2047);
+            Assert.IsEmpty(h.Manager.BuildStatusSnapshot(h.Client.Player)[1554].ObjectivesList.SelectMany(o => o.IndicatorList));
             var maw = TakeGangusWormhole(h);
             W.Reload(h);
             var officer = Npc(maw, chosen);
             var alternate = Npc(maw, other);
+            var markers = h.Manager.BuildStatusSnapshot(h.Client.Player)[1554].ObjectivesList
+                .ToDictionary(o => (uint)o.ObjectiveId, o => o.IndicatorList.Single());
+            Assert.HasCount(2, markers);
+            foreach (var (objective, npc) in new[] { (step, officer), (3 - step, alternate) })
+            {
+                var marker = markers[objective];
+                Assert.AreEqual(2051U, marker.MapContextId);
+                Assert.IsLessThan(.1f, Vector3.Distance(npc.Position, marker.Position));
+            }
             Assert.AreEqual(1U, W.Held(h, 117042));
             Assert.IsFalse(h.Manager.TryCompleteRadioMission(h.Client, 1554, null, null));
-            h.MoveTo(officer.Position);
+            var route = chosen == 510142 ? MawApproaches()[0] : GangusToWelling();
+            Assert.IsLessThan(.01f, Vector3.Distance(maw.Teleporters[346].Position, route[0]));
+            var walks = DescentWalk.CheckLegs(maw, [route, route.Reverse().ToArray()]);
+            foreach (var sample in walks[0])
+                h.MoveTo(sample);
+
+            Assert.IsLessThan(1f, Vector3.Distance(h.Client.Player.Position, officer.Position));
+            Assert.AreEqual(1U, W.Held(h, 117042));
             Assert.IsFalse(h.Manager.CompleteOfferedObjective(h.Client, officer.EntityId, 1554, 3 - step, 1));
             Assert.IsFalse(h.Manager.CompleteOfferedObjective(h.Client, officer.EntityId, 1554, step, 2));
-            Talk(h, officer, 1554, step);
+            // Talk moves onto the NPC. Keep the final client floor position instead.
+            h.Drain();
+            new NpcManager(h, h.Manager).RequestNpcConverse(h.Client,
+                new RequestNPCConversePacket { EntityId = officer.EntityId });
+            var conversation = h.Drain().OfType<ConversePacket>().Single().ConvoDataDict;
+            PlateauCampResistanceTests.AssertHandInTopic(conversation, 1554, step);
+            Assert.IsTrue(h.Manager.CompleteOfferedObjective(h.Client, officer.EntityId, 1554, step, 1));
+            Assert.AreEqual(1, h.Drain().OfType<ObjectiveCompletedPacket>()
+                .Count(packet => packet.MissionId == 1554 && packet.ObjectiveId == step));
+            Assert.AreEqual(MissionObjectiveState.Completed, Objective(h, 1554, step));
             W.Reload(h);
             Assert.AreEqual(0U, W.Held(h, 117042));
             Assert.AreEqual(step, AshenFormalComplaintsTests.Flag(h, 1554001));

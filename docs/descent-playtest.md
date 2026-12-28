@@ -997,3 +997,18 @@ Two separate isolated copies used a level 50 Hazmat character without either bri
 **Assisted** Replay pending for this line. Set 12s used a different ridge approach.
 
 **Normal** Travel, combat and survival remain open. Keep Gangus 406 → 346 as the recommended route.
+
+### Set 12u · Choosing Sides without discovered Maw waypoints · 28 December 2026
+
+**Automated** All eight DescentSidesTests and DescentReinforcementsTests cases passed. The two branches check that 1554 has no markers on 2156 or 2047, then exactly two officer markers on 2051 after reload. Each branch walks from Gangus 346 and opens the conversation from the final sampled floor position. The wrong topic and wrong reply fail. Both routes passed the reverse terrain checks too. The separate Pools test now runs the map link worker on return until it triggers 108, checks arrival inside the Pools squad instance and confirms 71 does not immediately send the player back.
+
+**Assisted mission runs** Isolated loopback, level 50, GM invisibility and immunity, earlier assisted 1552 saves. The client accepted at Ezekiel and used GM travel to the Fort Virgil wormhole. It selected 346 through the normal transfer packet and walked from the arrival without using the Maw waypoints.
+
+- 113954-A, earlier 1558 choice. Walked 1,467 samples to Welling, completed 1554/2 and claimed by radio. Saved flag 1554001 was 2. Elapsed 2 min 20 s.
+- 114251-A, earlier 1553 choice. Walked 248 samples to Sherk, completed 1554/1 and claimed by radio. Saved flag 1554001 was 1. Elapsed 37 s.
+
+Neither client received a movement correction after the wormhole. Each recorded one completion, one reward, a 4,800 credit update, the four expected stack increases and no net change in DNA samples. The saved history showed one rewarded 1554 on each copy.
+
+**Assisted movement only** 113530-A used GM invisibility and script entry 1528 without accepting a mission. Transfers were 2051 → 1763 → 2051 via 108 and 71. The client walked all 5,775 revised samples to Sherk with no further transfer or correction. All 58 logged checkpoints matched the track. After shutdown the saved 2051 position was within 5 mm of the endpoint. Elapsed 8 min 32 s.
+
+**Normal** Pending. Verify the Refuge exit and travel to 406, marker display in the game client, combat, contested ownership and unassisted survival separately.
