@@ -24,6 +24,7 @@ namespace Rasa.Test.Gameplay
     {
         private const uint WildernessPathfinder = 362;
         private const uint CruciblePathfinder = 414;
+        private const uint DescentPathfinder = 517;
         private const uint AbyssPathfinder = 448;
         private const uint PalisadesWanderer = 499;
         private const uint DividePathfinder = 447;
@@ -36,6 +37,8 @@ namespace Rasa.Test.Gameplay
         // 156, Imperial Valley, is a control point's.
         private static readonly uint[] Wilderness = { 49, 50, 51, 57, 61, 73, 156 };
         private static readonly uint[] Crucible = { 191, 192, 193, 204, 269, 313, 315 };
+        // Connection Hub 363 and 384 are a local passage. Camp Cato 361 is a waypoint despite its label.
+        private static readonly uint[] Descent = { 186, 187, 211, 268, 299, 301, 303, 305, 361 };
         private static readonly uint[] Abyss = { 84, 276, 278, 372, 373, 375, 376 };
         private static readonly uint[] Palisades = { 62, 63, 65, 223, 225, 391, 392, 512 };
 
@@ -49,6 +52,7 @@ namespace Rasa.Test.Gameplay
 
             CollectionAssert.AreEquivalent(Wilderness, WaypointTitles.WaypointsOf(WildernessPathfinder).ToArray());
             CollectionAssert.AreEquivalent(Crucible, WaypointTitles.WaypointsOf(CruciblePathfinder).ToArray());
+            CollectionAssert.AreEquivalent(Descent, WaypointTitles.WaypointsOf(DescentPathfinder).ToArray());
             CollectionAssert.AreEquivalent(Abyss, WaypointTitles.WaypointsOf(AbyssPathfinder).ToArray());
 
             var counts = WaypointTitles.Zones.GroupBy(zone => zone.Name)
@@ -57,7 +61,7 @@ namespace Rasa.Test.Gameplay
                 new Dictionary<string, int>
                 {
                     ["Wilderness"] = 7, ["Divide"] = 11, ["Palisades"] = 8, ["Plateau"] = 11, ["Pools"] = 9, ["Marshes"] = 7,
-                    ["Descent"] = 11, ["Ashen Desert"] = 7, ["Thunderhead"] = 10, ["Abyss"] = 7, ["Crucible"] = 7
+                    ["Descent"] = 9, ["Ashen Desert"] = 7, ["Thunderhead"] = 10, ["Abyss"] = 7, ["Crucible"] = 7
                 }.ToArray(),
                 counts.ToArray());
 
@@ -165,6 +169,23 @@ namespace Rasa.Test.Gameplay
             ManifestationManager.Instance.AssignPlayer(harness.Client);
 
             Assert.AreEqual(MarshesWanderer, harness.Drain().OfType<TitleAddedPacket>().Single().TitleId);
+        }
+
+        [TestMethod]
+        public void CampCatoCompletesDescentPathfinderWithoutTheConnectionHub()
+        {
+            using var harness = Start();
+
+            foreach (var waypointId in Descent.Where(id => id != 361))
+                Gain(harness, waypointId);
+
+            Assert.IsFalse(harness.Client.Player.Titles.Contains(DescentPathfinder));
+            Assert.IsEmpty(harness.Drain().OfType<TitleAddedPacket>().ToArray());
+
+            Gain(harness, 361);
+            Assert.AreEqual(DescentPathfinder, harness.Drain().OfType<TitleAddedPacket>().Single().TitleId);
+            using var unit = harness.Context.CreateChar();
+            CollectionAssert.Contains(unit.CharacterTitles.Get(harness.Client.Player.Id), DescentPathfinder);
         }
 
         [TestMethod]

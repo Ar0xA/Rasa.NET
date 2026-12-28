@@ -1151,3 +1151,9 @@ The client reached Merrick with 20 markers after the 108-sample final walk. The 
 **Regression** The old suite's seventh failure reproduced with a one-slot Descent boss expectation. After updating the roster check, 22 targeted tests passed and the previously failing test passed separately in the clean build. The full rerun is still pending.
 
 **Normal** All 39 checks remain open. This test covers the visible final approach and turn-in from the seeded setup. It skips part of the trip from Albright.
+
+### Set 13i · Descent Pathfinder · 28 December 2026
+
+**Automated** Reproduced the old suite's eighth failure with the eleven-waypoint expectation. The updated title, Descent mission and Choosing Sides tests passed 18/18. The clean build separately passed all nine waypoint title tests. The full rerun is pending.
+
+**Normal** Reviewed 67 private Descent database copies. None contained a character linked to a player-level game account. Copies may share the same characters. No new client run, no changed privileges and no normal check closed. The next route to test starts at Divide 343.
