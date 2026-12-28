@@ -79,11 +79,11 @@ namespace Rasa.Test.Missions.Thunderhead
             Assert.AreEqual((N.FaultLever, N.Zlinar, (byte)1, (byte)1, 3000), (pool.MapContextId, pool.Creature1Id, pool.Creature1MinCount, pool.Creature1MaxCount, (int)pool.RespawnTime), "Zlinar's pool");
             Assert.IsLessThan(0.01, System.Math.Abs(pool.PosX + 177) + System.Math.Abs(pool.PosY - 359.59) + System.Math.Abs(pool.PosZ - 340), "Zlinar on the upper ring");
 
-            var pads = world.TeleporterEntries.AsNoTracking().Where(row => row.Id >= 930 && row.Id <= 945).OrderBy(row => row.Id).ToList();
-            CollectionAssert.AreEqual(new uint[] { 930, 931, 932, 933, 934, 935 }, pads.Select(row => row.Id).ToArray(), "the six pads, 936-945 still free");
+            var pads = world.TeleporterEntries.AsNoTracking().Where(row => row.MapContextId == N.FaultLever && row.Type == 1 && row.ClassId == 29648).OrderBy(row => row.Id).ToList();
+            CollectionAssert.AreEqual(new uint[] { 930, 931, 932, 933, 934, 935 }, pads.Select(row => row.Id).ToArray(), "the six Fault Lever pads");
             foreach (var row in pads)
                 Assert.AreEqual((29648U, (byte)1, N.FaultLever), (row.ClassId, row.Type, row.MapContextId), $"pad {row.Id}");
-            var links = world.LocalTeleporterLinkEntries.AsNoTracking().Where(row => row.FromTeleporterId >= 930 && row.FromTeleporterId <= 945).AsEnumerable()
+            var links = world.LocalTeleporterLinkEntries.AsNoTracking().Where(row => (row.FromTeleporterId >= 930 && row.FromTeleporterId <= 935) || (row.ToTeleporterId >= 930 && row.ToTeleporterId <= 935)).AsEnumerable()
                 .Select(row => (row.FromTeleporterId, row.ToTeleporterId)).OrderBy(row => row.FromTeleporterId).ToArray();
             CollectionAssert.AreEqual(new (uint, uint)[] { (930, 931), (931, 930), (932, 933), (933, 932), (934, 935), (935, 934) }, links, "the pairs, both ways");
         }

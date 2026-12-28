@@ -77,6 +77,80 @@ namespace Rasa.Test.Missions.Descent
         }
 
         [TestMethod]
+        public void TakingCoverKeepsReinforcementsForTheRunnerStillPlanting()
+        {
+            using var h = WildernessRuntimeTestHarness.Create();
+            var map = Enter(h);
+            var hatch = Npc(map, 820043);
+            using var mate = new Mate(h, map, hatch.Position);
+            DescentRaceTests.CompleteLeadIn(h, h.Client, 1552);
+            DescentRaceTests.CompleteLeadIn(h, mate.Client, 1552);
+            Accept(h, hatch, 1556);
+            mate.Accept(hatch, 1556);
+            mate.Settle(map);
+            CheckWaves(map, 2);
+
+            for (int i = 1; i <= 6; i++)
+                Use(h, map, Site(map, h.Client.Player.Id, $"parts-{i}"), 1);
+            mate.Settle(map);
+            Assert.AreEqual((MissionObjectiveState.Incomplete, 1U), (mate.Of(1556, 1), mate.Held(111202)));
+            for (int i = 1; i <= 6; i++)
+                mate.Use(map, Site(map, mate.Client.Player.Id, $"parts-{i}"), 1);
+            Assert.AreEqual(7U, mate.Held(111202));
+            mate.Beside(hatch.Position);
+            Assert.IsTrue(h.Manager.CompleteOfferedObjective(mate.Client, hatch.EntityId, 1556, 3, 1));
+            mate.Settle(map);
+            mate.Use(map, Site(map, mate.Client.Player.Id, "charge-1"), 1);
+            Assert.AreEqual(5U, mate.Held(111201));
+            Talk(h, hatch, 1556, 3);
+            for (int i = 1; i <= 6; i++)
+                Use(h, map, Site(map, h.Client.Player.Id, $"charge-{i}"), 1);
+
+            Creature Soldier(uint pool) => Alive(map).Single(c => c.SpawnPool?.DbId == pool);
+            var west = Soldier(820046);
+            var east = Soldier(820047);
+            h.MoveTo(east.Position);
+            AshenScavengerTests.KillForGood(h, map, east);
+            void Tick(int ms)
+            {
+                h.UtcNow = h.UtcNow.AddMilliseconds(ms);
+                SpawnPoolManager.Instance.SpawnPoolWorker(map, ms);
+            }
+
+            Tick(15000);
+            var from = new Vector3(-188, 12, -64);
+            var to = new Vector3(-187, 12, -64);
+            h.MoveTo(from);
+            h.MoveTo(to);
+            h.Client.MissionAreaService.RecordAcceptedMovement(h.Client, from, to);
+            mate.Settle(map);
+            Assert.IsTrue(h.Client.Player.Missions[1556].Completeable);
+            Assert.AreEqual((MissionObjectiveState.Incomplete, 5U), (mate.Of(1556, 2), mate.Held(111201)));
+            Assert.AreEqual(113U, (uint)Site(map, mate.Client.Player.Id, "charge-2").StateId);
+            Tick(14999);
+            Assert.IsFalse(Alive(map).Any(c => c.SpawnPool == east.SpawnPool));
+            Tick(1);
+            Assert.AreNotSame(east, Soldier(820047));
+            Assert.AreSame(west, Soldier(820046));
+
+            for (int i = 2; i <= 6; i++)
+                mate.Use(map, Site(map, mate.Client.Player.Id, $"charge-{i}"), 1);
+            Assert.AreEqual(0U, mate.Held(111201));
+            Assert.AreEqual(MissionObjectiveState.Incomplete, mate.Of(1556, 4));
+            CheckWaves(map, 2);
+            mate.Client.MissionAreaService = new MissionAreaService(() => h.Manager);
+            mate.Beside(from);
+            mate.Beside(to);
+            mate.Client.MissionAreaService.RecordAcceptedMovement(mate.Client, from, to);
+            mate.Settle(map);
+            Assert.IsTrue(mate.Client.Player.Missions[1556].Completeable);
+            CheckWaves(map, 0);
+            Tick(30000);
+            CheckWaves(map, 0);
+            Assert.IsTrue(h.Client.Player.Missions[1556].Completeable);
+        }
+
+        [TestMethod]
         [DataRow(false, 0)]
         [DataRow(true, 3)]
         public void SixSitesThenCover(bool racing, int choice)

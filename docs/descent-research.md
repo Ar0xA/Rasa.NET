@@ -914,3 +914,11 @@ PlayerDeath.ReviveMe resolves the squad entrance in Sanctus Grotto. The extended
 The separate simulated fatal fall produced UpdateHealth(0), ActorKilled and PlayerDead with hospital 36 at the entrance. The observer had relied on a creature StateChange to flag death, so it never requested revival in that attempt. PlayerDeath.AtZero sends the hospital list through PlayerDead to the affected client. The revised disposable observer listens for PlayerDead and Revived. FallDamage.DamageFor uses 5% of maximum health per metre beyond 10 m. The assisted command supplies a drop distance directly to Apply and cannot validate a physical jump or landing.
 
 DynamicObjectManager.TryLockForUse refused the leader while the guest held shrine 2946. The server log identified the holder and the wire reply matched PmCannotPerformActionNow (14). The regression now checks that only the first user advances and the other can retry in the same copy. The protocol run separately verified retry after reconnecting.
+
+### Set 12l · Holding Point squad accounting · 28 December 2026
+
+A two-character regression reproduced a mismatch in 1556. After one player opened six crates, the other player's objective 1 completed with only the original reference sample. Hatch's step 3 requires seven assignment parts. The existing wrong-owner use check covered the object lock but missed progress delivered later by GroupCreditService.
+
+DescentHoldingV1 issues or consumes the owner's item in the scene sequence and signals a counter separately. SceneApplication applied the inventory operation to the owner, then queued the counter for the entire squad. The archived notes and available online search did not establish retail squad accounting. Retain the Set 10c personal-sites estimate at confidence 0.3. Apply the signals for 1556 sequences 1 and 2 locally with their item operations. The shared reinforcement pools and the normal instance credit rules for other missions are unchanged. No World data or migration changed.
+
+The older full-suite run also found a Fault Lever test expecting pads 936–945 to remain unallocated. DescentMalRoutesV1 uses 936–941 on 2047 and DescentSanctuaryV1 uses 942–943 on 2156. The test now locates Fault Lever pads by map, type and class, verifies IDs 930–935 and checks links in both directions including unexpected inbound links.

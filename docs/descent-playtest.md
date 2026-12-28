@@ -898,3 +898,16 @@ Both players were dead before either revived. Both requested the default destina
 This was an assisted recovery test with teleports, temporary invisibility and immunity, GM kills and simulated falls. It does not establish normal combat difficulty, physical fall damage or unassisted recovery.
 
 **Competing shrine requests.** The guest started using Function first and finished the mission. The leader received UserActionFailed (80, 6, 14), remained on 8 and could not finish on the first attempt. Resuming the saved journal in a separate copy of the stopped test environment, the leader used Function again and completed the exit without repeating the encounter. Each character received one 12,500-credit payout, one item 120579, Logos 402 and one rewarded history record. The leader also gained 13 credits from combat. Both were at the XP cap.
+
+### Set 12l · Assisted Holding Point tunnel combat · 28 December 2026
+
+Isolated solo protocol runs started after 1552. The client jumped to Hatch and the junction at (−206, 11.97, −75). It remained visible, disabled its immunity and enabled death before walking the branches. Walks followed the existing survey, with short movement steps back to the route after knockback. No other movement corrections occurred during either completed round trip.
+
+- East soldier, crate 6. Walked out and back in 36.8 seconds including the crate use. That run later stopped on the western branch when a knockback exceeded the initial 5 m recovery limit.
+- West soldier, crate 1. Walked out and back in 87.1 seconds including a GM kill, a wait for the replacement and the crate use. The client saw a soldier at the original spawn position 29.513 seconds after death. An earlier run saw 29.112 seconds. Both times the corpse disappeared before the server reused its entity ID. Check creation times when identifying a replacement.
+
+The worker regression checks the 30,000 ms threshold independently of network and worker tick timing. The combat runs do not establish normal travel, survival or weapon balance. Four other branches, the approach from Hatch and the cover approach still need continuous combat walks.
+
+The western run used seven GM jumps in total, including the remaining five crate approaches. It stopped after objective 1. Packet counters ran from one through six and SQLite recorded seven parts in both the inventory and the assignment ledger. This includes Hatch's reference sample.
+
+**Automated checks.** All 66 selected Holding Point, reinforcement, group credit, Rivasa, Fault Lever and Descent passage checks passed. Two harness characters collected their own parts and exchanged them with Hatch. The first took cover while the second still held five detonators. The eastern soldier returned on schedule, the western soldier remained in place, and the final character taking cover withdrew both. A two-client protocol run of this scenario remains open.

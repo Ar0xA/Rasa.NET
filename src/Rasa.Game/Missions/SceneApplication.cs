@@ -1439,7 +1439,12 @@ namespace Rasa.Game.Missions
                         if (store.HasReceipt(runId, next.Generation, signalKey))
                             continue;
                         var progress = MissionProgressEvent.Scenario(signal.MissionId, signal.SequenceId, signal.EventId);
-                        var source = SceneCreditSource(resident, unit, progress);
+                        // Holding Point's private crates and charges change only the owner's
+                        // assignment inventory. Sharing their counters alone leaves the other
+                        // runner unable to hand in seven parts or spend their own detonators.
+                        var personalSupply = signal.MissionId == 1556 && signal.SequenceId is 1 or 2 &&
+                            decision.CharacterIntents.Any(Rasa.Missions.Definitions.MissionItemValidation.IsItemIntent);
+                        var source = personalSupply ? null : SceneCreditSource(resident, unit, progress);
                         if (source != null)
                         {
                             var recipients = _missions.Credit.FreezeScene(unit, source, progress,
