@@ -9,6 +9,7 @@ using Rasa.ClientData;
 using Rasa.Data;
 using Rasa.Managers;
 using Rasa.Navigation;
+using Rasa.Packets.MapChannel.Client;
 using Rasa.Structures;
 using Rasa.Structures.World;
 using Rasa.Test.Missions.Ashen;
@@ -91,6 +92,27 @@ namespace Rasa.Test.Missions.Descent
             ]);
 
             Check(new(-63.75f, 200.293f, -69.5f), WesternJump);
+
+            // Set 12e. The client can stick on both uphill seams even where
+            // the floor sampler passes. Check the observed jumps and walk-offs.
+            Check(new(-21f, 183.674f, -48.25f),
+            [
+                new(-16.936f, 181.722f, -51.505f),
+                new(-17.124f, 181.887f, -51.377f),
+                new(-17.844f, 183.214f, -50.886f),
+                new(-19.327f, 183.915f, -49.877f),
+                new(-20.799f, 183.872f, -48.875f),
+                new(-21.879f, 184.408f, -48.174f),
+                new(-22.051f, 184.563f, -48.057f),
+            ]);
+            Check(new(-38.5f, 197.269f, -43.5f),
+            [
+                new(-35.441f, 194.987f, -42.041f),
+                new(-36.247f, 196.002f, -42.247f),
+                new(-37.292f, 196.933f, -42.515f),
+                new(-37.928f, 197.387f, -42.677f),
+                new(-38.583f, 197.893f, -42.845f),
+            ]);
 
             // Sprint off. Connect the observed Motor Assist and Hazmat landings to
             // the same walking legs as the Mech run, in both directions.
@@ -260,7 +282,7 @@ namespace Rasa.Test.Missions.Descent
         }
 
         [TestMethod]
-        public void BowersRampReachesSouthExcavationAndWesternJumpLeadsToTempleBridge()
+        public void BowersRampReachesSouthExcavationAndWesternJumpLeadsThroughTemple()
         {
             using var meshes = new MeshLibrary(F.ClientData(), F.MeshCsv());
             var geometry = MapGeometry.Load(Path.Combine(F.ClientData(), "maps", Map), meshes, 1);
@@ -586,6 +608,73 @@ namespace Rasa.Test.Missions.Descent
             CheckRoute(geometry, copy, pads, null, west[^2..], [1], outward);
             Replay(outward);
             Assert.AreEqual(MissionObjectiveState.Incomplete, objectives[4].State);
+
+            // Approach each pedestal along the bridge deck. Stay within use
+            // range without stepping into the sign or leaving the bridge.
+            var at = outward[^1];
+            Assert.HasCount(6, copy.TemplePedestals);
+            for (var i = 0; i < copy.TemplePedestals.Length; i++)
+            {
+                var obj = copy.TemplePedestals[i].Object;
+                var stand = obj.Position + Vector3.UnitZ * (obj.Position.Z < -286 ? 3 : -3);
+                WalkTo(stand);
+                Assert.IsFalse(copy.CavernDoor.IsDestroyed);
+                Assert.IsLessThan(6f, Vector3.Distance(at, obj.Position));
+                h.Objects.RequestUseObjectPacket(h.Client, new RequestUseObjectPacket
+                {
+                    ActionId = ActionId.UseObject, ActionArgId = 1, EntityId = obj.EntityId
+                });
+                ActorActionManager.Instance.DoWork(copy, 10001);
+                Assert.AreEqual(i + 1, copy.Temple.Progress);
+            }
+            Assert.IsTrue(copy.CavernDoor.IsDestroyed);
+            Assert.AreEqual(MissionObjectiveState.Incomplete, objectives[4].State);
+            WalkTo(new(125, 166.43f, -286));
+            WalkTo(new(154, 167.7f, -286));
+            WalkTo(new(198, 172.13f, -286));
+            Assert.AreEqual(MissionObjectiveState.Incomplete, objectives[5].State);
+            WalkTo(new(201, 172.09f, -284));
+
+            WalkTo(new(232, 170.93f, -284));
+            SpawnPoolManager.Instance.SpawnPoolWorker(copy, 1000);
+            var defenders = Alive(copy).Where(c => c.SpawnPool?.DbId == 820054).ToArray();
+            Assert.HasCount(3, defenders);
+            foreach (var defender in defenders)
+            {
+                Assert.AreEqual(MissionObjectiveState.Incomplete, objectives[5].State);
+                AshenScavengerTests.KillForGood(h, copy, defender);
+                SpawnPoolManager.Instance.SpawnPoolWorker(copy, 1000);
+            }
+            Assert.AreEqual(MissionObjectiveState.Incomplete, objectives[8].State);
+
+            // Use Function from the surveyed floor, without moving to the shrine origin.
+            WalkTo(new(254, 170.93f, -284));
+            var shrine = copy.DynamicObjects.OfType<Logos>().Single(l => l.Id == 402);
+            h.Objects.RequestUseObjectPacket(h.Client, new RequestUseObjectPacket
+            {
+                EntityId = shrine.EntityId, ActionId = ActionId.UseObject, ActionArgId = DynamicObjectManager.LogosUseArgId
+            });
+            ActorActionManager.Instance.DoWork(copy, 10001);
+            Assert.IsTrue(h.Client.Player.Logos.Contains(402));
+            Assert.AreEqual(MissionObjectiveState.Incomplete, objectives[7].State);
+
+            WalkTo(new(270, 170.93f, -282));
+            WalkTo(new(276.4f, 171.133f, -288));
+            WalkTo(new(281.6f, 170.933f, -288.4f));
+            WalkTo(new(282.8f, 170.933f, -286.4f));
+            WalkTo(new(284, 171.386f, -284));
+            WalkTo(new(350, 185.68f, -284));
+            Assert.AreEqual(MissionObjectiveState.Incomplete, objectives[7].State);
+            WalkTo(new(351, 185.81f, -265));
+            Assert.AreEqual(MissionObjectiveState.Incomplete, objectives[6].State);
+
+            void WalkTo(Vector3 destination)
+            {
+                outward.Clear();
+                CheckRoute(geometry, copy, pads, null, [at, destination], [1], outward);
+                Replay(outward);
+                at = outward[^1];
+            }
 
             void Replay(IReadOnlyList<Vector3> samples, bool airborne = false)
             {

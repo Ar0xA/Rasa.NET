@@ -830,3 +830,19 @@ Landings are X, Y, Z. The western starts were (−63.75, 204.21, −57). With Sp
 **Automated checks.** 16 floor and Secret tests passed. The harness combines sampled walks with the recorded western jump and verifies objectives 3, 2 and 4 become active in order. The real client needed extra jumps on the climb.
 
 - [ ] Repeat from Bowers using both climb jumps without the recovery teleport. Continue through the puzzle, encounter, shrine and rear exit. Normal play remains unverified.
+
+### Set 12e · Assisted climb and temple approach · 28 December 2026
+
+**Assisted only.** Private SQLite 03900, scripted level 50 Hazmat character without Sprint, 1771 completion copied into the test history, invisible, initial immunity disabled before the western jump. One GM teleport to Bowers before acceptance. No recovery teleport.
+
+- Reissued the walk toward (305, 178.81, −98) after three short stops. Completed objective 1 on the uphill approach. The previous statue detour slipped off. Walked back via the field and (2, 172.3, −64), then climbed back to the turn.
+- From (−16.94, 181.72, −51.50), yaw 301, jumped 0.07 s into 1.18 s forward and landed at (−22.05, 184.56, −48.06). From (−35.44, 194.99, −42.04), yaw 253, jumped 0.10 s into 0.85 s forward and landed at (−38.58, 197.89, −42.85).
+- From (−63.73, 204.20, −57.03), yaw 180, jumped 0.43 s into 2.2 s forward and landed at (−64.64, 200.63, −71.30). Used the tunnel detours at (−91, 204.8, −132) and (0, 181, −292). Reached the bridge with 1, 3 and 2 complete and 4 active.
+- From about 4 m toward the centre line the client rejected Function, Through and Choice as out of range. The helper still printed “used”. Retried Neph, Function, Through, Control, Not and Choice from about 3 m. Six use completions (80, 1) arrived. Walked through the gate and received objective 5.
+- Three GM kills. The journal stayed on 5 after killing the Protector first and one Hologram, then advanced to 8 after the last Hologram. Starting at X = 254, the client stepped to (257.00, 171.18, −283.99) to use Function. Completion (80, 6) arrived about 11 seconds after windup. Walked via (270, 170.93, −282) and the rear corridor to objective 6.
+- Rear jump from (353.00, 212.42, −175.97), yaw 0, Space after 0.43 s and 1.71 s forward. Landed at (352.54, 199.01, −168.45). No damage message observed. Health readings before the rear climb and after landing were both 20,000 with accelerated recovery.
+- The direct return from (328, 202.68, −169) stopped beside the torch at (323.6, 203.9, −174.7). Backed out to (329.43, 202.68, −172.70), targeted (329, 204, −184) then Bowers. All eight objectives completed. Turned in to the same Bowers entity at 09:40:37. The client showed mission completed, SQLite showed one rewarded history row and inventory contained choice 1, template 120579.
+
+**Automated checks.** 16 floor and Secret tests passed with the two recorded climb traces and 5 m pedestal approaches. Reran both affected tests successfully after changing the approach to 3 m to match the successful client pass. The harness simulates kills, verifies Function use from the floor and follows the rear corridor to objective 6.
+
+- [ ] Verify normal play, especially combat and the wrong-input guards. Test late acceptance, wipe and replacement copy in the private client.
