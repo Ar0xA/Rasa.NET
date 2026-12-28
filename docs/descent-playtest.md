@@ -977,3 +977,15 @@ Two separate isolated copies used a level 50 Hazmat character without either bri
 **Automated checks** The 35 focused tests passed across Descent and Marshes. After adding the delayed denial trace, all three Refuge tests passed again. Both 1553 and 1558 now replay a denied jump, check the message and exterior marker, restore ownership, retry, verify the pond arrival and cleared fall tracker, then reload and complete at Hatch. The squad test still covers each missing point and exit after ownership changes.
 
 **Normal play** Pending for both briefings, including discovery, contested ownership, unassisted travel to the lip and recovery during combat.
+
+### Set 12s · Assisted Pools exit to Howling Maw · 28 December 2026
+
+**Automated** DescentSidesTests and DescentReinforcementsTests passed 8/8. The new test leaves and re-enters link 71 in the Pools squad instance, checks the Maw destination and return suppression at 108, then samples the walk out of the volume. The ridge via X 714 passed in both directions. The full reverse approach remains open.
+
+**Assisted** Isolated loopback, level 50 client with GM setup. Visibility, damage and death were enabled for observation. No mission taken. The harness label 1528 only selected the script.
+
+- 112326-A resumed outside an expired Pools instance. Two Miasmas targeted the player 456 ms after visibility was restored.
+- 112434-A entered Pools through 108 and returned through 71. A Miasma targeted the player 283 ms after the Maw transfer packet. Neither stationary check established a hit.
+- 112748-A repeated the crossing and walked all 1,228 samples via (714, 245.73, 596) to (724.8, 248.91, 561.6) without a server movement correction. Three Miasmas targeted the player at 280 ms. Ten later damage updates reduced health from 20,000 to 15,475. Seven came from class 9354 and one each from 20757, 7043 and 20359.
+
+**Normal** Pending. The assisted walk covers the first 633 m only. Keep the Gangus wormhole route for 1554. Normal survival and the remaining walk to Sherk are unverified.

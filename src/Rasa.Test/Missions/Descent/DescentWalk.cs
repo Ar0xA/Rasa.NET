@@ -14,7 +14,10 @@ namespace Rasa.Test.Missions.Descent
 {
     internal static class DescentWalk
     {
-        internal static void CheckBothWays(MapChannel map, params Vector3[][] paths)
+        internal static void CheckBothWays(MapChannel map, params Vector3[][] paths) =>
+            CheckLegs(map, paths.SelectMany(path => new[] { path, path.Reverse().ToArray() }));
+
+        internal static List<List<Vector3>> CheckLegs(MapChannel map, IEnumerable<Vector3[]> legs)
         {
             var zone = map.MapInfo.MapName;
             using var meshes = new MeshLibrary(F.ClientData(), F.MeshCsv());
@@ -25,8 +28,8 @@ namespace Rasa.Test.Missions.Descent
             map.Cover = files.Cover;
             map.NavMesh = files.NavMesh;
 
-            foreach (var path in paths)
-            foreach (var leg in new[] { path, path.Reverse().ToArray() })
+            var tracks = new List<List<Vector3>>();
+            foreach (var leg in legs)
             {
                 var samples = new List<Vector3>();
                 var error = AshenFixBTests.ClientFloorLine(geometry, leg, leg[^1], halfWidth: .6f, track: samples, rampFoot: true);
@@ -39,7 +42,9 @@ namespace Rasa.Test.Missions.Descent
                     Assert.IsFalse(MovementChecks.ThroughGeometry(map.Cover, samples[i - 1], samples[i]),
                         $"Server collision from {samples[i - 1]} to {samples[i]}");
                 }
+                tracks.Add(samples);
             }
+            return tracks;
         }
     }
 }

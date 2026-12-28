@@ -108,6 +108,73 @@ namespace Rasa.Test.Missions.Descent
         }
 
         [TestMethod]
+        public void PoolsExitRearmsAfterLeavingTheMawArrivalAndTheWesternBendClearsTheRidge()
+        {
+            using var h = WildernessRuntimeTestHarness.Create();
+            var maw = PlateauInstanceMaps.LoadMap(h, 2051);
+            PlateauInstanceMaps.LoadMap(h, 1763);
+            var links = h.World.MapLinkEntries.AsNoTracking().Where(l => l.Id == 71 || l.Id == 108)
+                .ToArray().Select(MapLink.FromEntry).ToDictionary(l => l.Id);
+            h.Maps.MapLinks = () => links.Values;
+            foreach (var link in links.Values)
+                CellManager.Instance.AddToWorld(h.Maps.MapChannelArray[link.MapContextId], link);
+
+            var pools = PlateauInstanceMaps.ThroughTheDoor(h, 1763);
+            Assert.IsTrue(pools.IsSquadInstance);
+            var player = h.Client.Player;
+            Assert.IsTrue(player.InsideMapLinks.Contains(71));
+            MapLinkManager.Instance.Worker(pools);
+            Assert.IsNull(h.Client.PendingTransfer);
+
+            var door = links[71].Position;
+            for (int step = 1; step <= 10; step++)
+            {
+                h.MoveTo(door + Vector3.UnitZ * step);
+                MapLinkManager.Instance.Worker(pools);
+                Assert.IsNull(h.Client.PendingTransfer);
+            }
+            Assert.IsFalse(player.InsideMapLinks.Contains(71));
+            for (int step = 9; step >= 6; step--)
+            {
+                h.MoveTo(door + Vector3.UnitZ * step);
+                MapLinkManager.Instance.Worker(pools);
+            }
+            Assert.IsNotNull(h.Client.PendingTransfer);
+            h.Maps.MapLoaded(h.Client);
+            h.Drain();
+            Assert.AreSame(maw, player.MapChannel);
+            Assert.AreEqual(links[71].DestPosition, player.Position);
+            Assert.IsTrue(player.InsideMapLinks.Contains(108));
+            MapLinkManager.Instance.Worker(maw);
+            Assert.IsNull(h.Client.PendingTransfer);
+
+            // Alternate 1554 arrival only. The first stretch is exposed to Miasmas.
+            // Leave the return volume and skirt the obstruction at (739.4, 595.5).
+            Vector3[] approach =
+            [
+                player.Position, new(1117.2001f, 247f, 884.80005f),
+                new(1100.0001f, 246.6f, 858.00006f), new(1065.6001f, 246.8f, 815.6001f),
+                new(1064.4001f, 246.8f, 814.4001f), new(1021.6f, 246.8f, 796.0001f),
+                new(1009.2f, 246.2f, 758.8002f), new(994f, 246.2f, 757.20013f),
+                new(918.80005f, 248.2f, 774.8002f), new(914.80005f, 248.40001f, 774.8002f),
+                new(908.80005f, 246.6f, 772.0001f), new(906.8001f, 246.8f, 770.8002f),
+                new(884.4001f, 245f, 749.19995f), new(866.0001f, 237.8f, 737.19995f),
+                new(815.60016f, 243f, 704.39996f), new(813.20013f, 244.40001f, 701.6f),
+                new(762.7999f, 249f, 634.4f), new(752f, 252.2f, 618.4f),
+                new(749.2f, 248f, 611.2001f), new(714f, 245.72676f, 596f),
+                new(724.8f, 249.40001f, 561.6f),
+            ];
+            var tracks = DescentWalk.CheckLegs(maw, [approach, approach[14..].Reverse().ToArray()]);
+            foreach (var sample in tracks[0])
+            {
+                h.MoveTo(sample);
+                MapLinkManager.Instance.Worker(maw);
+                Assert.IsNull(h.Client.PendingTransfer);
+            }
+            Assert.IsFalse(player.InsideMapLinks.Contains(108));
+        }
+
+        [TestMethod]
         [DataRow(1U, 510142U, 510144U)]
         [DataRow(2U, 510144U, 510142U)]
         public void OnlyOneOfficerReceivesTheData(uint step, uint chosen, uint other)
