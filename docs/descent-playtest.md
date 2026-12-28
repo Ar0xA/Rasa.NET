@@ -930,3 +930,11 @@ Both counters advanced from one through six independently on each client. The as
 | 3 | 49.4 | 1 | 2 |
 
 The first crate 2 attempt recorded a knockback during use, followed by six more attacks. It earned crate credit but the observer stopped before the return walk. A second attempt stopped after the movement helper approached the crate at X = −257, three metres beyond the survey endpoint. The successful run walked back to X = −260 in half-metre steps before following the reverse path. The successful crate 2 round trip did not reproduce the earlier attacks.
+
+### Set 12n · Assisted Dockery delivery · 28 December 2026
+
+The first setup teleported directly to Albright and left 1503 incomplete. Restarted on a fresh isolated copy and walked the last 60 movement samples into the objective. For 1504 the protocol client used GM travel to (528.68, 10.15, −201.30), cleared its target and confirmed immunity off, death enabled and visibility restored. It walked the last 200 samples to (507, −6.04, −112.73) without correction.
+
+All 100 one-second observations at Dockery included three living class 20757 soldiers. The nearest reading was 27.45 m. No attack windup, recovery or player death appeared from visibility restoration through turn-in. Dockery accepted the letter. Saved history, credit updates and inventory confirmed single rewards for 1528, 1503 and 1504 and consumption of 111175. Seven Albright and Inferno tests passed with no skips.
+
+Normal play remains open for the entire route, including combat and delivery while pursued.

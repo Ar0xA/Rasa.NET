@@ -3,6 +3,8 @@ using System.Numerics;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Rasa.Data;
 using Rasa.Game;
+using Rasa.Managers;
+using Rasa.Test.Missions.Ashen;
 using Rasa.Test.Missions.Plateau;
 using Rasa.Test.Missions.Wilderness;
 using static Rasa.Test.Missions.Marshes.MarshesPaludosTests;
@@ -14,6 +16,47 @@ namespace Rasa.Test.Missions.Descent
     [TestClass]
     public class DescentAlbrightTests
     {
+        [TestMethod]
+        public void DockeryStandsOutsideTheInfernoSoldiersIdleDetectionRange()
+        {
+            using var h = WildernessRuntimeTestHarness.Create();
+            DescentFortVirgilTests.Enter(h);
+            PlateauInstanceMaps.LoadMap(h, 2163);
+            var copy = PlateauInstanceMaps.ThroughTheDoor(h, 2163);
+            var dockery = Npc(copy, 820037);
+            PlateauCampResistanceTests.Spawn(copy, 820038);
+            var soldiers = PlateauCampResistanceTests.Living(copy)
+                .Where(c => c.RuntimeMapChannel == copy && c.SpawnPool?.DbId == 820038).ToArray();
+            Assert.HasCount(3, soldiers);
+            var pool = soldiers.First().SpawnPool;
+            Assert.AreEqual(0f, pool.Radius);
+            Assert.IsFalse(pool.Patrol?.Count > 0);
+            var homes = AshenSpawnReach.Homes(copy, pool);
+            Assert.IsTrue(homes.Count > 1);
+            h.MoveTo(dockery.Position);
+            foreach (var soldier in soldiers)
+            {
+                // Check the projected ring and scatter homes, plus the actual spawn.
+                // Ignore height and allow a full stroll directly toward Dockery.
+                var (home, radius) = BehaviorManager.WanderZoneOf(soldier);
+                var delta = homes.Append(home).Select(p => p - dockery.Position)
+                    .Select(v => new Vector3(v.X, 0, v.Z)).MinBy(v => v.LengthSquared());
+                var clearance = delta.Length() - radius;
+                Assert.IsTrue(clearance > soldier.AggroRange, $"Only {clearance} m to Dockery");
+
+                // Exercise the real scan at that conservative limit, then just inside
+                // detection range to catch a hidden player or a missing cell registration.
+                var direction = Vector3.Normalize(delta);
+                soldier.Position = dockery.Position + direction * clearance;
+                Assert.AreNotEqual(h.Client.Player.EntityId,
+                    BehaviorManager.FindAttackableInRange(copy, soldier, soldier.AggroRange));
+                soldier.Position = dockery.Position + direction * (soldier.AggroRange - 0.1f);
+                Assert.AreEqual(h.Client.Player.EntityId,
+                    BehaviorManager.FindAttackableInRange(copy, soldier, soldier.AggroRange));
+                soldier.Position = home;
+            }
+        }
+
         [TestMethod]
         public void RogersSendsThePlayerToAlbrightAndOnlyDockeryTakesTheLetter()
         {
