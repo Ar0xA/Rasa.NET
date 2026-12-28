@@ -2021,7 +2021,7 @@ namespace Rasa.Managers
                 }
 
                 var nearbySource = origin.Teleporters.Values.Any(source =>
-                    source.ObjectData is WaypointInfo sourceInfo && sourceInfo.WaypointType == info.WaypointType &&
+                    source.ObjectData is WaypointInfo { Contested: false } sourceInfo && sourceInfo.WaypointType == info.WaypointType &&
                     (isStartingExperienceExit || !Characters.StartingExperience.IsExitWaypoint(sourceInfo.WaypointId)) &&
                     MapInstanceScope.Contains(origin, source) &&
                     (isDropship ? client.Player.IsNear5m(source) : client.Player.IsNear2m(source))) ||

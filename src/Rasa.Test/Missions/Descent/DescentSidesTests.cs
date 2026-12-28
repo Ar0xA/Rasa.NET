@@ -272,6 +272,54 @@ namespace Rasa.Test.Missions.Descent
         ];
 
         [TestMethod]
+        [DoNotParallelize]
+        public void FirstVisitAtDrillOnlyOffersLocalDiscoveriesAndAnOpenHospital()
+        {
+            using var h = WildernessRuntimeTestHarness.Create();
+            var map = DescentFortVirgilTests.Enter(h);
+            var player = h.Client.Player;
+            var rows = h.World.TeleporterEntries.AsNoTracking()
+                .Where(t => t.MapContextId == 2047 || t.Id == 418).ToArray();
+            foreach (var row in rows.Where(t => (WaypointType)t.Type is WaypointType.Waypoint or WaypointType.Hospital))
+            {
+                var pad = new DynamicObject
+                {
+                    Position = row.Position, MapContextId = row.MapContextId, Comment = row.Description,
+                    ObjectData = new WaypointInfo(row.Id, false, (WaypointType)row.Type)
+                };
+                if (row.MapContextId == 2047)
+                    map.Teleporters.Add(row.Id, pad);
+                h.Objects.Teleporters.Add(row.Id, pad);
+            }
+
+            // The retained Velon Hollow discovery cannot supply a Descent return.
+            Assert.AreEqual(2136U, h.Objects.Teleporters[418].MapContextId);
+            h.MoveTo(map.Teleporters[305].Position);
+            foreach (var id in new uint[] { 418, 305 })
+                player.GainedWaypoints.Add(new Rasa.Structures.Char.CharacterTeleporterEntry(player.Id, id, (byte)WaypointType.Waypoint));
+            var choices = h.Objects.CreateListOfWaypoints(h.Client, WaypointType.Waypoint);
+            Assert.AreEqual(305U, choices[2047].Waypoints.Single().WaypointId);
+
+            var previous = Hospitals.IsOpen;
+            try
+            {
+                Hospitals.Reset();
+                Assert.IsFalse(h.World.MapMarkerEntries.Any(m => m.MapContextId == 2047 && m.MarkerType == MapMarkerType.SafeZone));
+                Hospitals.IsOpen = _ => true;
+                Assert.AreEqual(306U, Hospitals.AvailableTo(player, 2047).Single().TeleporterId);
+                Hospitals.IsOpen = id => id != 306;
+                Assert.AreEqual(304U, Hospitals.AvailableTo(player, 2047).Single().TeleporterId);
+                Hospitals.IsOpen = id => id != 306 && id != 304;
+                Assert.AreEqual(210U, Hospitals.AvailableTo(player, 2047).Single().TeleporterId);
+            }
+            finally
+            {
+                Hospitals.IsOpen = previous;
+                Hospitals.Reset();
+            }
+        }
+
+        [TestMethod]
         [DataRow(186U)]
         [DataRow(361U)]
         [DoNotParallelize]
@@ -344,6 +392,13 @@ namespace Rasa.Test.Missions.Descent
             h.Objects.SelectWaypoint(h.Client, select);
             Assert.IsNull(h.Client.PendingTransfer);
             player.GainedWaypoints.Add(new Rasa.Structures.Char.CharacterTeleporterEntry(player.Id, destinationId, (byte)WaypointType.Waypoint));
+            // Drill can fall to the Bane while its travel window is still open.
+            var drill = (WaypointInfo)descent.Teleporters[305].ObjectData;
+            drill.Contested = true;
+            h.Objects.SelectWaypoint(h.Client, select);
+            Assert.IsNull(h.Client.PendingTransfer, "Bane-held Drill must refuse departure.");
+            Assert.AreEqual(1U, W.Held(h, 117042));
+            drill.Contested = false;
             h.Objects.SelectWaypoint(h.Client, select);
             Assert.IsNotNull(h.Client.PendingTransfer);
             h.Objects.TeleportAcknowledge(h.Client);

@@ -1092,3 +1092,13 @@ The client reached Merrick with 20 markers after the 108-sample final walk. The 
 **Assisted** Run 125735-A completed 1554 from Ezekiel to Sherk in 4 min 56 s. The save started with 361 seeded and 418 retained. The client gained Drill 305 and never gained 186. Invisibility and immunity were on and Drill was set to AFS. No GM travel was used. All five Cato road checkpoints matched. The client received one sample announcement on each of 2156, 2047 and 2051. Sherk took the sample and the radio paid 4,800 credits once. The saved inventory showed all four reward stack changes and no extra sample. History recorded one reward and flag 1554001 was 1.
 
 **Normal** Pending. This covers a player who already knows Cato and can use Drill. First-visit recovery without a known return destination and access under hostile control remain open.
+
+### Set 13c · First visit at Drill and loss of control · 28 December 2026
+
+**Automated** Both 1554 return cases reproduced a transfer from a Bane-held Drill when the destination was known. The selection handler now ignores contested departure stations. Both cases check refusal, retention of the sample and successful departure once the station reopens. Sides, Drill, mission, waypoint, dropship, control point link and hospital checks passed 99/99.
+
+**First visit, automated** A separate test passed 1/1. With only 418 and 305 known, Drill lists only itself. Using the Descent hospital rows and simulated availability at the Drill pad, the sole fallback was 306 with all open, 304 with Drill closed and 210 with both Drill and Lower closed. This checks hospital selection only. It does not exercise revival, movement from a hospital or the presence of a usable uphill path.
+
+**Assisted** No new client run. Set 13b used an available Drill and a seeded Cato discovery.
+
+**Normal** Pending. A player with no return discovery still needs a verified way uphill. The contested departure fix enforces the existing control rules without making a hospital trip part of the mission.
