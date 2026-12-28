@@ -818,3 +818,15 @@ Landings are X, Y, Z. The western starts were (−63.75, 204.21, −57). With Sp
 - [ ] Walk the approach and cross the gap in the same private client session with 1772 active. The harness stops before the jump. No new assisted or normal playtest.
 
 **Migration regression.** All 10 StandingSpawnHeightTests passed after checking six relocated pools at their current coordinates and retaining the historical height checks. The older full suite requires a fresh run after final changes.
+
+### Set 12d · Assisted approach and western jump · 28 December 2026
+
+**Assisted only.** Isolated SQLite 03900, scripted level 50 Hazmat character, Sprint off, invisible, with 1771 completion copied into the test history. Entered via link 820103. Two GM teleports in this run.
+
+1. Positioned at Bowers, accepted 1772 through his dialogue and walked down the east ramp and across the valley. The move to (301, 179.43, −98) stopped short twice. Continuing to (305, 178.81, −98) worked. The client completed objective 1 on the climb and offered 3. At the colossus, a jump from (−15.12, 181.94, −46.96) at yaw 270 reached (−22.10, 184.60, −47.80). Walking the next steep seam failed near X = −37. Backing out and trying to return to the ledge dropped the character to Y = 178.77 with 4,477 environmental damage despite the initial GM immunity setting.
+2. Repositioned at (−31, 191.6, −45.75). Walked to (−35.39, 195.01, −41.86), used yaw 253 and jumped 0.10 s into 0.85 s of forward movement. Landed at (−38.42, 197.91, −42.63) and walked to the run-up. Turned immunity off and confirmed 20,000 HP. From (−63.55, 204.24, −57.19), yaw 180, jumped 0.43 s into 2.2 s forward and landed at (−64.47, 200.71, −71.55). The tunnel walk stopped at (−88.65, 204.80, −126.73). Going via (−91, 204.8, −132) cleared it.
+3. Continued through the tunnel via (0, 181, −292). The journal advanced to 2 on the approach and to 4 on the bridge. Stopped at (99.82, 167.10, −286) with 20,000 HP. The saved journal confirmed 1, 3 and 2 completed and 4 active. No further GM positioning after the recovery ledge.
+
+**Automated checks.** 16 floor and Secret tests passed. The harness combines sampled walks with the recorded western jump and verifies objectives 3, 2 and 4 become active in order. The real client needed extra jumps on the climb.
+
+- [ ] Repeat from Bowers using both climb jumps without the recovery teleport. Continue through the puzzle, encounter, shrine and rear exit. Normal play remains unverified.

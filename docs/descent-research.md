@@ -855,3 +855,9 @@ Compared the Sanctus Grotto client floor with the Set 11 survey and the Set 12b 
 The floor sampler advances 0.5 m horizontally. The descending step at (251.5, 198.67, −173) loses 0.89 m of elevation over 0.5 m horizontally. Check horizontal continuity separately from the existing floor, headroom, support and collision rules. No placement or reward estimates changed.
 
 StandingSpawnHeightTests on 4b0a8608 stopped at Captain North. Cross-checking StandingHeights against the Descent migrations and the isolated 03900 world identified six later relocations in that correction list. North, Reynolds and Arvis move at Fort Virgil, Merrick and Fortuna move in DescentMalRoutesV1 and Bowers moves in Sanctus Grotto. The current-world test now checks all three coordinates of each. The rollback and original migration checks still cover the full correction list.
+
+### Set 12d · Western tunnel and bridge · 28 December 2026
+
+Compared the western survey with the Grotto client geometry, server movement checks and the Set 12d private client. Simplifying the first stretch produced a reverse knee-height obstruction near (−70.9, 201.17, −74.9). Kept the horizontal turns of the original survey. The floor alone missed a headroom obstruction at (−2.84, 181.91, −294.84). Probed 72 extra turns between (−4.5, 181.34, −296.5) and (−0.5, 181.78, −292.5) at integer X from −5 through 0 and Z from −299 through −288. Only the detour through X = 0, Z = −292 passed the two-way floor, support, collision, passage and headroom checks. Y = 181 is a routing hint. The sampler reads the actual floor.
+
+The client's move callback reported success even when the character stopped short near X = 299, on the colossus, and in the western tunnel. Check actual position after movement. Automated floor clearance does not establish that the client can walk up every seam. No mission data or estimates changed.

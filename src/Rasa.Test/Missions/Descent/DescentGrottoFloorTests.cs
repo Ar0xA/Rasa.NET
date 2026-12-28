@@ -26,6 +26,16 @@ namespace Rasa.Test.Missions.Descent
     {
         private const string Map = "adv_foreas_valverde_plateau_sanctusgrotto";
 
+        // Set 12d, Hazmat without Sprint. Walked to the run-up from the ledge.
+        private static readonly Vector3[] WesternJump =
+        [
+            new(-63.555f, 204.236f, -57.185f), new(-63.616f, 204.305f, -58.152f),
+            new(-63.720f, 203.675f, -59.780f), new(-63.823f, 204.628f, -61.402f),
+            new(-63.930f, 205.377f, -63.069f), new(-64.035f, 205.499f, -64.723f),
+            new(-64.160f, 204.822f, -66.682f), new(-64.266f, 203.547f, -68.343f),
+            new(-64.370f, 201.656f, -69.984f), new(-64.470f, 200.706f, -71.554f),
+        ];
+
         [TestMethod]
         public void RecordedGrottoLandingsJoinTheSurveyedWalks()
         {
@@ -39,7 +49,6 @@ namespace Rasa.Test.Missions.Descent
 
             // Set 12a. Sampled client positions, including airborne points. Only the
             // link from each landing to the surveyed route is a two-way walk.
-            // Western gap
             Check(new(-63.75f, 200.293f, -69.5f),
             [
                 new(-63.75f, 204.206f, -57.0f), new(-63.678f, 204.297f, -58.155f), new(-63.571f, 203.693f, -59.88f),
@@ -80,6 +89,8 @@ namespace Rasa.Test.Missions.Descent
                 new(-63.25f, 205.752f, -65.045f), new(-63.077f, 205.674f, -67.837f), new(-62.904f, 204.891f, -70.619f),
                 new(-62.76f, 203.404f, -72.933f), new(-62.76f, 201.037f, -72.933f), new(-62.76f, 200.695f, -72.933f),
             ]);
+
+            Check(new(-63.75f, 200.293f, -69.5f), WesternJump);
 
             // Sprint off. Connect the observed Motor Assist and Hazmat landings to
             // the same walking legs as the Mech run, in both directions.
@@ -249,7 +260,7 @@ namespace Rasa.Test.Missions.Descent
         }
 
         [TestMethod]
-        public void BowersRampReachesBothSouthExcavationAndTheWesternJump()
+        public void BowersRampReachesSouthExcavationAndWesternJumpLeadsToTempleBridge()
         {
             using var meshes = new MeshLibrary(F.ClientData(), F.MeshCsv());
             var geometry = MapGeometry.Load(Path.Combine(F.ClientData(), "maps", Map), meshes, 1);
@@ -405,7 +416,7 @@ namespace Rasa.Test.Missions.Descent
                 new(-52.5f, 204.354f, -51.5f),
                 new(-55.5f, 205.046f, -52.5f),
                 new(-62f, 204.461f, -59f),
-                new(-63.75f, 204.206f, -57f),
+                WesternJump[0],
             ];
             CheckRoute(geometry, copy, pads, null, approach, [6, 21, 34, 62, 64, 65], outward);
 
@@ -414,18 +425,180 @@ namespace Rasa.Test.Missions.Descent
             Assert.IsTrue(copy.StatueField.IsDestroyed);
             var objectives = h.Client.Player.Missions[1772].Objectives;
             Assert.AreEqual(MissionObjectiveState.Incomplete, objectives[1].State);
-            // Reset once after the switches. Replay only outbound floor samples.
+            // Reset once after the switches. Replay the recorded jump separately
+            // from the two-way walks so airborne samples never count as floor.
             h.MoveTo(outward[0]);
-            for (var i = 1; i < outward.Count; i++)
-            {
-                var from = outward[i - 1];
-                var to = outward[i];
-                var step = Vector2.Distance(new(from.X, from.Z), new(to.X, to.Z));
-                Assert.IsTrue(step <= .51f, $"Discontinuous walk from {from} to {to}");
-                h.MoveTo(to);
-                h.Client.MissionAreaService.RecordAcceptedMovement(h.Client, from, to);
-            }
+            Replay(outward);
             Assert.AreEqual(MissionObjectiveState.Incomplete, objectives[3].State);
+            Assert.IsLessThan(.1f, Vector3.Distance(outward[^1], WesternJump[0]));
+            Replay(WesternJump, airborne: true);
+
+            Vector3[] west =
+            [
+                WesternJump[^1],
+                new(-63.75f, 200.293f, -69.5f),
+                new(-70f, 200.028f, -73f),
+                new(-70f, 200.782f, -74f),
+                new(-71f, 201.153f, -75f),
+                new(-71f, 201.81f, -77f),
+                new(-70.5f, 202.22f, -77.5f),
+                new(-70.5f, 202.577f, -79.5f),
+                new(-70f, 202.718f, -80f),
+                new(-70f, 202.683f, -80.5f),
+                new(-71.5f, 203.183f, -82f),
+                new(-71.5f, 204.058f, -84.5f),
+                new(-72f, 204.183f, -85f),
+                new(-72f, 205.308f, -93f),
+                new(-77f, 205.308f, -98f),
+                new(-77f, 205.308f, -102f),
+                new(-77.5f, 205.245f, -102.5f),
+                new(-77.5f, 205.245f, -103.5f),
+                new(-78f, 205.183f, -104f),
+                new(-78f, 205.183f, -105f),
+                new(-82f, 204.808f, -109f),
+                new(-82f, 204.808f, -119f),
+                new(-84f, 204.808f, -121f),
+                new(-84f, 204.808f, -121.5f),
+                new(-88.5f, 204.808f, -126f),
+                new(-88.5f, 204.808f, -126.5f),
+                new(-89f, 204.808f, -127f),
+                new(-89f, 204.808f, -133f),
+                new(-92f, 204.808f, -136f),
+                new(-92f, 204.808f, -136.5f),
+                new(-92.5f, 204.808f, -137f),
+                new(-92.5f, 204.808f, -137.5f),
+                new(-93f, 204.808f, -138f),
+                new(-93f, 204.808f, -138.5f),
+                new(-94f, 204.808f, -139.5f),
+                new(-94f, 204.808f, -140f),
+                new(-94.5f, 204.808f, -140.5f),
+                new(-94.5f, 204.808f, -142f),
+                new(-95f, 204.87f, -142.5f),
+                new(-95f, 205.183f, -144.5f),
+                new(-95.5f, 205.308f, -145f),
+                new(-95.5f, 205.362f, -150f),
+                new(-95f, 205.122f, -150.5f),
+                new(-95f, 203.907f, -153.5f),
+                new(-94.5f, 203.737f, -154f),
+                new(-94.5f, 203.608f, -159.5f),
+                new(-95f, 203.325f, -160f),
+                new(-95f, 202.441f, -161.5f),
+                new(-95.5f, 202.064f, -162f),
+                new(-95.5f, 201.281f, -163.5f),
+                new(-97f, 200.656f, -165f),
+                new(-97f, 200.42f, -167.5f),
+                new(-97.5f, 200.373f, -168f),
+                new(-97.5f, 199.131f, -179f),
+                new(-101.5f, 198.558f, -183f),
+                new(-101.5f, 198.432f, -184f),
+                new(-102.5f, 198.167f, -185f),
+                new(-102.5f, 197.841f, -186f),
+                new(-103f, 197.708f, -186.5f),
+                new(-103f, 197.565f, -187f),
+                new(-103.5f, 197.745f, -187.5f),
+                new(-104f, 198.084f, -187.5f),
+                new(-104f, 198.211f, -190f),
+                new(-105f, 197.816f, -191f),
+                new(-105f, 197.529f, -199f),
+                new(-104.5f, 197.466f, -199.5f),
+                new(-104.5f, 197.414f, -200f),
+                new(-104f, 197.355f, -200.5f),
+                new(-104f, 197.243f, -202.5f),
+                new(-103.5f, 197.268f, -203f),
+                new(-103.5f, 197.872f, -207f),
+                new(-100f, 198.504f, -210.5f),
+                new(-100f, 198.708f, -211.5f),
+                new(-99.5f, 198.782f, -212f),
+                new(-99.5f, 198.533f, -217.5f),
+                new(-98f, 198.22f, -219f),
+                new(-97f, 197.846f, -220f),
+                new(-97f, 199.71f, -229.5f),
+                new(-89.5f, 199.601f, -237f),
+                new(-73.5f, 199.549f, -237f),
+                new(-65.5f, 199.516f, -245f),
+                new(-65.5f, 199.259f, -246.5f),
+                new(-65f, 199.084f, -247f),
+                new(-65f, 198.351f, -250f),
+                new(-65f, 197.322f, -254f),
+                new(-64.5f, 196.982f, -254.5f),
+                new(-64.5f, 195.576f, -260f),
+                new(-63f, 195.741f, -261.5f),
+                new(-63f, 193.304f, -268f),
+                new(-64.5f, 192.758f, -269.5f),
+                new(-64.5f, 192.395f, -272f),
+                new(-65f, 192.156f, -272.5f),
+                new(-65f, 190.077f, -275.5f),
+                new(-64.5f, 189.772f, -276f),
+                new(-64.5f, 189.453f, -278f),
+                new(-64f, 189.242f, -278.5f),
+                new(-64f, 189.011f, -279f),
+                new(-63.5f, 188.799f, -279.5f),
+                new(-63.5f, 187.884f, -282f),
+                new(-63f, 187.785f, -282.5f),
+                new(-63f, 187.753f, -283.5f),
+                new(-60f, 187.217f, -286.5f),
+                new(-60f, 186.55f, -287.5f),
+                new(-59f, 185.889f, -288.5f),
+                new(-59f, 185.718f, -289f),
+                new(-58f, 185.139f, -290f),
+                new(-58f, 184.693f, -291f),
+                new(-57f, 184.078f, -292f),
+                new(-56f, 183.742f, -292f),
+                new(-55f, 183.288f, -293f),
+                new(-51.5f, 182.014f, -293f),
+                new(-50.5f, 181.72f, -292f),
+                new(-49f, 181.562f, -292f),
+                new(-48f, 180.953f, -291f),
+                new(-42f, 179.564f, -291f),
+                new(-41.5f, 179.653f, -290.5f),
+                new(-35f, 177.374f, -290.5f),
+                new(-33f, 176.697f, -292.5f),
+                new(-30f, 176.067f, -292.5f),
+                new(-29.5f, 175.823f, -293f),
+                new(-15f, 177.576f, -293f),
+                new(-12f, 179.494f, -296f),
+                new(-5.5f, 180.27f, -296f),
+                new(-5.5f, 180.555f, -296.5f),
+                new(-4.5f, 181.341f, -296.5f),
+                new(0, 181, -292),
+                new(-0.5f, 181.778f, -292.5f),
+                new(10f, 180.745f, -292.5f),
+                new(10.5f, 180.557f, -292f),
+                new(11f, 180.557f, -292f),
+                new(11.5f, 180.37f, -291.5f),
+                new(12.5f, 180.12f, -291.5f),
+                new(13f, 179.932f, -291f),
+                new(19.5f, 178.807f, -291f),
+                new(20f, 178.682f, -290.5f),
+                new(20.5f, 178.557f, -290.5f),
+                new(21f, 178.432f, -290f),
+                new(25.5f, 177.417f, -290f),
+                new(27.5f, 176.807f, -288f),
+                new(28f, 176.682f, -288f),
+                new(30f, 176.057f, -286f),
+                new(100f, 167.1f, -286f),
+            ];
+            outward.Clear();
+            CheckRoute(geometry, copy, pads, null, west[..^1], [1, 41, 43, 50, 75, 76, 83, 109, 120, 140], outward);
+            Replay(outward);
+            Assert.AreEqual(MissionObjectiveState.Incomplete, objectives[2].State);
+            outward.Clear();
+            CheckRoute(geometry, copy, pads, null, west[^2..], [1], outward);
+            Replay(outward);
+            Assert.AreEqual(MissionObjectiveState.Incomplete, objectives[4].State);
+
+            void Replay(IReadOnlyList<Vector3> samples, bool airborne = false)
+            {
+                for (var i = 1; i < samples.Count; i++)
+                {
+                    var from = samples[i - 1];
+                    var to = samples[i];
+                    var step = Vector2.Distance(new(from.X, from.Z), new(to.X, to.Z));
+                    Assert.IsTrue(step <= (airborne ? 2 : .51f), $"Discontinuous route from {from} to {to}");
+                    h.MoveTo(to);
+                    h.Client.MissionAreaService.RecordAcceptedMovement(h.Client, from, to);
+                }
+            }
         }
 
         [TestMethod]
